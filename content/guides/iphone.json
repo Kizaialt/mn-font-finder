@@ -1,0 +1,52 @@
+{
+  "slug": "iphone",
+  "title": {"mn": "iPhone, iPad-д фонт суулгах", "en": "Install fonts on iPhone and iPad"},
+  "description": {"mn": "iPhone, iPad-д фонт хэрхэн суулгах, суулгасан фонтоо хаанаас харах, өөрийн фонт файлыг апп дотор нэмэх арга."},
+  "updated": "2026-12-06",
+  "intro": {"mn": "Apple-ийн зааврын дагуу iPhone, iPad-д фонтыг App Store-ын апп-аар суулгадаг. Зарим апп .ttf, .otf файлыг өөрөө оруулж ашиглах боломжтой."},
+  "sections": [
+    {
+      "heading": {"mn": "App Store-оос фонт суулгах"},
+      "steps": [
+        {"mn": "App Store апп-аа нээнэ."},
+        {"mn": "Фонт суулгадаг апп хайж олоод татна."},
+        {"mn": "Тэр апп-аа нээгээд фонтоо суулгана."}
+      ],
+      "note": {"mn": "Apple-ийн заавар зөвхөн App Store-ын апп-аар фонт суулгах аргыг тайлбарладаг. Files апп-аас .ttf файлыг шууд системд суулгах заавар Apple-д байхгүй."}
+    },
+    {
+      "heading": {"mn": "Суулгасан фонтоо харах"},
+      "steps": [
+        {"mn": "\"Settings\" апп-аа нээнэ."},
+        {"mn": "\"General\" › \"Fonts\"-ыг дарна."}
+      ]
+    },
+    {
+      "heading": {"mn": "Апп дотор өөрийн фонт нэмэх (жишээ нь Premiere)"},
+      "steps": [
+        {"mn": "MonFont-оос татсан фонт файлаа (.ttf, .otf) Files апп-д хадгална."},
+        {"mn": "iPhone дээрх Premiere апп-д төслөө нээнэ."},
+        {"mn": "Цагийн шугам (timeline) дээрх текстээ сонгоно."},
+        {"mn": "\"Style\"-ыг дараад фонтын жагсаалтаа нээнэ."},
+        {"mn": "Зүүн дээд буланд байгаа \"More options\" дүрсийг дарна."},
+        {"mn": "\"Add your own font\"-ыг сонгоно."},
+        {"mn": "Дэлгэц дээрх зааврын дагуу фонт файлаа сонгож оруулна."}
+      ],
+      "note": {"mn": "Апп бүр өөр өөрөөр фонт нэмдэг. CapCut, Canva-гийн тухай тусдаа заавраас үзнэ үү."}
+    },
+    {
+      "heading": {"mn": "Монгол үсгээ шалгах"},
+      "steps": [
+        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ."},
+        {"mn": "Үсгүүдийг хооронд нь харьцуулна."},
+        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, апп түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг."}}
+      ]
+    }
+  ],
+  "sources": [
+    {"title": "Apple Support: Install and manage fonts on iPhone", "url": "https://support.apple.com/guide/iphone/install-and-manage-fonts-iphb2517689c/ios"},
+    {"title": "Apple Support: Install and manage fonts on iPad", "url": "https://support.apple.com/guide/ipad/install-and-manage-fonts-ipad952422ba/ipados"},
+    {"title": "Adobe Help: Import custom fonts in Premiere on iPhone", "url": "https://helpx.adobe.com/premiere/mobile/import-and-add-media/import-fonts-from-third-party-apps.html"},
+    {"title": "MonFont", "url": "https://monfont.space"}
+  ]
+}

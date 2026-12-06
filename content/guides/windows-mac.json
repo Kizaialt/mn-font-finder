@@ -1,0 +1,42 @@
+{
+  "slug": "windows-mac",
+  "title": {"mn": "Windows, Mac-д фонт суулгах", "en": "Install fonts on Windows and Mac"},
+  "description": {"mn": "Windows болон Mac компьютерт фонт суулгах алхмууд, суулгасны дараа Ө, Ү, ₮ үсгийг шалгах арга."},
+  "updated": "2026-12-06",
+  "intro": {"mn": "Фонтыг компьютерт нэг удаа суулгахад Word, Photoshop зэрэг програм бүрт гарч ирнэ. Доорх алхмуудаар MonFont-оос татсан фонтоо суулгаарай."},
+  "sections": [
+    {
+      "heading": {"mn": "Windows"},
+      "steps": [
+        {"mn": "Фонт файл .zip дотор байвал .zip файл дээр хулганы баруун товчийг дараад \"Extract\"-ийг сонгоно."},
+        {"mn": "Задалсан .ttf эсвэл .otf файл дээр хулганы баруун товчийг дарна."},
+        {"mn": "\"Install for all users\"-ийг сонгоно.", "note": {"mn": "\"Install\" нь фонтыг зөвхөн таны бүртгэлд суулгана. \"Install for all users\" нь компьютерийн бүх хэрэглэгчид суулгадаг тул үүнийг сонгохыг зөвлөж байна."}},
+        {"mn": "Өөрчлөлт хийхийг зөвшөөрөх эсэхийг асуувал \"Yes\"-ийг дарна.", "note": {"mn": "Зөвхөн итгэлтэй эх сурвалжаас татсан фонт суулгаарай."}},
+        {"mn": "Суулгасан фонтоо \"Settings\" › \"Personalization\" › \"Fonts\" хэсгээс харна."}
+      ]
+    },
+    {
+      "heading": {"mn": "Mac"},
+      "steps": [
+        {"mn": "Finder дотор фонт файлаа (.ttf, .otf) хоёр товшиж нээнэ."},
+        {"mn": "Гарч ирсэн цонхны \"Install\"-ийг дарна.", "note": {"mn": "Эсвэл Font Book апп-аа нээгээд \"File\" › \"Add Fonts to Current User\"-ийг сонгож файлаа нэмж болно."}},
+        {"mn": "Font Book фонтыг алдаатай эсэх, давхардсан эсэхийг өөрөө шалгана. Анхааруулга гарвал уншаад шийднэ."}
+      ]
+    },
+    {
+      "heading": {"mn": "Монгол үсгээ шалгах"},
+      "steps": [
+        {"mn": "Word-оо нээгээд шинэ фонтоо сонгоно.", "note": {"mn": "Word нээлттэй байсан бол хаагаад дахин нээнэ."}},
+        {"mn": "«Өө Үү ₮» гэж бичнэ."},
+        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, програм түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг."}},
+        {"mn": "Суулгасан бүх фонтоо нэг дор шалгах бол Chrome эсвэл Edge-ээр monfont.space-ийг нээгээд «Фонтоо шалгах» товчийг дарна.", "note": {"mn": "Хөтөч нэг удаа зөвшөөрөл асууна. Firefox, Safari болон утсан дээр энэ боломж ажиллахгүй."}}
+      ]
+    }
+  ],
+  "sources": [
+    {"title": "Microsoft Support: Manage Fonts in Windows", "url": "https://support.microsoft.com/windows/manage-fonts-in-windows-f12d0657-2fc8-7613-c76f-88d043b334b8"},
+    {"title": "Microsoft Support: Download and install custom fonts to use with Office", "url": "https://support.microsoft.com/en-us/office/fonts/download-and-install-custom-fonts-to-use-with-office"},
+    {"title": "Apple Support: Install and validate fonts in Font Book on Mac", "url": "https://support.apple.com/guide/font-book/install-and-validate-fonts-fntbk1000/mac"},
+    {"title": "MonFont", "url": "https://monfont.space"}
+  ]
+}

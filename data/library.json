@@ -1,0 +1,8617 @@
+{
+ "source": "index.html",
+ "counts": {
+  "free": 227,
+  "mn": 25,
+  "windows": 15
+ },
+ "constants": {
+  "MS_FAQ": "https://learn.microsoft.com/en-us/typography/fonts/font-faq",
+  "OFL_URL": "https://openfontlicense.org/",
+  "MN_REPO": "https://github.com/Kizaialt/mn-font-editions",
+  "MN_CDN": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/",
+  "MN_ZIP": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/",
+  "LICENSE_URLS": {
+   "OFL": "https://openfontlicense.org/",
+   "Apache": "https://www.apache.org/licenses/LICENSE-2.0",
+   "Ubuntu Font Licence": "https://ubuntu.com/legal/font-licence",
+   "DejaVu": "https://dejavu-fonts.github.io/License.html",
+   "MIT": "https://github.com/source-foundry/Hack/blob/master/LICENSE.md",
+   "Bitstream Vera": "https://dejavu-fonts.github.io/License.html"
+  },
+  "PRESETS": {
+   "full": "АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬЭЮЯ абвгдеёжзийклмноөпрстуүфхцчшщъыьэюя 0123456789 ₮ № «» .,:;!?-()%",
+   "num": "0123456789 ₮25 000 №1 «Үнэ» 50%",
+   "sentence": "Өндөр Үүлс хөх тэнгэрт хөвнө"
+  },
+  "PANGRAMS": {
+   "mn": "Эрдэнэ өглөө кофе, цай, ёотон, жимс, щётка, пийшин зэргийг юу ч бодолгүй хонь малын үсээр авъя гэв.",
+   "en": "The quick brown fox jumps over the lazy dog."
+  }
+ },
+ "strings": {
+  "cat": {
+   "S": {
+    "mn": "Sans serif",
+    "en": "Sans serif"
+   },
+   "R": {
+    "mn": "Serif",
+    "en": "Serif"
+   },
+   "D": {
+    "mn": "Чимэглэлтэй",
+    "en": "Display"
+   },
+   "H": {
+    "mn": "Гар бичмэл",
+    "en": "Handwriting"
+   },
+   "M": {
+    "mn": "Monospace",
+    "en": "Monospace"
+   }
+  },
+  "vFree": {
+   "Apache": "Нээлттэй лиценз (Apache): зар сурталчилгаа, лого, хэвлэл, видео, вэбэд үнэгүй ашиглаж болно.",
+   "Bitstream Vera": "Нээлттэй лиценз (Bitstream Vera): зар сурталчилгаа, лого, хэвлэл, видео, вэбэд үнэгүй ашиглаж болно.",
+   "DejaVu": "Нээлттэй лиценз (DejaVu): зар сурталчилгаа, лого, хэвлэл, видео, вэбэд үнэгүй ашиглаж болно.",
+   "MIT": "Нээлттэй лиценз (MIT): зар сурталчилгаа, лого, хэвлэл, видео, вэбэд үнэгүй ашиглаж болно.",
+   "OFL": "Нээлттэй лиценз (OFL): зар сурталчилгаа, лого, хэвлэл, видео, вэбэд үнэгүй ашиглаж болно.",
+   "Ubuntu Font Licence": "Нээлттэй лиценз (Ubuntu Font Licence): зар сурталчилгаа, лого, хэвлэл, видео, вэбэд үнэгүй ашиглаж болно."
+  },
+  "licFree": {
+   "Apache": "Үнэгүй · Apache",
+   "Bitstream Vera": "Үнэгүй · Bitstream Vera",
+   "DejaVu": "Үнэгүй · DejaVu",
+   "MIT": "Үнэгүй · MIT",
+   "OFL": "Үнэгүй · OFL",
+   "Ubuntu Font Licence": "Үнэгүй · Ubuntu Font Licence"
+  },
+  "vWin": "Windows-тэй хамт ирдэг фонт: зар сурталчилгаа, лого, хэвлэл, видеонд ашиглаж болно. Харин вэб сайтад байршуулах, бусдад өгөх, апп-д оруулахыг хориглоно.",
+  "licWin": "Windows",
+  "licFreeT": "Зар сурталчилгаа, лого, хэвлэл, вэбэд үнэгүй ашиглаж болно",
+  "libLicNote": "Лицензийг албан ёсны эх сурвалжаас шалгасан. Хуулийн зөвлөгөө биш.",
+  "licInfo": "Лиценз",
+  "mnAdditions": "Монгол үсгийг нэмсэн: MonFont",
+  "filesH": "Зузаан бүрээр нь татах (.ttf)",
+  "filesNote": "Утас болон видео засварлах апп-д зузаан бүрийг тусад нь .ttf файлаар оруулах нь хамгийн амар. Татсан файлаа апп-ынхаа фонт сонгох хэсгээс нэмнэ (апп бүрт арай өөр байж болно).",
+  "libFree": "Үнэгүй",
+  "libWin": "Windows-тэй ирдэг",
+  "mogulLead": "Mogul фонтууд нь өөр фонтуудын нэрийг сольж, цөөн үсэг нэмсэн хуулбар. Тиймээс эх фонтын лиценз үйлчилнэ. Монгол үсэгтэй, үнэгүй орлох фонтыг доор санал болгов.",
+  "mogulLeadNone": "Mogul фонтууд нь өөр фонтуудын нэрийг сольж, цөөн үсэг нэмсэн хуулбар. Энэ фонтын эх нь хараахан олдоогүй.",
+  "mogulLicNote": "Эх фонтыг бид судалж тогтоосон. Хуулийн зөвлөгөө биш.",
+  "mogulGuess": "таамаглал",
+  "mogulNoPreview": "Энэ компьютерт суулгаагүй тул жишээ харагдахгүй.",
+  "libMogulNote": "Mogul бол Монголд түгээмэл фонтын багц. Эдгээр нь бусдын фонтуудын нэрийг сольсон хуулбар тул бид файлыг нь тараахгүй. Таны компьютерт суулгасан бол жишээ нь харагдана. Карт бүр жинхэнэ нэр, эх фонтын лиценз, үнэгүй орлох фонтыг харуулна.",
+  "licMogul": "Mogul хуулбар",
+  "licMogulT": "Өөр фонтын нэрийг сольсон хуулбар. Эх фонтын лицензийг шалгаарай.",
+  "mfOrig": "Жинхэнэ нэр",
+  "mfDesigner": "Дизайнер",
+  "mfMaker": "Компани",
+  "mfLic": "Эх фонтын лиценз",
+  "mfSource": "Албан ёсны сайт",
+  "mfOy": "Эх фонтод Ө Ү",
+  "mfAlt": "Үнэгүй орлох фонт",
+  "mfReplaces": "Орлох Mogul фонтууд",
+  "mLic": {
+   "c": "Төлбөртэй",
+   "w": "Windows-тэй ирдэг",
+   "u": "Тодорхойгүй",
+   "fc": "Үнэгүй, зар сурталчилгаанд ч болно",
+   "fp": "Зөвхөн хувийн хэрэглээнд",
+   "o": "Нээлттэй лиценз"
+  },
+  "mOy": {
+   "y": "Бий",
+   "n": "Байхгүй"
+  },
+  "fDesigner": "Дизайнер",
+  "fLicense": "Лиценз",
+  "fLicenseUrl": "Лицензийн холбоос",
+  "fSource": "Эх сурвалж",
+  "tugT": "₮ тэмдэгтэй",
+  "footer": "Бүх шалгалт таны хөтөч дотор хийгддэг тул фонт тань компьютерээс гарахгүй. Жишээ фонтуудыг Google Fonts, jsDelivr-ээс ачаална. Лицензийн мэдээлэл нь лавлагаа бөгөөд хуулийн зөвлөгөө биш. Компьютер дээр Chrome эсвэл Edge хөтчөөр хамгийн сайн ажиллана. <button type=\"button\" class=\"link\" data-go=\"guide\">Лицензийн заавар</button>",
+  "libFreeStatus": "Монгол үсэг бүрэн 227 фонт. Зар сурталчилгаа, лого, хэвлэл, вэбэд үнэгүй ашиглаж болно.",
+  "libMnStatus": "Ө ө Ү ү, ₮ үсэггүй байсан 25 нээлттэй фонтод бид эдгээр үсгийг нэмсэн. Зар сурталчилгаанд ч үнэгүй ашиглаж болно (OFL).",
+  "libWinStatus": "Windows-тэй хамт ирдэг, Монгол үсэг бүрэн 15 фонт. Зар сурталчилгаа, лого, хэвлэл, видеонд ашиглаж болно. Вэб сайтад байршуулах, бусдад дамжуулахыг хориглоно."
+ },
+ "fonts": [
+  {
+   "kind": "free",
+   "family": "Roboto",
+   "slug": "roboto",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 75,
+     "max": 100,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Christian Robertson, ParaType, Font Bureau",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Roboto",
+   "url": "https://fonts.google.com/specimen/Roboto",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Open Sans",
+   "slug": "open-sans",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 75,
+     "max": 100,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Steve Matteson",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i"
+   ],
+   "q": "Open+Sans",
+   "url": "https://fonts.google.com/specimen/Open+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Google Sans",
+   "slug": "google-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "GRAD",
+     "min": -50,
+     "max": 200,
+     "def": 0
+    },
+    {
+     "tag": "opsz",
+     "min": 17,
+     "max": 18,
+     "def": 18
+    },
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Google",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Google+Sans",
+   "url": "https://fonts.google.com/specimen/Google+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Inter",
+   "slug": "inter",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "opsz",
+     "min": 14,
+     "max": 32,
+     "def": 14
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Rasmus Andersson",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Inter",
+   "url": "https://fonts.google.com/specimen/Inter",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Montserrat",
+   "slug": "montserrat",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Montserrat",
+   "url": "https://fonts.google.com/specimen/Montserrat",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Arimo",
+   "slug": "arimo",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Steve Matteson",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Arimo",
+   "url": "https://fonts.google.com/specimen/Arimo",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Roboto Condensed",
+   "slug": "roboto-condensed",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Christian Robertson",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Roboto+Condensed",
+   "url": "https://fonts.google.com/specimen/Roboto+Condensed",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Roboto Mono",
+   "slug": "roboto-mono",
+   "cat": "M",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Christian Robertson",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Roboto+Mono",
+   "url": "https://fonts.google.com/specimen/Roboto+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Oswald",
+   "slug": "oswald",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Vernon Adams, Kalapi Gajjar, Cyreal",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700"
+   ],
+   "q": "Oswald",
+   "url": "https://fonts.google.com/specimen/Oswald",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Noto Sans",
+   "slug": "noto-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 62.5,
+     "max": 100,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Google",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Noto+Sans",
+   "url": "https://fonts.google.com/specimen/Noto+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Raleway",
+   "slug": "raleway",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Matt McInerney, Pablo Impallari, Rodrigo Fuenzalida",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Raleway",
+   "url": "https://fonts.google.com/specimen/Raleway",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Nunito",
+   "slug": "nunito",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Vernon Adams, Cyreal, Jacques Le Bailly",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "1000",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i",
+    "1000i"
+   ],
+   "q": "Nunito",
+   "url": "https://fonts.google.com/specimen/Nunito",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Nunito Sans",
+   "slug": "nunito-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "YTLC",
+     "min": 440,
+     "max": 540,
+     "def": 500
+    },
+    {
+     "tag": "opsz",
+     "min": 6,
+     "max": 12,
+     "def": 12
+    },
+    {
+     "tag": "wdth",
+     "min": 75,
+     "max": 125,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Vernon Adams, Jacques Le Bailly, Manvel Shmavonyan, Alexei Vanyashin",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "1000",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i",
+    "1000i"
+   ],
+   "q": "Nunito+Sans",
+   "url": "https://fonts.google.com/specimen/Nunito+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Roboto Slab",
+   "slug": "roboto-slab",
+   "cat": "R",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "Apache",
+   "designers": "Christian Robertson",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Roboto+Slab",
+   "url": "https://fonts.google.com/specimen/Roboto+Slab",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik",
+   "slug": "rubik",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Hubert and Fischer, Meir Sadan, Cyreal, Daniel Grumer, Omaima Dajani",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Rubik",
+   "url": "https://fonts.google.com/specimen/Rubik",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Manrope",
+   "slug": "manrope",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Mikhail Sharanda",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800"
+   ],
+   "q": "Manrope",
+   "url": "https://fonts.google.com/specimen/Manrope",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Ubuntu",
+   "slug": "ubuntu",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "Ubuntu Font Licence",
+   "designers": "Dalton Maag",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "700",
+    "300i",
+    "400i",
+    "500i",
+    "700i"
+   ],
+   "q": "Ubuntu",
+   "url": "https://fonts.google.com/specimen/Ubuntu",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Merriweather",
+   "slug": "merriweather",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "opsz",
+     "min": 18,
+     "max": 144,
+     "def": 18
+    },
+    {
+     "tag": "wdth",
+     "min": 87,
+     "max": 112,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Sorkin Type",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Merriweather",
+   "url": "https://fonts.google.com/specimen/Merriweather",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Lora",
+   "slug": "lora",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Cyreal",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Lora",
+   "url": "https://fonts.google.com/specimen/Lora",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "JetBrains Mono",
+   "slug": "jetbrains-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "JetBrains, Philipp Nurullin, Konstantin Bulenkov",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i"
+   ],
+   "q": "JetBrains+Mono",
+   "url": "https://fonts.google.com/specimen/JetBrains+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "PT Sans",
+   "slug": "pt-sans",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "ParaType",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "PT+Sans",
+   "url": "https://fonts.google.com/specimen/PT+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Mulish",
+   "slug": "mulish",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Vernon Adams, Cyreal, Jacques Le Bailly",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "1000",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i",
+    "1000i"
+   ],
+   "q": "Mulish",
+   "url": "https://fonts.google.com/specimen/Mulish",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Source Sans 3",
+   "slug": "source-sans-3",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Paul D. Hunt",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Source+Sans+3",
+   "url": "https://fonts.google.com/specimen/Source+Sans+3",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "IBM Plex Sans",
+   "slug": "ibm-plex-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 75,
+     "max": 100,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Mike Abbink, Bold Monday",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "IBM+Plex+Sans",
+   "url": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Fira Sans",
+   "slug": "fira-sans",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Carrois Apostrophe",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Fira+Sans",
+   "url": "https://fonts.google.com/specimen/Fira+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Noto Serif",
+   "slug": "noto-serif",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 62.5,
+     "max": 100,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Google",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Noto+Serif",
+   "url": "https://fonts.google.com/specimen/Noto+Serif",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Cormorant Garamond",
+   "slug": "cormorant-garamond",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Christian Thalmann",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Cormorant+Garamond",
+   "url": "https://fonts.google.com/specimen/Cormorant+Garamond",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "PT Serif",
+   "slug": "pt-serif",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "ParaType",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "PT+Serif",
+   "url": "https://fonts.google.com/specimen/PT+Serif",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Inter Tight",
+   "slug": "inter-tight",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Rasmus Andersson",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Inter+Tight",
+   "url": "https://fonts.google.com/specimen/Inter+Tight",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "IBM Plex Mono",
+   "slug": "ibm-plex-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Mike Abbink, Bold Monday",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "IBM+Plex+Mono",
+   "url": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Source Code Pro",
+   "slug": "source-code-pro",
+   "cat": "M",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Paul D. Hunt",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Source+Code+Pro",
+   "url": "https://fonts.google.com/specimen/Source+Code+Pro",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Libre Franklin",
+   "slug": "libre-franklin",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Impallari Type",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Libre+Franklin",
+   "url": "https://fonts.google.com/specimen/Libre+Franklin",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "EB Garamond",
+   "slug": "eb-garamond",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Georg Duffner, Octavio Pardo",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i"
+   ],
+   "q": "EB+Garamond",
+   "url": "https://fonts.google.com/specimen/EB+Garamond",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Geist",
+   "slug": "geist",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Andrés Briganti, Mateo Zaragoza, Guillermo Rauch, Evil Rabbit, José Rago, Facundo Santana",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Geist",
+   "url": "https://fonts.google.com/specimen/Geist",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Caveat",
+   "slug": "caveat",
+   "cat": "H",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Impallari Type",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700"
+   ],
+   "q": "Caveat",
+   "url": "https://fonts.google.com/specimen/Caveat",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Bitter",
+   "slug": "bitter",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Sol Matas",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Bitter",
+   "url": "https://fonts.google.com/specimen/Bitter",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Source Serif 4",
+   "slug": "source-serif-4",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "opsz",
+     "min": 8,
+     "max": 60,
+     "def": 14
+    },
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Frank Grießhammer",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Source+Serif+4",
+   "url": "https://fonts.google.com/specimen/Source+Serif+4",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Roboto Flex",
+   "slug": "roboto-flex",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "GRAD",
+     "min": -200,
+     "max": 150,
+     "def": 0
+    },
+    {
+     "tag": "XOPQ",
+     "min": 27,
+     "max": 175,
+     "def": 96
+    },
+    {
+     "tag": "XTRA",
+     "min": 323,
+     "max": 603,
+     "def": 468
+    },
+    {
+     "tag": "YOPQ",
+     "min": 25,
+     "max": 135,
+     "def": 79
+    },
+    {
+     "tag": "YTAS",
+     "min": 649,
+     "max": 854,
+     "def": 750
+    },
+    {
+     "tag": "YTDE",
+     "min": -305,
+     "max": -98,
+     "def": -203
+    },
+    {
+     "tag": "YTFI",
+     "min": 560,
+     "max": 788,
+     "def": 738
+    },
+    {
+     "tag": "YTLC",
+     "min": 416,
+     "max": 570,
+     "def": 514
+    },
+    {
+     "tag": "YTUC",
+     "min": 528,
+     "max": 760,
+     "def": 712
+    },
+    {
+     "tag": "opsz",
+     "min": 8,
+     "max": 144,
+     "def": 14
+    },
+    {
+     "tag": "slnt",
+     "min": -10,
+     "max": 0,
+     "def": 0
+    },
+    {
+     "tag": "wdth",
+     "min": 25,
+     "max": 151,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Font Bureau, David Berlow, Santiago Orozco, Irene Vlachou, Ilya Ruderman, Yury Ostromentsky, Mikhail Strukov",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "1000"
+   ],
+   "q": "Roboto+Flex",
+   "url": "https://fonts.google.com/specimen/Roboto+Flex",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "M PLUS Rounded 1c",
+   "slug": "m-plus-rounded-1c",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Coji Morishita, M+ Fonts Project",
+   "styles": [
+    "100",
+    "300",
+    "400",
+    "500",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "M+PLUS+Rounded+1c",
+   "url": "https://fonts.google.com/specimen/M+PLUS+Rounded+1c",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Exo 2",
+   "slug": "exo-2",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Natanael Gama",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Exo+2",
+   "url": "https://fonts.google.com/specimen/Exo+2",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Overpass",
+   "slug": "overpass",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Delve Withrington, Dave Bailey, Thomas Jockin",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Overpass",
+   "url": "https://fonts.google.com/specimen/Overpass",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Pacifico",
+   "slug": "pacifico",
+   "cat": "H",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Vernon Adams, Jacques Le Bailly, Botjo Nikoltchev, Ani Petrova",
+   "styles": [
+    "400"
+   ],
+   "q": "Pacifico",
+   "url": "https://fonts.google.com/specimen/Pacifico",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Geist Mono",
+   "slug": "geist-mono",
+   "cat": "M",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Andrés Briganti, Mateo Zaragoza, Guillermo Rauch, Evil Rabbit, José Rago, Facundo Santana",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Geist+Mono",
+   "url": "https://fonts.google.com/specimen/Geist+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Lobster",
+   "slug": "lobster",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Impallari Type",
+   "styles": [
+    "400"
+   ],
+   "q": "Lobster",
+   "url": "https://fonts.google.com/specimen/Lobster",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "PT Sans Narrow",
+   "slug": "pt-sans-narrow",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "ParaType",
+   "styles": [
+    "400",
+    "700"
+   ],
+   "q": "PT+Sans+Narrow",
+   "url": "https://fonts.google.com/specimen/PT+Sans+Narrow",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Comfortaa",
+   "slug": "comfortaa",
+   "cat": "D",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Johan Aakerlund",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700"
+   ],
+   "q": "Comfortaa",
+   "url": "https://fonts.google.com/specimen/Comfortaa",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "M PLUS 1p",
+   "slug": "m-plus-1p",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Coji Morishita, M+ Fonts Project",
+   "styles": [
+    "100",
+    "300",
+    "400",
+    "500",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "M+PLUS+1p",
+   "url": "https://fonts.google.com/specimen/M+PLUS+1p",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Play",
+   "slug": "play",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Jonas Hecksher",
+   "styles": [
+    "400",
+    "700"
+   ],
+   "q": "Play",
+   "url": "https://fonts.google.com/specimen/Play",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Roboto Serif",
+   "slug": "roboto-serif",
+   "cat": "R",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "GRAD",
+     "min": -50,
+     "max": 100,
+     "def": 0
+    },
+    {
+     "tag": "opsz",
+     "min": 8,
+     "max": 144,
+     "def": 14
+    },
+    {
+     "tag": "wdth",
+     "min": 50,
+     "max": 150,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Commercial Type, Greg Gazdowicz",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Roboto+Serif",
+   "url": "https://fonts.google.com/specimen/Roboto+Serif",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Spectral",
+   "slug": "spectral",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Production Type",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i"
+   ],
+   "q": "Spectral",
+   "url": "https://fonts.google.com/specimen/Spectral",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Onest",
+   "slug": "onest",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Dmitri Voloshin, Andrey Kudryavtsev",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Onest",
+   "url": "https://fonts.google.com/specimen/Onest",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "IBM Plex Serif",
+   "slug": "ibm-plex-serif",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Mike Abbink, Bold Monday",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "IBM+Plex+Serif",
+   "url": "https://fonts.google.com/specimen/IBM+Plex+Serif",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Cormorant",
+   "slug": "cormorant",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Christian Thalmann",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Cormorant",
+   "url": "https://fonts.google.com/specimen/Cormorant",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Geologica",
+   "slug": "geologica",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "CRSV",
+     "min": 0,
+     "max": 1,
+     "def": 0
+    },
+    {
+     "tag": "SHRP",
+     "min": 0,
+     "max": 100,
+     "def": 0
+    },
+    {
+     "tag": "slnt",
+     "min": -12,
+     "max": 0,
+     "def": 0
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Monokrom, Sindre Bremnes, Frode Helland",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Geologica",
+   "url": "https://fonts.google.com/specimen/Geologica",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Fira Sans Condensed",
+   "slug": "fira-sans-condensed",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Carrois Apostrophe",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Fira+Sans+Condensed",
+   "url": "https://fonts.google.com/specimen/Fira+Sans+Condensed",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Vollkorn",
+   "slug": "vollkorn",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Friedrich Althausen",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Vollkorn",
+   "url": "https://fonts.google.com/specimen/Vollkorn",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Alegreya Sans",
+   "slug": "alegreya-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Juan Pablo del Peral, HT Fonts",
+   "styles": [
+    "100",
+    "300",
+    "400",
+    "500",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "300i",
+    "400i",
+    "500i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Alegreya+Sans",
+   "url": "https://fonts.google.com/specimen/Alegreya+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Fira Code",
+   "slug": "fira-code",
+   "cat": "M",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "The Mozilla Foundation, Telefonica S.A., Nikita Prokopov",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700"
+   ],
+   "q": "Fira+Code",
+   "url": "https://fonts.google.com/specimen/Fira+Code",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "News Cycle",
+   "slug": "news-cycle",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Nathan Willis",
+   "styles": [
+    "400",
+    "700"
+   ],
+   "q": "News+Cycle",
+   "url": "https://fonts.google.com/specimen/News+Cycle",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Literata",
+   "slug": "literata",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "opsz",
+     "min": 7,
+     "max": 72,
+     "def": 14
+    },
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "TypeTogether",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Literata",
+   "url": "https://fonts.google.com/specimen/Literata",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Montserrat Alternates",
+   "slug": "montserrat-alternates",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Montserrat+Alternates",
+   "url": "https://fonts.google.com/specimen/Montserrat+Alternates",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Alegreya",
+   "slug": "alegreya",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Juan Pablo del Peral, HT Fonts",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Alegreya",
+   "url": "https://fonts.google.com/specimen/Alegreya",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Press Start 2P",
+   "slug": "press-start-2p",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "CodeMan38",
+   "styles": [
+    "400"
+   ],
+   "q": "Press+Start+2P",
+   "url": "https://fonts.google.com/specimen/Press+Start+2P",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Playfair",
+   "slug": "playfair",
+   "cat": "R",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "opsz",
+     "min": 5,
+     "max": 1200,
+     "def": 14
+    },
+    {
+     "tag": "wdth",
+     "min": 87.5,
+     "max": 112.5,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Claus Eggers Sørensen",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Playfair",
+   "url": "https://fonts.google.com/specimen/Playfair",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Prata",
+   "slug": "prata",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Cyreal",
+   "styles": [
+    "400"
+   ],
+   "q": "Prata",
+   "url": "https://fonts.google.com/specimen/Prata",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Tinos",
+   "slug": "tinos",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Steve Matteson",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Tinos",
+   "url": "https://fonts.google.com/specimen/Tinos",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Golos Text",
+   "slug": "golos-text",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Alexandra Korolkova, Vitaly Kuzmin",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Golos+Text",
+   "url": "https://fonts.google.com/specimen/Golos+Text",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Gothic A1",
+   "slug": "gothic-a1",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "HanYang I&C Co",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Gothic+A1",
+   "url": "https://fonts.google.com/specimen/Gothic+A1",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Noto Sans Display",
+   "slug": "noto-sans-display",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 62.5,
+     "max": 100,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Google",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Noto+Sans+Display",
+   "url": "https://fonts.google.com/specimen/Noto+Sans+Display",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Noto Sans Mono",
+   "slug": "noto-sans-mono",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 62.5,
+     "max": 100,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Google",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Noto+Sans+Mono",
+   "url": "https://fonts.google.com/specimen/Noto+Sans+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Old Standard TT",
+   "slug": "old-standard-tt",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Alexey Kryukov",
+   "styles": [
+    "400",
+    "700",
+    "400i"
+   ],
+   "q": "Old+Standard+TT",
+   "url": "https://fonts.google.com/specimen/Old+Standard+TT",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Commissioner",
+   "slug": "commissioner",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "FLAR",
+     "min": 0,
+     "max": 100,
+     "def": 0
+    },
+    {
+     "tag": "VOLM",
+     "min": 0,
+     "max": 100,
+     "def": 0
+    },
+    {
+     "tag": "slnt",
+     "min": -12,
+     "max": 0,
+     "def": 0
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Kostas Bartsokas",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Commissioner",
+   "url": "https://fonts.google.com/specimen/Commissioner",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Philosopher",
+   "slug": "philosopher",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Jovanny Lemonad",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Philosopher",
+   "url": "https://fonts.google.com/specimen/Philosopher",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "PT Sans Caption",
+   "slug": "pt-sans-caption",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "ParaType",
+   "styles": [
+    "400",
+    "700"
+   ],
+   "q": "PT+Sans+Caption",
+   "url": "https://fonts.google.com/specimen/PT+Sans+Caption",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Didact Gothic",
+   "slug": "didact-gothic",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Daniel Johnson, Cyreal",
+   "styles": [
+    "400"
+   ],
+   "q": "Didact+Gothic",
+   "url": "https://fonts.google.com/specimen/Didact+Gothic",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Ubuntu Condensed",
+   "slug": "ubuntu-condensed",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "Ubuntu Font Licence",
+   "designers": "Dalton Maag",
+   "styles": [
+    "400"
+   ],
+   "q": "Ubuntu+Condensed",
+   "url": "https://fonts.google.com/specimen/Ubuntu+Condensed",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Forum",
+   "slug": "forum",
+   "cat": "D",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Denis Masharov",
+   "styles": [
+    "400"
+   ],
+   "q": "Forum",
+   "url": "https://fonts.google.com/specimen/Forum",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Istok Web",
+   "slug": "istok-web",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Andrey V. Panov",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Istok+Web",
+   "url": "https://fonts.google.com/specimen/Istok+Web",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Advent Pro",
+   "slug": "advent-pro",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 100,
+     "max": 200,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "VivaRado",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Advent+Pro",
+   "url": "https://fonts.google.com/specimen/Advent+Pro",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "PT Mono",
+   "slug": "pt-mono",
+   "cat": "M",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "ParaType",
+   "styles": [
+    "400"
+   ],
+   "q": "PT+Mono",
+   "url": "https://fonts.google.com/specimen/PT+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Ubuntu Mono",
+   "slug": "ubuntu-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "Ubuntu Font Licence",
+   "designers": "Dalton Maag",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Ubuntu+Mono",
+   "url": "https://fonts.google.com/specimen/Ubuntu+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Yeseva One",
+   "slug": "yeseva-one",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Jovanny Lemonad",
+   "styles": [
+    "400"
+   ],
+   "q": "Yeseva+One",
+   "url": "https://fonts.google.com/specimen/Yeseva+One",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Arsenal",
+   "slug": "arsenal",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Andrij Shevchenko",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Arsenal",
+   "url": "https://fonts.google.com/specimen/Arsenal",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Carlito",
+   "slug": "carlito",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Łukasz Dziedzic",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Carlito",
+   "url": "https://fonts.google.com/specimen/Carlito",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Cuprum",
+   "slug": "cuprum",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Jovanny Lemonad",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Cuprum",
+   "url": "https://fonts.google.com/specimen/Cuprum",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Alegreya Sans SC",
+   "slug": "alegreya-sans-sc",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Juan Pablo del Peral, HT Fonts",
+   "styles": [
+    "100",
+    "300",
+    "400",
+    "500",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "300i",
+    "400i",
+    "500i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Alegreya+Sans+SC",
+   "url": "https://fonts.google.com/specimen/Alegreya+Sans+SC",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Cormorant Infant",
+   "slug": "cormorant-infant",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Christian Thalmann",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Cormorant+Infant",
+   "url": "https://fonts.google.com/specimen/Cormorant+Infant",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Andika",
+   "slug": "andika",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "SIL International",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Andika",
+   "url": "https://fonts.google.com/specimen/Andika",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Noto Serif Display",
+   "slug": "noto-serif-display",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 62.5,
+     "max": 100,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Google",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Noto+Serif+Display",
+   "url": "https://fonts.google.com/specimen/Noto+Serif+Display",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Fira Mono",
+   "slug": "fira-mono",
+   "cat": "M",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Carrois Apostrophe",
+   "styles": [
+    "400",
+    "500",
+    "700"
+   ],
+   "q": "Fira+Mono",
+   "url": "https://fonts.google.com/specimen/Fira+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Fira Sans Extra Condensed",
+   "slug": "fira-sans-extra-condensed",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Carrois Apostrophe",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Fira+Sans+Extra+Condensed",
+   "url": "https://fonts.google.com/specimen/Fira+Sans+Extra+Condensed",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Balsamiq Sans",
+   "slug": "balsamiq-sans",
+   "cat": "D",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Michael Angeles",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Balsamiq+Sans",
+   "url": "https://fonts.google.com/specimen/Balsamiq+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Alice",
+   "slug": "alice",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Ksenya Erulevich, Cyreal",
+   "styles": [
+    "400"
+   ],
+   "q": "Alice",
+   "url": "https://fonts.google.com/specimen/Alice",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Bad Script",
+   "slug": "bad-script",
+   "cat": "H",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Gaslight",
+   "styles": [
+    "400"
+   ],
+   "q": "Bad+Script",
+   "url": "https://fonts.google.com/specimen/Bad+Script",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Cousine",
+   "slug": "cousine",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Steve Matteson",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Cousine",
+   "url": "https://fonts.google.com/specimen/Cousine",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Pangolin",
+   "slug": "pangolin",
+   "cat": "H",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Kevin Burke",
+   "styles": [
+    "400"
+   ],
+   "q": "Pangolin",
+   "url": "https://fonts.google.com/specimen/Pangolin",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Tektur",
+   "slug": "tektur",
+   "cat": "D",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 75,
+     "max": 100,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Adam Jagosz",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Tektur",
+   "url": "https://fonts.google.com/specimen/Tektur",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Playpen Sans",
+   "slug": "playpen-sans",
+   "cat": "H",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "TypeTogether, Laura Meseguer, Veronika Burian, José Scaglione, Kostas Bartsokas, Vera Evstafieva, Tom Grace, Yorlmar Campos",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800"
+   ],
+   "q": "Playpen+Sans",
+   "url": "https://fonts.google.com/specimen/Playpen+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Overpass Mono",
+   "slug": "overpass-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Delve Withrington, Dave Bailey, Thomas Jockin",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700"
+   ],
+   "q": "Overpass+Mono",
+   "url": "https://fonts.google.com/specimen/Overpass+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Charis SIL",
+   "slug": "charis-sil",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "SIL International",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Charis+SIL",
+   "url": "https://fonts.google.com/specimen/Charis+SIL",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "PT Serif Caption",
+   "slug": "pt-serif-caption",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "ParaType",
+   "styles": [
+    "400",
+    "400i"
+   ],
+   "q": "PT+Serif+Caption",
+   "url": "https://fonts.google.com/specimen/PT+Serif+Caption",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Podkova",
+   "slug": "podkova",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Cyreal",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "800"
+   ],
+   "q": "Podkova",
+   "url": "https://fonts.google.com/specimen/Podkova",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "TikTok Sans",
+   "slug": "tiktok-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "opsz",
+     "min": 12,
+     "max": 36,
+     "def": 14
+    },
+    {
+     "tag": "slnt",
+     "min": -6,
+     "max": 0,
+     "def": 0
+    },
+    {
+     "tag": "wdth",
+     "min": 75,
+     "max": 150,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Grilli Type, Contrast Foundry, Type Network",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "TikTok+Sans",
+   "url": "https://fonts.google.com/specimen/TikTok+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Ubuntu Sans",
+   "slug": "ubuntu-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 75,
+     "max": 100,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "Ubuntu Font Licence",
+   "designers": "Dalton Maag",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i"
+   ],
+   "q": "Ubuntu+Sans",
+   "url": "https://fonts.google.com/specimen/Ubuntu+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Alegreya SC",
+   "slug": "alegreya-sc",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Juan Pablo del Peral, HT Fonts",
+   "styles": [
+    "400",
+    "500",
+    "700",
+    "800",
+    "900",
+    "400i",
+    "500i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Alegreya+SC",
+   "url": "https://fonts.google.com/specimen/Alegreya+SC",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Cormorant SC",
+   "slug": "cormorant-sc",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Christian Thalmann",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700"
+   ],
+   "q": "Cormorant+SC",
+   "url": "https://fonts.google.com/specimen/Cormorant+SC",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Brygada 1918",
+   "slug": "brygada-1918",
+   "cat": "R",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Capitalics, Mateusz Machalski, Borys Kosmynka, Ania Wieluńska, Przemysław Hoffer",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Brygada+1918",
+   "url": "https://fonts.google.com/specimen/Brygada+1918",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Gabriela",
+   "slug": "gabriela",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Eduardo Tunni",
+   "styles": [
+    "400"
+   ],
+   "q": "Gabriela",
+   "url": "https://fonts.google.com/specimen/Gabriela",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Shantell Sans",
+   "slug": "shantell-sans",
+   "cat": "D",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "BNCE",
+     "min": -100,
+     "max": 100,
+     "def": 0
+    },
+    {
+     "tag": "INFM",
+     "min": 0,
+     "max": 100,
+     "def": 0
+    },
+    {
+     "tag": "SPAC",
+     "min": 0,
+     "max": 100,
+     "def": 0
+    },
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Shantell Martin, Arrow Type, Anya Danilova",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i"
+   ],
+   "q": "Shantell+Sans",
+   "url": "https://fonts.google.com/specimen/Shantell+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Marmelad",
+   "slug": "marmelad",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Cyreal, Manvel Shmavonyan",
+   "styles": [
+    "400"
+   ],
+   "q": "Marmelad",
+   "url": "https://fonts.google.com/specimen/Marmelad",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Chiron GoRound TC",
+   "slug": "chiron-goround-tc",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Tamcy",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Chiron+GoRound+TC",
+   "url": "https://fonts.google.com/specimen/Chiron+GoRound+TC",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Libertinus Serif",
+   "slug": "libertinus-serif",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Philipp H. Poll",
+   "styles": [
+    "400",
+    "600",
+    "700",
+    "400i",
+    "600i",
+    "700i"
+   ],
+   "q": "Libertinus+Serif",
+   "url": "https://fonts.google.com/specimen/Libertinus+Serif",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Flow Circular",
+   "slug": "flow-circular",
+   "cat": "D",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Dan Ross",
+   "styles": [
+    "400"
+   ],
+   "q": "Flow+Circular",
+   "url": "https://fonts.google.com/specimen/Flow+Circular",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Cormorant Unicase",
+   "slug": "cormorant-unicase",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Christian Thalmann",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700"
+   ],
+   "q": "Cormorant+Unicase",
+   "url": "https://fonts.google.com/specimen/Cormorant+Unicase",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Scada",
+   "slug": "scada",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Jovanny Lemonad",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Scada",
+   "url": "https://fonts.google.com/specimen/Scada",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Ysabeau Office",
+   "slug": "ysabeau-office",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 1,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Christian Thalmann",
+   "styles": [
+    "1",
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "1000",
+    "1i",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i",
+    "1000i"
+   ],
+   "q": "Ysabeau+Office",
+   "url": "https://fonts.google.com/specimen/Ysabeau+Office",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Doodle Shadow",
+   "slug": "rubik-doodle-shadow",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Doodle+Shadow",
+   "url": "https://fonts.google.com/specimen/Rubik+Doodle+Shadow",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Spectral SC",
+   "slug": "spectral-sc",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Production Type",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i"
+   ],
+   "q": "Spectral+SC",
+   "url": "https://fonts.google.com/specimen/Spectral+SC",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Kablammo",
+   "slug": "kablammo",
+   "cat": "D",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "MORF",
+     "min": 0,
+     "max": 60,
+     "def": 0
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Vectro Type Foundry, Travis Kochel, Lizy Gershenzon, Daria Cohen, Ethan Cohen",
+   "styles": [
+    "400"
+   ],
+   "q": "Kablammo",
+   "url": "https://fonts.google.com/specimen/Kablammo",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Piazzolla",
+   "slug": "piazzolla",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "opsz",
+     "min": 8,
+     "max": 30,
+     "def": 14
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Juan Pablo del Peral, HT Fonts",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Piazzolla",
+   "url": "https://fonts.google.com/specimen/Piazzolla",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Glitch",
+   "slug": "rubik-glitch",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Glitch",
+   "url": "https://fonts.google.com/specimen/Rubik+Glitch",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Dirt",
+   "slug": "rubik-dirt",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Dirt",
+   "url": "https://fonts.google.com/specimen/Rubik+Dirt",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Nata Sans",
+   "slug": "nata-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Daniel Uzquiano",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Nata+Sans",
+   "url": "https://fonts.google.com/specimen/Nata+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Kurale",
+   "slug": "kurale",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Eduardo Tunni",
+   "styles": [
+    "400"
+   ],
+   "q": "Kurale",
+   "url": "https://fonts.google.com/specimen/Kurale",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Gentium Book Plus",
+   "slug": "gentium-book-plus",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "SIL International",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Gentium+Book+Plus",
+   "url": "https://fonts.google.com/specimen/Gentium+Book+Plus",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Libertinus Sans",
+   "slug": "libertinus-sans",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Philipp H. Poll",
+   "styles": [
+    "400",
+    "700",
+    "400i"
+   ],
+   "q": "Libertinus+Sans",
+   "url": "https://fonts.google.com/specimen/Libertinus+Sans",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Orelega One",
+   "slug": "orelega-one",
+   "cat": "D",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Haruki Wakamatsu",
+   "styles": [
+    "400"
+   ],
+   "q": "Orelega+One",
+   "url": "https://fonts.google.com/specimen/Orelega+One",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Viaoda Libre",
+   "slug": "viaoda-libre",
+   "cat": "D",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Gydient, ViệtAnh Nguyễn",
+   "styles": [
+    "400"
+   ],
+   "q": "Viaoda+Libre",
+   "url": "https://fonts.google.com/specimen/Viaoda+Libre",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Vollkorn SC",
+   "slug": "vollkorn-sc",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Friedrich Althausen",
+   "styles": [
+    "400",
+    "600",
+    "700",
+    "900"
+   ],
+   "q": "Vollkorn+SC",
+   "url": "https://fonts.google.com/specimen/Vollkorn+SC",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "LXGW WenKai TC",
+   "slug": "lxgw-wenkai-tc",
+   "cat": "H",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "LXGW",
+   "styles": [
+    "300",
+    "400",
+    "700"
+   ],
+   "q": "LXGW+WenKai+TC",
+   "url": "https://fonts.google.com/specimen/LXGW+WenKai+TC",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Science Gothic",
+   "slug": "science-gothic",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "CTRS",
+     "min": 0,
+     "max": 85,
+     "def": 0
+    },
+    {
+     "tag": "slnt",
+     "min": -10,
+     "max": 0,
+     "def": 0
+    },
+    {
+     "tag": "wdth",
+     "min": 50,
+     "max": 200,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Thomas Phinney, Vassil Kateliev, Brandon Buerkle",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Science+Gothic",
+   "url": "https://fonts.google.com/specimen/Science+Gothic",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Bubbles",
+   "slug": "rubik-bubbles",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Bubbles",
+   "url": "https://fonts.google.com/specimen/Rubik+Bubbles",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Moderustic",
+   "slug": "moderustic",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Tural Alisoy",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800"
+   ],
+   "q": "Moderustic",
+   "url": "https://fonts.google.com/specimen/Moderustic",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Tiny5",
+   "slug": "tiny5",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Stefan Schmidt",
+   "styles": [
+    "400"
+   ],
+   "q": "Tiny5",
+   "url": "https://fonts.google.com/specimen/Tiny5",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Ysabeau SC",
+   "slug": "ysabeau-sc",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 1,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Christian Thalmann",
+   "styles": [
+    "1",
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "1000"
+   ],
+   "q": "Ysabeau+SC",
+   "url": "https://fonts.google.com/specimen/Ysabeau+SC",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Spray Paint",
+   "slug": "rubik-spray-paint",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Spray+Paint",
+   "url": "https://fonts.google.com/specimen/Rubik+Spray+Paint",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Gentium Plus",
+   "slug": "gentium-plus",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "SIL International",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Gentium+Plus",
+   "url": "https://fonts.google.com/specimen/Gentium+Plus",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Climate Crisis",
+   "slug": "climate-crisis",
+   "cat": "D",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "YEAR",
+     "min": 1979,
+     "max": 2050,
+     "def": 1979
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Daniel Coull, Eino Korkala",
+   "styles": [
+    "400"
+   ],
+   "q": "Climate+Crisis",
+   "url": "https://fonts.google.com/specimen/Climate+Crisis",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Victor Mono",
+   "slug": "victor-mono",
+   "cat": "M",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Rune Bjørnerås",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Victor+Mono",
+   "url": "https://fonts.google.com/specimen/Victor+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Ysabeau",
+   "slug": "ysabeau",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 1,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Christian Thalmann",
+   "styles": [
+    "1",
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "1000",
+    "1i",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i",
+    "1000i"
+   ],
+   "q": "Ysabeau",
+   "url": "https://fonts.google.com/specimen/Ysabeau",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Handjet",
+   "slug": "handjet",
+   "cat": "D",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "ELGR",
+     "min": 1,
+     "max": 2,
+     "def": 1
+    },
+    {
+     "tag": "ELSH",
+     "min": 0,
+     "max": 16,
+     "def": 2
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Rosetta, David Březina",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Handjet",
+   "url": "https://fonts.google.com/specimen/Handjet",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Montserrat Underline",
+   "slug": "montserrat-underline",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Montserrat+Underline",
+   "url": "https://fonts.google.com/specimen/Montserrat+Underline",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "SN Pro",
+   "slug": "sn-pro",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Tobias Whetton, Supernotes",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "SN+Pro",
+   "url": "https://fonts.google.com/specimen/SN+Pro",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Wet Paint",
+   "slug": "rubik-wet-paint",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Wet+Paint",
+   "url": "https://fonts.google.com/specimen/Rubik+Wet+Paint",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Scribble",
+   "slug": "rubik-scribble",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Scribble",
+   "url": "https://fonts.google.com/specimen/Rubik+Scribble",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Ysabeau Infant",
+   "slug": "ysabeau-infant",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 1,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Christian Thalmann",
+   "styles": [
+    "1",
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "1000",
+    "1i",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i",
+    "1000i"
+   ],
+   "q": "Ysabeau+Infant",
+   "url": "https://fonts.google.com/specimen/Ysabeau+Infant",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Moonrocks",
+   "slug": "rubik-moonrocks",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Moonrocks",
+   "url": "https://fonts.google.com/specimen/Rubik+Moonrocks",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Finlandica Text",
+   "slug": "finlandica-text",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Helsinki Type Studio, Niklas Ekholm, Juho Hiilivirta, Jaakko Suomalainen",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Finlandica+Text",
+   "url": "https://fonts.google.com/specimen/Finlandica+Text",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "LXGW WenKai Mono TC",
+   "slug": "lxgw-wenkai-mono-tc",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "LXGW",
+   "styles": [
+    "300",
+    "400",
+    "700"
+   ],
+   "q": "LXGW+WenKai+Mono+TC",
+   "url": "https://fonts.google.com/specimen/LXGW+WenKai+Mono+TC",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Pliant",
+   "slug": "pliant",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wdth",
+     "min": 100,
+     "max": 125,
+     "def": 100
+    },
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Non Foundry, Jona Saucedo",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Pliant",
+   "url": "https://fonts.google.com/specimen/Pliant",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Cascadia Code",
+   "slug": "cascadia-code",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Aaron Bell, Mohamad Dakak, Viktoriya Grabowska, Liron Lavi Turkenich",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Cascadia+Code",
+   "url": "https://fonts.google.com/specimen/Cascadia+Code",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Akt",
+   "slug": "akt",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Dmitry Grenev",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "q": "Akt",
+   "url": "https://fonts.google.com/specimen/Akt",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Oi",
+   "slug": "oi",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Kostas Bartsokas",
+   "styles": [
+    "400"
+   ],
+   "q": "Oi",
+   "url": "https://fonts.google.com/specimen/Oi",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Chiron Hei HK",
+   "slug": "chiron-hei-hk",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Tamcy",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Chiron+Hei+HK",
+   "url": "https://fonts.google.com/specimen/Chiron+Hei+HK",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Tuffy",
+   "slug": "tuffy",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Thatcher Ulrich",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Tuffy",
+   "url": "https://fonts.google.com/specimen/Tuffy",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Chiron Sung HK",
+   "slug": "chiron-sung-hk",
+   "cat": "R",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Tamcy",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Chiron+Sung+HK",
+   "url": "https://fonts.google.com/specimen/Chiron+Sung+HK",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Arsenal SC",
+   "slug": "arsenal-sc",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Andrij Shevchenko",
+   "styles": [
+    "400",
+    "700",
+    "400i",
+    "700i"
+   ],
+   "q": "Arsenal+SC",
+   "url": "https://fonts.google.com/specimen/Arsenal+SC",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Cascadia Mono",
+   "slug": "cascadia-mono",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Aaron Bell, Mohamad Dakak, Viktoriya Grabowska, Liron Lavi Turkenich",
+   "styles": [
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Cascadia+Mono",
+   "url": "https://fonts.google.com/specimen/Cascadia+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Iosevka Charon Mono",
+   "slug": "iosevka-charon-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Juliette Pluto",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "700",
+    "300i",
+    "400i",
+    "500i",
+    "700i"
+   ],
+   "q": "Iosevka+Charon+Mono",
+   "url": "https://fonts.google.com/specimen/Iosevka+Charon+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Iso",
+   "slug": "rubik-iso",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Iso",
+   "url": "https://fonts.google.com/specimen/Rubik+Iso",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Ubuntu Sans Mono",
+   "slug": "ubuntu-sans-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "Ubuntu Font Licence",
+   "designers": "Dalton Maag",
+   "styles": [
+    "400",
+    "500",
+    "600",
+    "700",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Ubuntu+Sans+Mono",
+   "url": "https://fonts.google.com/specimen/Ubuntu+Sans+Mono",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Distressed",
+   "slug": "rubik-distressed",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Distressed",
+   "url": "https://fonts.google.com/specimen/Rubik+Distressed",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Microbe",
+   "slug": "rubik-microbe",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Microbe",
+   "url": "https://fonts.google.com/specimen/Rubik+Microbe",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Lunasima",
+   "slug": "lunasima",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "The DocRepair Project, Google",
+   "styles": [
+    "400",
+    "700"
+   ],
+   "q": "Lunasima",
+   "url": "https://fonts.google.com/specimen/Lunasima",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Burned",
+   "slug": "rubik-burned",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Burned",
+   "url": "https://fonts.google.com/specimen/Rubik+Burned",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Vinyl",
+   "slug": "rubik-vinyl",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Vinyl",
+   "url": "https://fonts.google.com/specimen/Rubik+Vinyl",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Marker Hatch",
+   "slug": "rubik-marker-hatch",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Marker+Hatch",
+   "url": "https://fonts.google.com/specimen/Rubik+Marker+Hatch",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Gemstones",
+   "slug": "rubik-gemstones",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Gemstones",
+   "url": "https://fonts.google.com/specimen/Rubik+Gemstones",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Flow Block",
+   "slug": "flow-block",
+   "cat": "D",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Dan Ross",
+   "styles": [
+    "400"
+   ],
+   "q": "Flow+Block",
+   "url": "https://fonts.google.com/specimen/Flow+Block",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Iosevka Charon",
+   "slug": "iosevka-charon",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Juliette Pluto",
+   "styles": [
+    "300",
+    "400",
+    "500",
+    "700",
+    "300i",
+    "400i",
+    "500i",
+    "700i"
+   ],
+   "q": "Iosevka+Charon",
+   "url": "https://fonts.google.com/specimen/Iosevka+Charon",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik 80s Fade",
+   "slug": "rubik-80s-fade",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+80s+Fade",
+   "url": "https://fonts.google.com/specimen/Rubik+80s+Fade",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Beastly",
+   "slug": "rubik-beastly",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Beastly",
+   "url": "https://fonts.google.com/specimen/Rubik+Beastly",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Puddles",
+   "slug": "rubik-puddles",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Puddles",
+   "url": "https://fonts.google.com/specimen/Rubik+Puddles",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Lilex",
+   "slug": "lilex",
+   "cat": "M",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Mike Abbink, Paul van der Laan, Pieter van Rosmalen, Mikhael Khrustik",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i"
+   ],
+   "q": "Lilex",
+   "url": "https://fonts.google.com/specimen/Lilex",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Glitch Pop",
+   "slug": "rubik-glitch-pop",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Glitch+Pop",
+   "url": "https://fonts.google.com/specimen/Rubik+Glitch+Pop",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "LXGW Marker Gothic",
+   "slug": "lxgw-marker-gothic",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "LXGW",
+   "styles": [
+    "400"
+   ],
+   "q": "LXGW+Marker+Gothic",
+   "url": "https://fonts.google.com/specimen/LXGW+Marker+Gothic",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Libertinus Serif Display",
+   "slug": "libertinus-serif-display",
+   "cat": "D",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Philipp H. Poll",
+   "styles": [
+    "400"
+   ],
+   "q": "Libertinus+Serif+Display",
+   "url": "https://fonts.google.com/specimen/Libertinus+Serif+Display",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Ponomar",
+   "slug": "ponomar",
+   "cat": "D",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Aleksandr Andreev",
+   "styles": [
+    "400"
+   ],
+   "q": "Ponomar",
+   "url": "https://fonts.google.com/specimen/Ponomar",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Pixels",
+   "slug": "rubik-pixels",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Pixels",
+   "url": "https://fonts.google.com/specimen/Rubik+Pixels",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Broken Fax",
+   "slug": "rubik-broken-fax",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Broken+Fax",
+   "url": "https://fonts.google.com/specimen/Rubik+Broken+Fax",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Finlandica Headline",
+   "slug": "finlandica-headline",
+   "cat": "S",
+   "tug": false,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Helsinki Type Studio, Niklas Ekholm, Juho Hiilivirta, Jaakko Suomalainen",
+   "styles": [
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "100i",
+    "200i",
+    "300i",
+    "400i",
+    "500i",
+    "600i",
+    "700i",
+    "800i",
+    "900i"
+   ],
+   "q": "Finlandica+Headline",
+   "url": "https://fonts.google.com/specimen/Finlandica+Headline",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Flow Rounded",
+   "slug": "flow-rounded",
+   "cat": "D",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Dan Ross",
+   "styles": [
+    "400"
+   ],
+   "q": "Flow+Rounded",
+   "url": "https://fonts.google.com/specimen/Flow+Rounded",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Maps",
+   "slug": "rubik-maps",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Maps",
+   "url": "https://fonts.google.com/specimen/Rubik+Maps",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Maze",
+   "slug": "rubik-maze",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Maze",
+   "url": "https://fonts.google.com/specimen/Rubik+Maze",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Doodle Triangles",
+   "slug": "rubik-doodle-triangles",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Doodle+Triangles",
+   "url": "https://fonts.google.com/specimen/Rubik+Doodle+Triangles",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Lines",
+   "slug": "rubik-lines",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Lines",
+   "url": "https://fonts.google.com/specimen/Rubik+Lines",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Rubik Storm",
+   "slug": "rubik-storm",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NaN, Luke Prowse",
+   "styles": [
+    "400"
+   ],
+   "q": "Rubik+Storm",
+   "url": "https://fonts.google.com/specimen/Rubik+Storm",
+   "pv": null,
+   "preview": "gf",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "DejaVu Sans",
+   "slug": "dejavu-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "DejaVu",
+   "designers": "Bitstream, DejaVu fonts team",
+   "styles": null,
+   "q": null,
+   "url": "https://dejavu-fonts.github.io/",
+   "pv": "previews/DejaVuSans.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "DejaVu Serif",
+   "slug": "dejavu-serif",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "DejaVu",
+   "designers": "Bitstream, DejaVu fonts team",
+   "styles": null,
+   "q": null,
+   "url": "https://dejavu-fonts.github.io/",
+   "pv": "previews/DejaVuSerif.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "DejaVu Sans Mono",
+   "slug": "dejavu-sans-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "DejaVu",
+   "designers": "Bitstream, DejaVu fonts team",
+   "styles": null,
+   "q": null,
+   "url": "https://dejavu-fonts.github.io/",
+   "pv": "previews/DejaVuSansMono.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Liberation Sans",
+   "slug": "liberation-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Steve Matteson",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/liberationfonts/liberation-fonts",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Liberation Serif",
+   "slug": "liberation-serif",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Steve Matteson",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/liberationfonts/liberation-fonts",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Liberation Mono",
+   "slug": "liberation-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Steve Matteson",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/liberationfonts/liberation-fonts",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "DM Sans MN",
+   "slug": "dm-sans-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Colophon Foundry (DM Sans); Mongolian letters by gege-mn",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/gege-mn/dm-sans-mn",
+   "pv": "previews/DMSansMN.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Adwaita Sans",
+   "slug": "adwaita-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Rasmus Andersson (Inter), GNOME",
+   "styles": null,
+   "q": null,
+   "url": "https://gitlab.gnome.org/GNOME/adwaita-fonts",
+   "pv": "previews/AdwaitaSans.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Argentum Sans",
+   "slug": "argentum-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Julieta Ulanovsky (Montserrat), Cristiano Sobral",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/cssobral2013/Argentum-Sans",
+   "pv": "previews/ArgentumSans.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "FiraGO",
+   "slug": "firago",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Carrois Apostrophe, bBox Type",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/bBoxType/FiraGO",
+   "pv": "previews/FiraGO.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Hauora Sans",
+   "slug": "hauora-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Wayne Shih (WCYS)",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/WCYS-Co/Hauora-Sans",
+   "pv": "previews/HauoraSans.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Open Runde",
+   "slug": "open-runde",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Laurids Kern",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/lauridskern/open-runde",
+   "pv": "previews/OpenRunde.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "OpenDyslexic",
+   "slug": "opendyslexic",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Abbie Gonzalez",
+   "styles": null,
+   "q": null,
+   "url": "https://opendyslexic.org/",
+   "pv": "previews/OpenDyslexic.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "iA Writer Quattro",
+   "slug": "ia-writer-quattro",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Information Architects, from IBM Plex",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/iaolo/iA-Fonts",
+   "pv": "previews/iAWriterQuattro.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "DINish",
+   "slug": "dinish",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Bert Driehuis",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/playbeing/dinish",
+   "pv": "previews/DINish.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Libra Sans",
+   "slug": "libra-sans",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Stefan Peev, Context Ltd",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/libra-sans",
+   "pv": "previews/LibraSans.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Libra Sans Modern",
+   "slug": "libra-sans-modern",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Stefan Peev, Context Ltd",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/libra-sans-modern",
+   "pv": "previews/LibraSansModern.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "CMU Sans Serif",
+   "slug": "cmu-sans-serif",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Andrey V. Panov, after Donald Knuth",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/cmu-sans-serif",
+   "pv": "previews/CMUSansSerif.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "CMU Bright",
+   "slug": "cmu-bright",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Andrey V. Panov, after Donald Knuth",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/cmu-bright",
+   "pv": "previews/CMUBright.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Pfennig",
+   "slug": "pfennig",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Daniel Johnson",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/pfennig",
+   "pv": "previews/Pfennig.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Xolonium",
+   "slug": "xolonium",
+   "cat": "S",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Severin Meyer",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/xolonium",
+   "pv": "previews/Xolonium.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "CMU Serif",
+   "slug": "cmu-serif",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Andrey V. Panov, after Donald Knuth",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/cmu-serif",
+   "pv": "previews/CMUSerif.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "CMU Concrete",
+   "slug": "cmu-concrete",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Andrey V. Panov, after Donald Knuth",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/cmu-concrete",
+   "pv": "previews/CMUConcrete.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Libra Serif Modern",
+   "slug": "libra-serif-modern",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Stefan Peev, Context Ltd",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/libra-serif-modern",
+   "pv": "previews/LibraSerifModern.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Veleka",
+   "slug": "veleka",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Stefan Peev, Context Ltd",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/veleka",
+   "pv": "previews/Veleka.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Coelacanth",
+   "slug": "coelacanth",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Ben Whitmore",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/coelacanth",
+   "pv": "previews/Coelacanth.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Doulos SIL",
+   "slug": "doulos-sil",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "SIL International",
+   "styles": null,
+   "q": null,
+   "url": "https://software.sil.org/doulos/",
+   "pv": "previews/DoulosSIL.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Iosevka",
+   "slug": "iosevka",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Belleve Invis",
+   "styles": null,
+   "q": null,
+   "url": "https://typeof.net/Iosevka/",
+   "pv": "previews/Iosevka.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Adwaita Mono",
+   "slug": "adwaita-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Belleve Invis (Iosevka), GNOME",
+   "styles": null,
+   "q": null,
+   "url": "https://gitlab.gnome.org/GNOME/adwaita-fonts",
+   "pv": "previews/AdwaitaMono.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "iA Writer Mono",
+   "slug": "ia-writer-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Information Architects, from IBM Plex",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/iaolo/iA-Fonts",
+   "pv": "previews/iAWriterMono.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "iA Writer Duo",
+   "slug": "ia-writer-duo",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Information Architects, from IBM Plex",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/iaolo/iA-Fonts",
+   "pv": "previews/iAWriterDuo.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Pitagon Sans Mono",
+   "slug": "pitagon-sans-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Travis Tran",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/ThePitagon/pitagon-sans-mono",
+   "pv": "previews/PitagonSansMono.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Maple Mono",
+   "slug": "maple-mono",
+   "cat": "M",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "subframe7536",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/subframe7536/maple-font",
+   "pv": "previews/MapleMono.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Fantasque Sans Mono",
+   "slug": "fantasque-sans-mono",
+   "cat": "M",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Jany Belluz",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/belluzj/fantasque-sans",
+   "pv": "previews/FantasqueSansMono.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Hack",
+   "slug": "hack",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": "MIT",
+   "designers": "Source Foundry, from DejaVu Sans Mono",
+   "styles": null,
+   "q": null,
+   "url": "https://sourcefoundry.org/hack/",
+   "pv": "previews/Hack.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "IBM 3270",
+   "slug": "ibm-3270",
+   "cat": "M",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Ricardo Bánffy",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/rbanffy/3270font",
+   "pv": "previews/IBM3270.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "CMU Typewriter",
+   "slug": "cmu-typewriter",
+   "cat": "M",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Andrey V. Panov, after Donald Knuth",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/cmu-typewriter",
+   "pv": "previews/CMUTypewriter.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Fungal",
+   "slug": "fungal",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "Bitstream Vera",
+   "designers": "Jérémy Landes, Raphaël Bastide (Velvetyne)",
+   "styles": null,
+   "q": null,
+   "url": "https://gitlab.com/velvetyne/fungal",
+   "pv": "previews/Fungal.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Miama Nueva",
+   "slug": "miama-nueva",
+   "cat": "H",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Linus Romer",
+   "styles": null,
+   "q": null,
+   "url": "https://fontlibrary.org/en/font/miama-nueva",
+   "pv": "previews/MiamaNueva.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "free",
+   "family": "Pecita",
+   "slug": "pecita",
+   "cat": "H",
+   "tug": false,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Philippe Cochy",
+   "styles": null,
+   "q": null,
+   "url": "https://pecita.eu/",
+   "pv": "previews/Pecita.woff2",
+   "preview": "url",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Arial",
+   "slug": "arial",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/arial",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Bahnschrift",
+   "slug": "bahnschrift",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght"
+    }
+   ],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/bahnschrift",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Calibri",
+   "slug": "calibri",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/calibri",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Cambria",
+   "slug": "cambria",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/cambria",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Cascadia Code",
+   "slug": "cascadia-code",
+   "cat": "M",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght"
+    }
+   ],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/windows/terminal/cascadia-code",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Cascadia Mono",
+   "slug": "cascadia-mono",
+   "cat": "M",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght"
+    }
+   ],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/windows/terminal/cascadia-code",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Consolas",
+   "slug": "consolas",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/consolas",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Courier New",
+   "slug": "courier-new",
+   "cat": "M",
+   "tug": true,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/courier-new",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Microsoft Sans Serif",
+   "slug": "microsoft-sans-serif",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/microsoft-sans-serif",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Palatino Linotype",
+   "slug": "palatino-linotype",
+   "cat": "R",
+   "tug": false,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/palatino-linotype",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Segoe UI",
+   "slug": "segoe-ui",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/segoe-ui",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Segoe UI Variable",
+   "slug": "segoe-ui-variable",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght"
+    }
+   ],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/windows/apps/design/style/typography",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Tahoma",
+   "slug": "tahoma",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/tahoma",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Times New Roman",
+   "slug": "times-new-roman",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/times-new-roman",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "windows",
+   "family": "Verdana",
+   "slug": "verdana",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": null,
+   "designers": null,
+   "styles": null,
+   "q": null,
+   "url": "https://learn.microsoft.com/en-us/typography/font-list/verdana",
+   "pv": null,
+   "preview": "local",
+   "basedOn": null,
+   "zip": null,
+   "ttf": null,
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Unbounded MN",
+   "slug": "unbounded-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "NaN",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/UnboundedMN.zip",
+   "pv": "previews/UnboundedMN.woff2",
+   "preview": "url",
+   "basedOn": "Unbounded",
+   "zip": "UnboundedMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/UnboundedMN/UnboundedMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Extra Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/UnboundedMN/static/UnboundedMN-ExtraLight.ttf"
+    },
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/UnboundedMN/static/UnboundedMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/UnboundedMN/static/UnboundedMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/UnboundedMN/static/UnboundedMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/UnboundedMN/static/UnboundedMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/UnboundedMN/static/UnboundedMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/UnboundedMN/static/UnboundedMN-ExtraBold.ttf"
+    },
+    {
+     "style": "Black",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/UnboundedMN/static/UnboundedMN-Black.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Sofia Sans MN",
+   "slug": "sofia-sans-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 1,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Lettersoup, Botio Nikoltchev, Ani Petrova",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/SofiaSansMN.zip",
+   "pv": "previews/SofiaSansMN.woff2",
+   "preview": "url",
+   "basedOn": "Sofia Sans",
+   "zip": "SofiaSansMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/SofiaSansMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Thin",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-Thin.ttf"
+    },
+    {
+     "style": "Extra Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-ExtraLight.ttf"
+    },
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-ExtraBold.ttf"
+    },
+    {
+     "style": "Black",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-Black.ttf"
+    },
+    {
+     "style": "Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-Italic.ttf"
+    },
+    {
+     "style": "Thin Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-ThinItalic.ttf"
+    },
+    {
+     "style": "Extra Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-ExtraLightItalic.ttf"
+    },
+    {
+     "style": "Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-LightItalic.ttf"
+    },
+    {
+     "style": "Medium Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-MediumItalic.ttf"
+    },
+    {
+     "style": "Semi Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-SemiBoldItalic.ttf"
+    },
+    {
+     "style": "Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-BoldItalic.ttf"
+    },
+    {
+     "style": "Extra Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-ExtraBoldItalic.ttf"
+    },
+    {
+     "style": "Black Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansMN/static/SofiaSansMN-BlackItalic.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Sofia Sans Semi Condensed MN",
+   "slug": "sofia-sans-semi-condensed-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 1,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Lettersoup, Botio Nikoltchev, Ani Petrova",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/SofiaSansSemiCondensedMN.zip",
+   "pv": "previews/SofiaSansSemiCondensedMN.woff2",
+   "preview": "url",
+   "basedOn": "Sofia Sans Semi Condensed",
+   "zip": "SofiaSansSemiCondensedMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/SofiaSansSemiCondensedMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Thin",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-Thin.ttf"
+    },
+    {
+     "style": "Extra Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-ExtraLight.ttf"
+    },
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-ExtraBold.ttf"
+    },
+    {
+     "style": "Black",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-Black.ttf"
+    },
+    {
+     "style": "Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-Italic.ttf"
+    },
+    {
+     "style": "Thin Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-ThinItalic.ttf"
+    },
+    {
+     "style": "Extra Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-ExtraLightItalic.ttf"
+    },
+    {
+     "style": "Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-LightItalic.ttf"
+    },
+    {
+     "style": "Medium Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-MediumItalic.ttf"
+    },
+    {
+     "style": "Semi Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-SemiBoldItalic.ttf"
+    },
+    {
+     "style": "Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-BoldItalic.ttf"
+    },
+    {
+     "style": "Extra Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-ExtraBoldItalic.ttf"
+    },
+    {
+     "style": "Black Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansSemiCondensedMN/static/SofiaSansSemiCondensedMN-BlackItalic.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Sofia Sans Condensed MN",
+   "slug": "sofia-sans-condensed-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 1,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Lettersoup, Botio Nikoltchev, Ani Petrova",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/SofiaSansCondensedMN.zip",
+   "pv": "previews/SofiaSansCondensedMN.woff2",
+   "preview": "url",
+   "basedOn": "Sofia Sans Condensed",
+   "zip": "SofiaSansCondensedMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/SofiaSansCondensedMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Thin",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-Thin.ttf"
+    },
+    {
+     "style": "Extra Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-ExtraLight.ttf"
+    },
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-ExtraBold.ttf"
+    },
+    {
+     "style": "Black",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-Black.ttf"
+    },
+    {
+     "style": "Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-Italic.ttf"
+    },
+    {
+     "style": "Thin Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-ThinItalic.ttf"
+    },
+    {
+     "style": "Extra Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-ExtraLightItalic.ttf"
+    },
+    {
+     "style": "Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-LightItalic.ttf"
+    },
+    {
+     "style": "Medium Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-MediumItalic.ttf"
+    },
+    {
+     "style": "Semi Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-SemiBoldItalic.ttf"
+    },
+    {
+     "style": "Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-BoldItalic.ttf"
+    },
+    {
+     "style": "Extra Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-ExtraBoldItalic.ttf"
+    },
+    {
+     "style": "Black Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansCondensedMN/static/SofiaSansCondensedMN-BlackItalic.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Sofia Sans Extra Condensed MN",
+   "slug": "sofia-sans-extra-condensed-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 1,
+     "max": 1000,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Lettersoup, Botio Nikoltchev, Ani Petrova",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/SofiaSansExtraCondensedMN.zip",
+   "pv": "previews/SofiaSansExtraCondensedMN.woff2",
+   "preview": "url",
+   "basedOn": "Sofia Sans Extra Condensed",
+   "zip": "SofiaSansExtraCondensedMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/SofiaSansExtraCondensedMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Thin",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-Thin.ttf"
+    },
+    {
+     "style": "Extra Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-ExtraLight.ttf"
+    },
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-ExtraBold.ttf"
+    },
+    {
+     "style": "Black",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-Black.ttf"
+    },
+    {
+     "style": "Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-Italic.ttf"
+    },
+    {
+     "style": "Thin Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-ThinItalic.ttf"
+    },
+    {
+     "style": "Extra Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-ExtraLightItalic.ttf"
+    },
+    {
+     "style": "Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-LightItalic.ttf"
+    },
+    {
+     "style": "Medium Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-MediumItalic.ttf"
+    },
+    {
+     "style": "Semi Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-SemiBoldItalic.ttf"
+    },
+    {
+     "style": "Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-BoldItalic.ttf"
+    },
+    {
+     "style": "Extra Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-ExtraBoldItalic.ttf"
+    },
+    {
+     "style": "Black Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SofiaSansExtraCondensedMN/static/SofiaSansExtraCondensedMN-BlackItalic.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Yanone Kaffeesatz MN",
+   "slug": "yanone-kaffeesatz-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 200,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Yanone, Cyreal",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/YanoneKaffeesatzMN.zip",
+   "pv": "previews/YanoneKaffeesatzMN.woff2",
+   "preview": "url",
+   "basedOn": "Yanone Kaffeesatz",
+   "zip": "YanoneKaffeesatzMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/YanoneKaffeesatzMN/YanoneKaffeesatzMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Extra Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/YanoneKaffeesatzMN/static/YanoneKaffeesatzMN-ExtraLight.ttf"
+    },
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/YanoneKaffeesatzMN/static/YanoneKaffeesatzMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/YanoneKaffeesatzMN/static/YanoneKaffeesatzMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/YanoneKaffeesatzMN/static/YanoneKaffeesatzMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/YanoneKaffeesatzMN/static/YanoneKaffeesatzMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/YanoneKaffeesatzMN/static/YanoneKaffeesatzMN-Bold.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Jura MN",
+   "slug": "jura-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 300,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Daniel Johnson, Cyreal",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/JuraMN.zip",
+   "pv": "previews/JuraMN.woff2",
+   "preview": "url",
+   "basedOn": "Jura",
+   "zip": "JuraMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/JuraMN/JuraMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/JuraMN/static/JuraMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/JuraMN/static/JuraMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/JuraMN/static/JuraMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/JuraMN/static/JuraMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/JuraMN/static/JuraMN-Bold.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Alumni Sans MN",
+   "slug": "alumni-sans-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Robert Leuschke",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/AlumniSansMN.zip",
+   "pv": "previews/AlumniSansMN.woff2",
+   "preview": "url",
+   "basedOn": "Alumni Sans",
+   "zip": "AlumniSansMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/AlumniSansMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Thin",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-Thin.ttf"
+    },
+    {
+     "style": "Extra Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-ExtraLight.ttf"
+    },
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-ExtraBold.ttf"
+    },
+    {
+     "style": "Black",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-Black.ttf"
+    },
+    {
+     "style": "Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-Italic.ttf"
+    },
+    {
+     "style": "Thin Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-ThinItalic.ttf"
+    },
+    {
+     "style": "Extra Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-ExtraLightItalic.ttf"
+    },
+    {
+     "style": "Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-LightItalic.ttf"
+    },
+    {
+     "style": "Medium Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-MediumItalic.ttf"
+    },
+    {
+     "style": "Semi Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-SemiBoldItalic.ttf"
+    },
+    {
+     "style": "Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-BoldItalic.ttf"
+    },
+    {
+     "style": "Extra Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-ExtraBoldItalic.ttf"
+    },
+    {
+     "style": "Black Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansMN/static/AlumniSansMN-BlackItalic.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Alumni Sans SC MN",
+   "slug": "alumni-sans-sc-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Robert Leuschke",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/AlumniSansSCMN.zip",
+   "pv": "previews/AlumniSansSCMN.woff2",
+   "preview": "url",
+   "basedOn": "Alumni Sans SC",
+   "zip": "AlumniSansSCMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/AlumniSansSCMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Thin",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-Thin.ttf"
+    },
+    {
+     "style": "Extra Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-ExtraLight.ttf"
+    },
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-ExtraBold.ttf"
+    },
+    {
+     "style": "Black",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-Black.ttf"
+    },
+    {
+     "style": "Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-Italic.ttf"
+    },
+    {
+     "style": "Thin Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-ThinItalic.ttf"
+    },
+    {
+     "style": "Extra Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-ExtraLightItalic.ttf"
+    },
+    {
+     "style": "Light Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-LightItalic.ttf"
+    },
+    {
+     "style": "Medium Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-MediumItalic.ttf"
+    },
+    {
+     "style": "Semi Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-SemiBoldItalic.ttf"
+    },
+    {
+     "style": "Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-BoldItalic.ttf"
+    },
+    {
+     "style": "Extra Bold Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-ExtraBoldItalic.ttf"
+    },
+    {
+     "style": "Black Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansSCMN/static/AlumniSansSCMN-BlackItalic.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Alumni Sans Pinstripe MN",
+   "slug": "alumni-sans-pinstripe-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Robert Leuschke",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/AlumniSansPinstripeMN.zip",
+   "pv": "previews/AlumniSansPinstripeMN.woff2",
+   "preview": "url",
+   "basedOn": "Alumni Sans Pinstripe",
+   "zip": "AlumniSansPinstripeMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansPinstripeMN/AlumniSansPinstripeMN-Regular.ttf",
+   "files": [
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansPinstripeMN/AlumniSansPinstripeMN-Regular.ttf"
+    },
+    {
+     "style": "Italic",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AlumniSansPinstripeMN/AlumniSansPinstripeMN-Italic.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Wix Madefor Text MN",
+   "slug": "wix-madefor-text-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Dalton Maag",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/WixMadeforTextMN.zip",
+   "pv": "previews/WixMadeforTextMN.woff2",
+   "preview": "url",
+   "basedOn": "Wix Madefor Text",
+   "zip": "WixMadeforTextMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforTextMN/WixMadeforTextMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforTextMN/static/WixMadeforTextMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforTextMN/static/WixMadeforTextMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforTextMN/static/WixMadeforTextMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforTextMN/static/WixMadeforTextMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforTextMN/static/WixMadeforTextMN-ExtraBold.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Wix Madefor Display MN",
+   "slug": "wix-madefor-display-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 800,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Dalton Maag",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/WixMadeforDisplayMN.zip",
+   "pv": "previews/WixMadeforDisplayMN.woff2",
+   "preview": "url",
+   "basedOn": "Wix Madefor Display",
+   "zip": "WixMadeforDisplayMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforDisplayMN/WixMadeforDisplayMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforDisplayMN/static/WixMadeforDisplayMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforDisplayMN/static/WixMadeforDisplayMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforDisplayMN/static/WixMadeforDisplayMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforDisplayMN/static/WixMadeforDisplayMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/WixMadeforDisplayMN/static/WixMadeforDisplayMN-ExtraBold.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Murecho MN",
+   "slug": "murecho-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Neil Summerour",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/MurechoMN.zip",
+   "pv": "previews/MurechoMN.woff2",
+   "preview": "url",
+   "basedOn": "Murecho",
+   "zip": "MurechoMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MurechoMN/MurechoMN%5Bwght%5D.ttf",
+   "files": [
+    {
+     "style": "Thin",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MurechoMN/static/MurechoMN-Thin.ttf"
+    },
+    {
+     "style": "Extra Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MurechoMN/static/MurechoMN-ExtraLight.ttf"
+    },
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MurechoMN/static/MurechoMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MurechoMN/static/MurechoMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MurechoMN/static/MurechoMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MurechoMN/static/MurechoMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MurechoMN/static/MurechoMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MurechoMN/static/MurechoMN-ExtraBold.ttf"
+    },
+    {
+     "style": "Black",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MurechoMN/static/MurechoMN-Black.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Martian Mono MN",
+   "slug": "martian-mono-mn",
+   "cat": "M",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 800,
+     "def": 400
+    },
+    {
+     "tag": "wdth",
+     "min": 75,
+     "max": 112.5,
+     "def": 112.5
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Roman Shamin, Evil Martians",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/MartianMonoMN.zip",
+   "pv": "previews/MartianMonoMN.woff2",
+   "preview": "url",
+   "basedOn": "Martian Mono",
+   "zip": "MartianMonoMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MartianMonoMN/MartianMonoMN%5Bwdth%2Cwght%5D.ttf",
+   "files": [
+    {
+     "style": "Thin",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MartianMonoMN/static/MartianMonoMN-Thin.ttf"
+    },
+    {
+     "style": "Extra Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MartianMonoMN/static/MartianMonoMN-ExtraLight.ttf"
+    },
+    {
+     "style": "Light",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MartianMonoMN/static/MartianMonoMN-Light.ttf"
+    },
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MartianMonoMN/static/MartianMonoMN-Regular.ttf"
+    },
+    {
+     "style": "Medium",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MartianMonoMN/static/MartianMonoMN-Medium.ttf"
+    },
+    {
+     "style": "Semi Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MartianMonoMN/static/MartianMonoMN-SemiBold.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MartianMonoMN/static/MartianMonoMN-Bold.ttf"
+    },
+    {
+     "style": "Extra Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/MartianMonoMN/static/MartianMonoMN-ExtraBold.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Bona Nova MN",
+   "slug": "bona-nova-mn",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Capitalics, Mateusz Machalski, Andrzej Heidrich",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/BonaNovaMN.zip",
+   "pv": "previews/BonaNovaMN.woff2",
+   "preview": "url",
+   "basedOn": "Bona Nova",
+   "zip": "BonaNovaMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/BonaNovaMN/BonaNovaMN-Regular.ttf",
+   "files": [
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/BonaNovaMN/BonaNovaMN-Regular.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/BonaNovaMN/BonaNovaMN-Bold.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Bona Nova SC MN",
+   "slug": "bona-nova-sc-mn",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Capitalics, Mateusz Machalski, Andrzej Heidrich",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/BonaNovaSCMN.zip",
+   "pv": "previews/BonaNovaSCMN.woff2",
+   "preview": "url",
+   "basedOn": "Bona Nova SC",
+   "zip": "BonaNovaSCMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/BonaNovaSCMN/BonaNovaSCMN-Regular.ttf",
+   "files": [
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/BonaNovaSCMN/BonaNovaSCMN-Regular.ttf"
+    },
+    {
+     "style": "Bold",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/BonaNovaSCMN/BonaNovaSCMN-Bold.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Orangerie MN",
+   "slug": "orangerie-mn",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Oleg Pospelov, Jovanny Lemonad",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/releases/download/v1.1/OrangerieMN.zip",
+   "pv": "previews/OrangerieMN.woff2",
+   "preview": "url",
+   "basedOn": "Oranienbaum",
+   "zip": "OrangerieMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/OrangerieMN/OrangerieMN-Regular.ttf",
+   "files": [
+    {
+     "style": "Regular",
+     "url": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/OrangerieMN/OrangerieMN-Regular.ttf"
+    }
+   ]
+  },
+  {
+   "kind": "mn",
+   "family": "Jost MN",
+   "slug": "jost-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 100,
+     "max": 900,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Owen Earl",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/JostMN",
+   "pv": "previews/JostMN.woff2",
+   "preview": "url",
+   "basedOn": "Jost",
+   "zip": "JostMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/JostMN/JostMN%5Bwght%5D.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Tuul One MN",
+   "slug": "tuul-one-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Jovanny Lemonad",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/TuulOneMN",
+   "pv": "previews/TuulOneMN.woff2",
+   "preview": "url",
+   "basedOn": "Russo One",
+   "zip": "TuulOneMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/TuulOneMN/TuulOneMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Alto Sans MN",
+   "slug": "alto-sans-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Denis Masharov",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/AltoSansMN",
+   "pv": "previews/AltoSansMN.woff2",
+   "preview": "url",
+   "basedOn": "Tenor Sans",
+   "zip": "AltoSansMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/AltoSansMN/AltoSansMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Dela Gothic One MN",
+   "slug": "dela-gothic-one-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "artakana",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/DelaGothicOneMN",
+   "pv": "previews/DelaGothicOneMN.woff2",
+   "preview": "url",
+   "basedOn": "Dela Gothic One",
+   "zip": "DelaGothicOneMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/DelaGothicOneMN/DelaGothicOneMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Gidole MN",
+   "slug": "gidole-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Andreas Larsen",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/GidoleMN",
+   "pv": "previews/GidoleMN.woff2",
+   "preview": "url",
+   "basedOn": "Gidole",
+   "zip": "GidoleMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/GidoleMN/GidoleMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "El Messiri MN",
+   "slug": "el-messiri-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [
+    {
+     "tag": "wght",
+     "min": 400,
+     "max": 700,
+     "def": 400
+    }
+   ],
+   "lic": "OFL",
+   "designers": "Mohamed Gaber, Jovanny Lemonad",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/ElMessiriMN",
+   "pv": "previews/ElMessiriMN.woff2",
+   "preview": "url",
+   "basedOn": "El Messiri",
+   "zip": "ElMessiriMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/ElMessiriMN/ElMessiriMN%5Bwght%5D.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Plain One MN",
+   "slug": "plain-one-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Jovanny Lemonad, Pavel Emelyanov",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/PlainOneMN",
+   "pv": "previews/PlainOneMN.woff2",
+   "preview": "url",
+   "basedOn": "Prosto One",
+   "zip": "PlainOneMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/PlainOneMN/PlainOneMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Selenge Sans MN",
+   "slug": "selenge-sans-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Bernd Montag",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/SelengeSansMN",
+   "pv": "previews/SelengeSansMN.woff2",
+   "preview": "url",
+   "basedOn": "Sansation",
+   "zip": "SelengeSansMN",
+   "ttf": "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/build/SelengeSansMN/SelengeSansMN-Regular.ttf",
+   "files": []
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+// Build MonFont's static, indexable pages (built-in modules only):
+//   node tools/build_pages.mjs [--date YYYY-MM-DD] [--collections FILE] [--pairings FILE] [--guides DIR]
+// Reads data/library.json (tools/export_lib.mjs), mogul.json, and when present data/collections.json and
+// content/guides/*.json. Deletes and rewrites only what it owns: font/, mogul/, collection/, guide/,
+// sitemap.xml, robots.txt, 404.html. Output is deterministic: the only date is --date (default today).
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "https://monfont.space";
+const args = process.argv.slice(2);
+const arg = (name, def) => { const i = args.indexOf("--" + name); return i >= 0 ? args[i + 1] : def; };
+const today = new Date();
+const DATE = arg("date", `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(DATE)) throw new Error("--date must be YYYY-MM-DD");
+const COLLECTIONS = path.resolve(ROOT, arg("collections", "data/collections.json"));
+const GUIDES = path.resolve(ROOT, arg("guides", "content/guides"));
+
+const LIBRARY = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "library.json"), "utf8"));
+const MOGUL = JSON.parse(fs.readFileSync(path.join(ROOT, "mogul.json"), "utf8"));
+const S = LIBRARY.strings, K = LIBRARY.constants, PRESETS = K.PRESETS;
+const readJson = (file, what) => {
+  if (!fs.existsSync(file)) { console.log(`note: ${what} not found (${path.relative(ROOT, file)}), skipping those pages`); return null; }
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+};
+
+// ---------- helpers ----------
+const slugOf = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const cssName = s => "'" + String(s).replace(/[\\'"<>]/g, "") + "'";
+const mnText = v => v == null ? "" : typeof v === "string" ? v : (v.mn ?? "");
+const byName = (a, b) => a.localeCompare(b, "en", { sensitivity: "base" });
+const ext = (href, text, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+const uniqChars = s => [...new Set([...s])].join("");
+const LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="currentColor"/><path d="M33 24H68V36H45V45H60V57H45V76H33Z" fill="var(--bg)"/></svg>';
+const FAVICON = (() => { const m = /<link rel="icon" href="([^"]+)">/.exec(fs.readFileSync(path.join(ROOT, "index.html"), "utf8")); if (!m) throw new Error("favicon not found in index.html"); return m[1]; })();
+const NAV = [["/font/", "Фонтууд"], ["/collection/", "Цуглуулга"], ["/guide/", "Заавар"], ["/mogul/", "Mogul фонтууд"]];
+const SENTENCE = PRESETS.sentence;
+
+// Inline script: the text box updates the previews; previews of fonts that only work when installed
+// (Windows, Mogul, local-only) are dimmed when this computer doesn't have the font.
+const SCRIPT = `<script>(()=>{const i=document.getElementById("try"),b=[...document.querySelectorAll("[data-pv]")];if(i)i.addEventListener("input",()=>{for(const e of b)e.textContent=i.value.trim()?i.value:e.dataset.pv});const c=document.createElement("canvas").getContext("2d"),w=f=>{c.font="40px "+f;return c.measureText("\\u04e8\\u043d\\u0434\\u04e9\\u0440 \\u04ae\\u04af\\u043b\\u0441 Mmwil 0123").width};for(const p of document.querySelectorAll("[data-local]")){const f='"'+p.dataset.local+'"';if(!["monospace","serif","sans-serif"].some(g=>w(f+", "+g)!==w(g)))p.classList.add("missing")}})();</script>`;
+
+function page({ url, title, desc, crumbs, head = "", body, section, noindex = false, script = false }) {
+  const canonical = SITE + url;
+  const ld = crumbs && crumbs.length ? JSON.stringify({
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + (href || url) })),
+  }).replace(/</g, "\\u003c") : "";
+  return `<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MonFont">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141416">
+<link rel="icon" href="${FAVICON}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&amp;text=MonFont&amp;display=swap">
+<link rel="stylesheet" href="/assets/pages.css">
+${head}${ld ? `<script type="application/ld+json">${ld}</script>\n` : ""}</head>
+<body>
+<header class="site"><div class="wrap"><a class="mark" href="/" aria-label="MonFont: нүүр хуудас">${LOGO}<span class="wm">MonFont</span></a>
+<nav aria-label="Хэсгүүд">${NAV.map(([h, t]) => `<a href="${h}"${section === h ? ' aria-current="true"' : ""}>${t}</a>`).join("")}</nav></div></header>
+<main class="wrap">
+${crumbs && crumbs.length ? `<nav class="crumbs" aria-label="Байршил"><ol>${crumbs.map(([name, href], i) => i === crumbs.length - 1 ? `<li aria-current="page">${esc(name)}</li>` : `<li><a href="${href}">${esc(name)}</a></li>`).join("")}</ol></nav>\n` : ""}${body}
+</main>
+<footer><div class="wrap">
+<nav aria-label="Холбоосууд"><a href="/">MonFont</a><a href="/font/">Бүх фонт</a><a href="/collection/">Цуглуулга</a><a href="/guide/">Заавар</a><a href="/mogul/">Mogul фонтууд</a></nav>
+<p>Ө ө Ү ү үсэг бүрэн фонтыг олж, зар сурталчилгаанд ашиглаж болох эсэхийг харуулна. Лицензийн мэдээлэл нь лавлагаа бөгөөд хуулийн зөвлөгөө биш.</p>
+</div></footer>
+${script ? SCRIPT + "\n" : ""}</body>
+</html>
+`;
+}
+
+// ---------- output ----------
+const OWNED_DIRS = ["font", "mogul", "collection", "guide"];
+for (const d of OWNED_DIRS) fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
+const written = { font: 0, mogul: 0, collection: 0, guide: 0, other: 0 };
+let bytes = 0;
+const sitemap = [{ loc: SITE + "/", lastmod: DATE }];
+function write(url, html, { sitemap: inMap = true, lastmod = DATE } = {}) {
+  const rel = url.endsWith("/") ? url + "index.html" : url;
+  const file = path.join(ROOT, ...rel.split("/").filter(Boolean));
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+  bytes += Buffer.byteLength(html);
+  const top = rel.split("/")[1];
+  written[top in written ? top : "other"]++;
+  if (inMap) sitemap.push({ loc: SITE + url, lastmod });
+}
+
+// ---------- library ----------
+// One page per family. Cascadia Code/Mono are both a Google font and a Windows font: one page, the free record.
+const pages = new Map();   // slug -> { e, alsoWindows }
+for (const e of LIBRARY.fonts) {
+  const p = pages.get(e.slug);
+  if (!p) pages.set(e.slug, { e, alsoWindows: false });
+  else if (p.e.family !== e.family) throw new Error(`slug clash: ${p.e.family} / ${e.family}`);
+  else if (e.kind === "windows") p.alsoWindows = true;
+}
+const LIB = [...pages.values()].map(p => Object.assign(p.e, { alsoWindows: p.alsoWindows }));
+const LIB_BY_NAME = new Map(LIB.map(e => [e.family.toLowerCase(), e]));
+const fontUrl = e => `/font/${e.slug}/`;
+const CAT_ORDER = ["S", "R", "D", "H", "M"];
+const catWord = c => (S.cat[c] && S.cat[c].mn) || c;
+
+// Mogul rows: [name, real, designer, maker, lic c/w/u/fc/fp/o, url, original has Ө/Ү y/n/u, look-alike, confidence h/m/l, short real, short maker]
+const MOGUL_ROWS = MOGUL.rows.filter(r => r[1]);
+const mogulSlugs = new Map();
+for (const r of MOGUL_ROWS) {
+  const s = slugOf(r[0]);
+  if (!s) throw new Error("empty mogul slug: " + r[0]);
+  if (mogulSlugs.has(s)) throw new Error(`mogul slug clash: ${r[0]} / ${mogulSlugs.get(s)[0]}`);
+  mogulSlugs.set(s, r);
+}
+const mogulUrl = r => `/mogul/${slugOf(r[0])}/`;
+const mogulAlts = new Map();   // library family (lower) -> mogul rows it replaces
+for (const r of MOGUL_ROWS) if (r[7]) { const k = r[7].toLowerCase(); if (!mogulAlts.has(k)) mogulAlts.set(k, []); mogulAlts.get(k).push(r); }
+
+// ---------- font loading ----------
+const gfName = e => e.q.split(":")[0];
+const gfWeights = e => {
+  const up = [...new Set(e.styles.filter(s => !s.endsWith("i")).map(Number))].sort((a, b) => a - b);
+  if (!up.length) return { regular: 400, bold: null };
+  const regular = up.includes(400) ? 400 : up.reduce((a, b) => Math.abs(b - 400) < Math.abs(a - 400) ? b : a);
+  return { regular, bold: up.includes(700) && regular !== 700 ? 700 : null };
+};
+const gfFamilyParam = (e, bold) => {
+  const w = gfWeights(e);
+  const ws = [w.regular, bold ? w.bold : null].filter(Boolean);
+  return ws.length === 1 && ws[0] === 400 ? gfName(e) : `${gfName(e)}:wght@${ws.join(";")}`;
+};
+const gfLink = (list, text) => `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${list.map(p => "family=" + p).join("&amp;")}${text ? "&amp;text=" + encodeURIComponent(text) : ""}&amp;display=swap">\n`;
+const pvAlias = e => "pv-" + e.slug;
+const faceCss = e => `@font-face{font-family:${cssName(pvAlias(e))};src:url(/${e.pv}) format("woff2");font-display:swap}`;
+// How one font is shown: { css: font-family value, local: true if it only works when installed }
+function fontStack(e) {
+  if (e.preview === "gf") return { css: `${cssName(e.family)}, sans-serif`, local: false };
+  if (e.pv) return { css: `${cssName(pvAlias(e))}, sans-serif`, local: false };
+  return { css: `${cssName(e.family)}, sans-serif`, local: true };
+}
+// <head> for showing a set of fonts: Google families batched (8 per request), previews as @font-face.
+function fontsHead(list, { bold = false, text = null } = {}) {
+  let out = "";
+  const gf = list.filter(e => e.preview === "gf");
+  for (let i = 0; i < gf.length; i += 8) out += gfLink(gf.slice(i, i + 8).map(e => gfFamilyParam(e, bold)), text);
+  const faces = list.filter(e => e.preview !== "gf" && e.pv).map(faceCss);
+  if (faces.length) out += `<style>${faces.join("")}</style>\n`;
+  return out;
+}
+
+// ---------- shared bits ----------
+const localNote = e => e.kind === "windows" ? "Windows дээр суусан бол харагдана." : "Таны компьютерт суусан бол харагдана.";
+function previewBlock(e, stack, { bold, localName } = {}) {
+  const st = `style="font-family:${esc(stack.css)}"`;
+  return `<section class="preview"${stack.local ? ` data-local="${esc(localName || e.family)}"` : ""} aria-label="Жишээ">
+<input id="try" type="text" placeholder="Өөрийн текстээ бичээд үзээрэй" aria-label="Жишээ текст" autocomplete="off">
+<p class="big" ${st} data-pv="${esc(SENTENCE)}">${esc(SENTENCE)}</p>
+${bold ? `<p class="bold" ${st} data-pv="${esc(SENTENCE)}">${esc(SENTENCE)}</p>\n` : ""}<p class="full" ${st}>${esc(PRESETS.full)}</p>
+${stack.local ? `<p class="note">${esc(localName ? "Таны компьютерт суусан бол харагдана." : localNote(e))}</p>\n` : ""}</section>`;
+}
+// live: the page's text box may change the sample (only where the full font is loaded, not a text= subset)
+const fontCard = (e, sampleText, extra = "", live = false) => {
+  const stack = fontStack(e);
+  const sample = stack.local ? "" : `<span class="s" style="font-family:${esc(stack.css)}"${live ? ` data-pv="${esc(sampleText)}"` : ""}>${esc(sampleText)}</span>`;
+  return `<li><a href="${fontUrl(e)}"><span class="n">${esc(e.family)}</span>${sample}${extra || (stack.local ? `<span class="d">${esc(e.kind === "windows" ? "Windows-тэй ирдэг" : catWord(e.cat))}</span>` : "")}</a></li>`;
+};
+const kindOrder = { free: 0, mn: 1, windows: 2 };
+
+// ---------- font pages ----------
+function similarFonts(e) {
+  // 6 others of the same category: same kind first, then the rest, each walked from just after this font (deterministic)
+  const same = LIB.filter(x => x.cat === e.cat && x !== e);
+  const rot = arr => { const s = arr.slice().sort((a, b) => byName(a.family, b.family)); const i = s.findIndex(x => byName(x.family, e.family) > 0); return i < 0 ? s : [...s.slice(i), ...s.slice(0, i)]; };
+  const pick = [...rot(same.filter(x => x.kind === e.kind)), ...rot(same.filter(x => x.kind !== e.kind))];
+  // a preview we can show beats a local-only one
+  const shown = pick.filter(x => !fontStack(x).local), local = pick.filter(x => fontStack(x).local);
+  return [...shown, ...local].slice(0, 6);
+}
+
+function fontPage(e) {
+  const tugTxt = e.tug ? ", ₮ тэмдэгтэй" : "";
+  let title, desc;
+  if (e.kind === "mn") {
+    title = `${e.family} — Ө ө Ү ү ₮ нэмсэн үнэгүй фонт | MonFont`;
+    desc = `${e.family} бол ${e.basedOn} фонтод Ө ө Ү ү ₮ нэмсэн MN хувилбар бөгөөд нээлттэй лицензтэй (OFL) тул зар сурталчилгаа, лого, хэвлэл, видео, вэбэд үнэгүй ашиглаж болно.`;
+  } else if (e.kind === "windows") {
+    title = `${e.family} — Windows-тэй ирдэг, Ө, Ү үсэгтэй фонт | MonFont`;
+    desc = `${e.family} фонт Windows-тэй ирдэг, Ө ө Ү ү үсэгтэй${tugTxt}; зар сурталчилгаа, лого, хэвлэл, видеонд ашиглаж болох ч вэб сайтад байршуулах, бусдад өгөхийг хориглоно.`;
+  } else {
+    title = `${e.family} фонт татах — Ө, Ү үсэгтэй, үнэгүй | MonFont`;
+    desc = `${e.family} фонт Ө ө Ү ү үсэгтэй${tugTxt}, нээлттэй лицензтэй (${e.lic}) тул зар сурталчилгаа, лого, хэвлэл, видео, вэбэд үнэгүй ашиглаж болно.`;
+  }
+  const stack = fontStack(e);
+  const bold = e.preview === "gf" && !!gfWeights(e).bold;
+  const similar = similarFonts(e);
+  let head = "";
+  if (e.preview === "gf") head += gfLink([gfFamilyParam(e, true)]);       // full Cyrillic + Latin, so typed letters work
+  else if (e.pv) head += `<style>${faceCss(e)}</style>\n`;
+  head += fontsHead(similar.filter(x => x.preview === "gf"), { text: SENTENCE });
+  const simFaces = similar.filter(x => x.preview !== "gf" && x.pv && x !== e).map(faceCss);
+  if (simFaces.length) head += `<style>${simFaces.join("")}</style>\n`;
+
+  const chips = [`<li>${esc(catWord(e.cat))}</li>`];
+  if (e.designers) chips.push(`<li>${esc(e.kind === "mn" ? `${e.designers} · ${S.mnAdditions}` : e.designers)}</li>`);
+  chips.push(`<li class="ok">Ө ө Ү ү ✓</li>`);
+  if (e.tug) chips.push(`<li>₮ байгаа</li>`);
+  if (e.axes.length) chips.push(`<li>Variable</li>`);
+  if (e.kind === "mn") chips.push(`<li>MN хувилбар</li>`, `<li>${esc(e.basedOn)} фонт дээр суурилсан</li>`);
+  if (e.kind === "windows" || e.alsoWindows) chips.push(`<li>Windows-тэй ирдэг</li>`);
+
+  // Get it
+  let get;
+  if (e.kind === "mn") get = `<a class="btn primary" href="#download">Татах</a>`;   // the download box below has the links
+  else if (e.kind === "windows") get = ext(e.url, "Microsoft-ын хуудсыг үзэх", "btn primary");
+  else get = ext(e.url, /^https:\/\/fonts\.google\.com\//.test(e.url) ? "Google Fonts-оос татах" : "Эх сурвалжаас татах", "btn primary");
+  const open = `<a class="btn" href="/?font=${e.slug}">MonFont дээр нээх</a>`;
+
+  // Licence
+  let lic;
+  if (e.kind === "windows") {
+    lic = `<span class="badge info">${esc(S.libWin)}</span>
+<p>${esc(S.vWin)}</p>
+<dl class="facts"><dt>${esc(S.fLicense)}</dt><dd>Microsoft Windows</dd><dt>${esc(S.fLicenseUrl)}</dt><dd>${ext(K.MS_FAQ, "Microsoft Font FAQ")}</dd><dt>${esc(S.fSource)}</dt><dd>${ext(e.url, e.url.replace(/^https:\/\//, ""))}</dd></dl>`;
+  } else {
+    const licUrl = K.LICENSE_URLS[e.lic];
+    lic = `<span class="badge ok">${esc(S.licFree[e.lic])}</span>
+<p>${esc(S.vFree[e.lic])}${e.alsoWindows ? " Энэ фонт Windows-тэй ч хамт ирдэг." : ""}</p>
+<dl class="facts">${e.designers ? `<dt>${esc(S.fDesigner)}</dt><dd>${esc(e.kind === "mn" ? `${e.designers} · ${S.mnAdditions}` : e.designers)}</dd>` : ""}<dt>${esc(S.fLicense)}</dt><dd>${licUrl ? ext(licUrl, e.lic) : esc(e.lic)}</dd><dt>${esc(S.fSource)}</dt><dd>${ext(e.kind === "mn" ? K.MN_REPO : e.url, (e.kind === "mn" ? K.MN_REPO : e.url).replace(/^https:\/\//, ""))}</dd></dl>`;
+  }
+  lic += `\n<p class="muted">${esc(S.libLicNote)}</p>`;
+
+  // MN files
+  let files = "";
+  if (e.kind === "mn") {
+    const zip = /\.zip$/.test(e.url);
+    const list = e.files.length
+      ? `<h3>${esc(S.filesH)}</h3>\n<ul class="files">${e.files.map(f => `<li><a href="${esc(f.url)}" download>${esc(f.style)}</a></li>`).join("")}</ul>\n<p class="muted">${esc(S.filesNote)}</p>`
+      : `<p><a href="${esc(e.ttf)}" download>Үндсэн файл (.ttf)</a></p>`;
+    files = `<section class="box" id="download"><h2>Татах</h2>
+<p>${zip ? "Бүх файлыг нэг .zip файлаар татна." : "mn-font-editions дахь фонтын хавтас нээгдэнэ."}</p>
+<div class="btns">${ext(e.url, "MN хувилбарыг mn-font-editions-оос татах", "btn primary")}</div>
+${list}
+</section>\n`;
+  }
+
+  const moguls = (mogulAlts.get(e.family.toLowerCase()) || []).slice().sort((a, b) => byName(a[0], b[0]));
+  const mogulSec = moguls.length ? `<section><h2>${esc(S.mfReplaces)}</h2>
+<p>Mogul багцын эдгээр фонтын оронд ${esc(e.family)} фонтыг ашиглаж болно.</p>
+<ul class="links">${moguls.map(r => `<li><a href="${mogulUrl(r)}">Mogul ${esc(r[0])}</a></li>`).join("")}</ul></section>\n` : "";
+
+  const crumbs = [["MonFont", "/"], ["Фонтууд", "/font/"], [e.family, fontUrl(e)]];
+  const body = `<h1>${esc(e.family)}</h1>
+<p class="lead">${esc(desc)}</p>
+<ul class="meta">${chips.join("")}</ul>
+${previewBlock(e, stack, { bold })}
+<div class="btns">${get}${open}</div>
+${files}<section class="box"><h2>Лиценз</h2>
+${lic}
+</section>
+${mogulSec}<section><h2>Төстэй фонтууд</h2>
+<ul class="cards">${similar.map(x => fontCard(x, SENTENCE)).join("")}</ul></section>`;
+  write(fontUrl(e), page({ url: fontUrl(e), title, desc, crumbs, head, body, section: "/font/", script: true }));
+}
+for (const e of LIB) fontPage(e);
+
+// font index
+{
+  const free = LIB.filter(e => e.kind === "free"), mnE = LIB.filter(e => e.kind === "mn");
+  const win = LIBRARY.fonts.filter(e => e.kind === "windows").map(e => LIB_BY_NAME.get(e.family.toLowerCase()));
+  const group = (h, status, list) => `<section><h2>${esc(h)} <span class="muted">${list.length}</span></h2>
+<p>${esc(status)}</p>
+${CAT_ORDER.map(c => { const l = list.filter(e => e.cat === c).sort((a, b) => byName(a.family, b.family)); return l.length ? `<h3>${esc(catWord(c))}</h3>\n<ul class="links">${l.map(e => `<li><a href="${fontUrl(e)}">${esc(e.family)}</a>${e.tug ? " <small>₮</small>" : ""}</li>`).join("")}</ul>` : ""; }).filter(Boolean).join("\n")}
+</section>`;
+  const c = LIBRARY.counts;
+  const desc = `Ө ө Ү ү үсэг бүрэн ${c.free} үнэгүй фонт, Ө, Ү үсэг нэмсэн ${c.mn} MN хувилбар, Windows-тэй ирдэг ${c.windows} фонт. Фонт бүрийн лиценз, татах холбоос, жишээ.`;
+  const body = `<h1>Монгол үсэгтэй фонтууд</h1>
+<p class="lead">${esc(desc)}</p>
+<ul class="az"><li><a href="#free">${esc(S.libFree)}</a></li><li><a href="#mn">MN хувилбар</a></li><li><a href="#windows">${esc(S.libWin)}</a></li></ul>
+<div id="free">${group(S.libFree, S.libFreeStatus.trim(), free)}</div>
+<div id="mn">${group("MN хувилбар", S.libMnStatus, mnE)}</div>
+<div id="windows">${group(S.libWin, S.libWinStatus, win)}</div>`;
+  write("/font/", page({ url: "/font/", title: "Ө, Ү үсэгтэй бүх фонт: лиценз, татах холбоос | MonFont", desc, crumbs: [["MonFont", "/"], ["Фонтууд", "/font/"]], body, section: "/font/" }));
+}
+
+// ---------- Mogul pages ----------
+const realShort = r => r[9] || r[1];
+const mogulLicClass = c => c === "fc" || c === "o" ? "ok" : c === "w" ? "info" : c === "c" || c === "fp" ? "warn" : "";
+const WINDOWS_FAMS = new Map(LIBRARY.fonts.filter(e => e.kind === "windows").map(e => [e.family.toLowerCase(), e]));
+const bySameOriginal = new Map();
+for (const r of MOGUL_ROWS) { const k = realShort(r).toLowerCase(); if (!bySameOriginal.has(k)) bySameOriginal.set(k, []); bySameOriginal.get(k).push(r); }
+for (const r of MOGUL_ROWS) {
+  const name = "Mogul " + r[0], url = mogulUrl(r), real = realShort(r), guess = r[8] === "l";
+  const licWord = S.mLic[r[4]] || S.mLic.u;
+  const alt = r[7] ? LIB_BY_NAME.get(r[7].toLowerCase()) : null;
+  const first = `Энэ фонт нь ${real} фонтын нэрийг өөрчилсөн хуулбар${guess ? " байж магадгүй" : ""}.`;
+  const desc = `${name} нь ${real} фонтын нэрийг өөрчилсөн хуулбар${guess ? " байж магадгүй" : ""}. Эх фонтын лиценз: ${licWord}.` + (r[7] ? ` Үнэгүй орлох фонт: ${r[7]}.` : "");
+  const lead = r[7] ? S.mogulLead : S.mogulLead.replace(/\s*Монгол үсэгтэй, үнэгүй орлох фонтыг доор санал болгов\.$/, "");
+  const rows = [];
+  const row = (k, v) => { if (v) rows.push(`<dt>${esc(k)}</dt><dd>${v}</dd>`); };
+  row(S.mfOrig, esc(r[1] + (guess ? ` (${S.mogulGuess})` : "")));
+  row(S.mfDesigner, esc(r[2]));
+  row(S.mfMaker, esc(r[3]));
+  row(S.mfLic, esc(licWord));
+  if (r[5]) row(S.mfSource, ext(r[5], r[5].replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")));
+  if (S.mOy[r[6]]) row(S.mfOy, esc(S.mOy[r[6]]));
+  if (r[7]) row(S.mfAlt, alt ? `<a href="${fontUrl(alt)}">${esc(alt.family)}</a>` : esc(r[7]));
+  let licExtra = "";
+  if (r[4] === "w") {
+    const base = WINDOWS_FAMS.get(real.toLowerCase());
+    licExtra = `<p>Microsoft нь Windows-ын фонтыг өөрчлөхийг зөвшөөрдөггүй.${base ? ` Оронд нь Windows-тэй хамт ирдэг жинхэнэ <a href="${fontUrl(LIB_BY_NAME.get(base.family.toLowerCase()))}">${esc(base.family)}</a> фонтыг ашиглаарай: Ө, Ү бүрэн бий.` : ""}</p>\n`;
+  }
+  const siblings = (bySameOriginal.get(real.toLowerCase()) || []).filter(x => x !== r).sort((a, b) => byName(a[0], b[0]));
+  let head = "";
+  if (alt) head += fontsHead([alt], { text: SENTENCE });
+  const body = `<h1>${esc(name)}</h1>
+<p class="lead">${esc(first)}</p>
+<p>${esc(lead)}</p>
+${previewBlock(null, { css: `${cssName(name)}, sans-serif`, local: true }, { localName: name })}
+<section class="box"><h2>Жинхэнэ нэр, лиценз</h2>
+<span class="badge ${mogulLicClass(r[4])}">${esc(S.mfLic)}: ${esc(licWord)}</span>
+<p>${esc(S.licMogulT)}</p>
+${licExtra}<dl class="facts">${rows.join("")}</dl>
+<p class="muted">${esc(S.mogulLicNote)}</p>
+</section>
+${alt ? `<section><h2>${esc(S.mfAlt)}</h2>
+<p>Монгол үсэгтэй, зар сурталчилгаанд ашиглаж болох фонт:</p>
+<ul class="cards">${fontCard(alt, SENTENCE)}</ul></section>\n` : ""}${siblings.length ? `<section><h2>Ижил эх фонттой Mogul фонтууд</h2>
+<ul class="links">${siblings.map(x => `<li><a href="${mogulUrl(x)}">Mogul ${esc(x[0])}</a></li>`).join("")}</ul></section>\n` : ""}`;
+  write(url, page({
+    url, title: `${name} гэж ямар фонт вэ? Жинхэнэ нэр, лиценз, орлох фонт | MonFont`, desc,
+    crumbs: [["MonFont", "/"], ["Mogul фонтууд", "/mogul/"], [name, url]], head, body, section: "/mogul/", script: true,
+  }));
+}
+// Mogul index, A–Z
+{
+  const sorted = MOGUL_ROWS.slice().sort((a, b) => byName(a[0], b[0]));
+  const letter = r => /^[a-z]/i.test(r[0]) ? r[0][0].toUpperCase() : "0–9";
+  const groups = new Map();
+  for (const r of sorted) { const l = letter(r); if (!groups.has(l)) groups.set(l, []); groups.get(l).push(r); }
+  const keys = [...groups.keys()].sort((a, b) => (a === "0–9") - (b === "0–9") || a.localeCompare(b));
+  const anchor = l => l === "0–9" ? "n" : l.toLowerCase();
+  const intro = S.libMogulNote.split(/(?<=\.)\s+/).slice(0, 2).join(" ");
+  const desc = `Mogul багцад ${MOGUL.rows.length} фонт бий. Үүнээс ${MOGUL_ROWS.length} фонтын жинхэнэ нэр, эх фонтын лицензийг энд харуулна.`;
+  const body = `<h1>Mogul фонтууд</h1>
+<p class="lead">${esc(intro)}</p>
+<p>${esc(desc)}</p>
+<ul class="az">${keys.map(l => `<li><a href="#${anchor(l)}">${l}</a></li>`).join("")}</ul>
+${keys.map(l => `<section id="${anchor(l)}"><h2>${l}</h2>
+<ul class="links">${groups.get(l).map(r => `<li><a href="${mogulUrl(r)}">Mogul ${esc(r[0])}</a> <small>${esc(realShort(r))}</small></li>`).join("")}</ul></section>`).join("\n")}
+<p class="muted">${esc(S.mogulLicNote)}</p>`;
+  write("/mogul/", page({ url: "/mogul/", title: `Mogul фонтууд гэж юу вэ? ${MOGUL_ROWS.length} фонтын жинхэнэ нэр | MonFont`, desc, crumbs: [["MonFont", "/"], ["Mogul фонтууд", "/mogul/"]], body, section: "/mogul/" }));
+}
+
+// ---------- collections ----------
+{
+  const data = readJson(COLLECTIONS, "collections");
+  const cols = data && Array.isArray(data.collections) ? data.collections : [];
+  const done = [];
+  for (const c of cols) {
+    const slug = slugOf(c.slug || mnText(c.name) || "");
+    const name = mnText(c.name);
+    if (!slug || !name) { console.log("note: collection without slug or name skipped"); continue; }
+    if (done.some(d => d.slug === slug)) throw new Error("collection slug clash: " + slug);
+    const fonts = [];
+    for (const fam of c.fonts || []) {
+      const e = LIB_BY_NAME.get(String(fam).toLowerCase());
+      if (e) fonts.push(e); else console.log(`note: collection ${slug}: "${fam}" is not in the library, left out`);
+    }
+    const sample = mnText(c.sample) || SENTENCE;
+    const blurb = mnText(c.blurb);
+    const url = `/collection/${slug}/`;
+    const desc = blurb || `${name}: Ө, Ү үсэгтэй ${fonts.length} фонт.`;
+    const body = `<h1>${esc(name)}</h1>
+${blurb ? `<p class="lead">${esc(blurb)}</p>\n` : ""}<section class="preview" aria-label="Жишээ текст"><input id="try" type="text" placeholder="Өөрийн текстээ бичээд үзээрэй" aria-label="Жишээ текст" autocomplete="off"><p class="note">Доорх ${fonts.length} фонт бүгд Ө ө Ү ү үсэгтэй.</p></section>
+<ul class="cards">${fonts.map(e => fontCard(e, sample, fontStack(e).local ? `<span class="d">${esc(localNote(e))}</span>` : "", true)).join("")}</ul>`;
+    write(url, page({ url, title: `${name} — Ө, Ү үсэгтэй фонтууд | MonFont`, desc, crumbs: [["MonFont", "/"], ["Цуглуулга", "/collection/"], [name, url]], head: fontsHead(fonts), body, section: "/collection/", script: true }));
+    done.push({ slug, name, blurb, n: fonts.length });
+  }
+  const body = `<h1>Фонтын цуглуулга</h1>
+<p class="lead">Ажлын төрлөөр нь сонгосон, Ө ө Ү ү үсэгтэй фонтууд.</p>
+${done.length ? `<ul class="cards">${done.map(d => `<li><a href="/collection/${d.slug}/"><span class="s">${esc(d.name)}</span>${d.blurb ? `<span class="d">${esc(d.blurb)}</span>` : ""}<span class="n">${d.n} фонт</span></a></li>`).join("")}</ul>` : "<p>Удахгүй нэмэгдэнэ.</p>"}`;
+  write("/collection/", page({ url: "/collection/", title: "Фонтын цуглуулга: Ө, Ү үсэгтэй фонтууд | MonFont", desc: "Ажлын төрлөөр нь сонгосон, Ө ө Ү ү үсэгтэй фонтын цуглуулгууд.", crumbs: [["MonFont", "/"], ["Цуглуулга", "/collection/"]], body, section: "/collection/", noindex: !done.length }), { sitemap: done.length > 0 });
+}
+
+// ---------- guides ----------
+{
+  const files = fs.existsSync(GUIDES) ? fs.readdirSync(GUIDES).filter(f => f.endsWith(".json")).sort() : [];
+  if (!files.length) console.log(`note: no guides in ${path.relative(ROOT, GUIDES)}, skipping guide pages`);
+  const done = [];
+  for (const f of files) {
+    const g = JSON.parse(fs.readFileSync(path.join(GUIDES, f), "utf8"));
+    const slug = slugOf(g.slug || f.replace(/\.json$/, ""));
+    const title = mnText(g.title);
+    if (!slug || !title) { console.log(`note: guide ${f} has no slug or title, skipped`); continue; }
+    const intro = mnText(g.intro), desc = mnText(g.description) || intro.split(/(?<=\.)\s/)[0] || title;
+    const updated = /^\d{4}-\d{2}-\d{2}$/.test(g.updated || "") ? g.updated : DATE;
+    const paras = t => String(t).split(/\n{2,}/).map(p => `<p>${esc(p.trim())}</p>`).join("\n");
+    const sections = (g.sections || []).map(s => {
+      const steps = (s.steps || []).map(st => {
+        const text = mnText(st), note = mnText(st && st.note);
+        return text ? `<li>${esc(text)}${note ? `<span class="tip">${esc(note)}</span>` : ""}</li>` : "";
+      }).filter(Boolean);
+      const body = mnText(s.body) || mnText(s.text);
+      return `<section>${mnText(s.heading) ? `<h2>${esc(mnText(s.heading))}</h2>` : ""}
+${body ? paras(body) + "\n" : ""}${steps.length ? `<ol class="steps">${steps.join("")}</ol>\n` : ""}${mnText(s.note) ? `<p class="section-note">${esc(mnText(s.note))}</p>\n` : ""}</section>`;
+    }).join("\n");
+    const sources = (g.sources || []).filter(s => s && /^https?:\/\//.test(s.url || ""));
+    const url = `/guide/${slug}/`;
+    const body = `<h1>${esc(title)}</h1>
+<p class="muted">Шинэчилсэн: ${esc(updated)}</p>
+${intro ? `<div class="lead">${paras(intro)}</div>\n` : ""}${sections}
+${sources.length ? `<section><h2>Эх сурвалж</h2>\n<ul class="sources">${sources.map(s => `<li>${ext(s.url, s.title || s.url)}</li>`).join("")}</ul></section>\n` : ""}<div class="btns"><a class="btn primary" href="/font/">Ө, Ү үсэгтэй фонт олох</a><a class="btn" href="/">MonFont нээх</a></div>`;
+    write(url, page({ url, title: `${title} | MonFont`, desc, crumbs: [["MonFont", "/"], ["Заавар", "/guide/"], [title, url]], body, section: "/guide/" }), { lastmod: updated });
+    done.push({ slug, title, desc });
+  }
+  done.sort((a, b) => byName(a.title, b.title));
+  const body = `<h1>Заавар</h1>
+<p class="lead">Ө ө Ү ү үсэгтэй фонтыг апп, програмдаа суулгаж ашиглах заавар.</p>
+${done.length ? `<ul class="cards">${done.map(d => `<li><a href="/guide/${d.slug}/"><span class="s">${esc(d.title)}</span><span class="d">${esc(d.desc)}</span></a></li>`).join("")}</ul>` : "<p>Удахгүй нэмэгдэнэ.</p>"}`;
+  write("/guide/", page({ url: "/guide/", title: "Фонт суулгах, ашиглах заавар | MonFont", desc: "Ө ө Ү ү үсэгтэй фонтыг апп, програмдаа суулгаж ашиглах заавар.", crumbs: [["MonFont", "/"], ["Заавар", "/guide/"]], body, section: "/guide/", noindex: !done.length }), { sitemap: done.length > 0 });
+}
+
+// ---------- 404, robots, sitemap ----------
+write("/404.html", page({
+  url: "/404.html", title: "Хуудас олдсонгүй | MonFont", desc: "Энэ хаягаар хуудас олдсонгүй.", noindex: true,
+  body: `<h1>Хуудас олдсонгүй</h1>
+<p class="lead">Энэ хаягаар хуудас байхгүй байна. Хаягаа шалгах эсвэл доорх холбоосоор орно уу.</p>
+<div class="btns"><a class="btn primary" href="/">Нүүр хуудас руу буцах</a><a class="btn" href="/font/">Бүх фонт</a><a class="btn" href="/mogul/">Mogul фонтууд</a></div>`,
+}), { sitemap: false });
+fs.writeFileSync(path.join(ROOT, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://monfont.space/sitemap.xml\n");
+const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.map(u => `<url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}
+</urlset>
+`;
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"), xml);
+
+const total = written.font + written.mogul + written.collection + written.guide + written.other;
+console.log(`pages: font ${written.font}, mogul ${written.mogul}, collection ${written.collection}, guide ${written.guide}, other ${written.other} (total ${total}, ${(bytes / 1048576).toFixed(2)} MB)`);
+console.log(`sitemap: ${sitemap.length} URLs, lastmod ${DATE}`);

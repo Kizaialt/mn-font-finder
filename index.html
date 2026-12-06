@@ -159,6 +159,23 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 #licSeg button[data-l="rights"]::before { background: var(--warn) !important; }
 #licSeg button[data-l="personal"]::before { background: var(--bad) !important; }
 .link { border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: inherit; font-weight: 600; }
+/* Sample text box with its "copy a link with this text" button inside */
+.sample-box { position: relative; display: flex; flex: 1 1 360px; min-width: 0; }
+.sample-box .sample { flex: 1 1 auto; width: 100%; padding-right: 52px; }
+.sample-link { position: absolute; top: 50%; right: 5px; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 9px; background: none; color: var(--ink-3); display: grid; place-items: center; padding: 0; }
+.sample-link:hover { color: var(--ink); background: var(--muted-bg); }
+/* Collections row above the library cards, and the starter-pack download */
+.coll-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-top: 16px; }
+.coll-row:not([hidden]) + .grid { padding-top: 14px; }
+#collSeg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+#collSeg::-webkit-scrollbar { display: none; }
+#collSeg button { flex: none; white-space: nowrap; }
+.pack { margin-left: auto; }
+.pack::after { content: "\2193"; color: var(--ink-3); }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; }
+.foot .foot-nav .link { color: var(--ink-2); font-weight: 600; margin: 0; }
+.foot .foot-nav .link:hover { color: var(--ink); }
+.d-page { margin: 8px 0 0; font-size: 13px; }
 
 /* Intro + notes */
 .intro { padding-top: 24px; padding-bottom: 48px; }
@@ -360,6 +377,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   .seg::-webkit-scrollbar, .presets::-webkit-scrollbar { display: none; }
   .seg button, .presets button { flex: none; }
   .search { flex: 1 1 100%; width: auto; margin-left: 0; }
+  .pack { margin-left: 0; white-space: normal; height: auto; min-height: 34px; padding-block: 6px; text-align: left; }
   .range input { width: 100px; }
   .tab { padding: 0 10px; font-size: 13px; }
   .styles li { grid-template-columns: 1fr auto; }
@@ -400,7 +418,10 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
     </div>
     <div class="tb" data-views="mine lib short shared">
       <div class="tb-row">
-        <input id="sample" class="sample" type="text" spellcheck="false" data-i18n-aria="sampleAria">
+        <div class="sample-box">
+          <input id="sample" class="sample" type="text" spellcheck="false" data-i18n-aria="sampleAria">
+          <button id="sampleLink" class="sample-link" type="button" data-i18n-aria="copyTextLink" data-i18n-title="copyTextLink"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7.3l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10.5a4 4 0 0 0-5.7-.3l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
         <div class="presets" role="group">
           <button type="button" data-preset="full" data-i18n="presetFull" data-i18n-title="presetFullT"></button>
           <button type="button" data-preset="num">0–9 ₮</button>
@@ -488,10 +509,15 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 </section>
 
 
+<div id="collRow" class="coll-row wrap" data-views="lib" hidden>
+  <div class="seg" id="collSeg" role="group" data-i18n-aria="collAria" hidden></div>
+  <a id="packLink" class="btn small pack" href="downloads/monfont-starter-pack.zip" download hidden></a>
+</div>
 <main id="grid" class="grid wrap"></main>
 <p id="empty" class="empty wrap" hidden></p>
 
-<footer class="foot wrap"><div class="foot-row"><p data-i18n-html="footer"></p><button id="supportLink" class="donate-btn" type="button" hidden><span aria-hidden="true">♥</span><span data-i18n="supportLink"></span></button></div></footer>
+<footer class="foot wrap"><div class="foot-row"><p data-i18n-html="footer"></p><button id="supportLink" class="donate-btn" type="button" hidden><span aria-hidden="true">♥</span><span data-i18n="supportLink"></span></button></div>
+<nav class="foot-nav" data-i18n-aria="footNavAria"><a class="link" href="/font/" data-i18n="navFonts"></a><a class="link" href="/collection/" data-i18n="navColl"></a><a class="link" href="/guide/" data-i18n="navGuides"></a><a class="link" href="/mogul/" data-i18n="navMogul"></a></nav></footer>
 
 <dialog id="detail" aria-labelledby="dTitle">
   <div class="d-in">
@@ -499,6 +525,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
       <div>
         <h2 id="dTitle"></h2>
         <div id="dBadges" class="badges"></div>
+        <p id="dPageP" class="d-page" hidden><a id="dPage" class="link"></a></p>
       </div>
       <div class="d-actions">
         <button id="dStar" class="star" type="button" aria-pressed="false"></button>
@@ -1079,6 +1106,7 @@ const MN_ROOT_FILES = new Set(["AlumniSansPinstripeMN", "BonaNovaMN", "BonaNovaS
 
 // Where support goes. Leave empty to hide the "Support" link.
 const DONATE = { bank: { mn: "Хаан банк", en: "Khan Bank" }, holder: { mn: "Оргил Амарсайхан", en: "Orgil Amarsaikhan" }, account: "", iban: "MN88 0005 00 5251817430", note: "", qr: "" };
+const ANALYTICS = { goatcounter: "" };   // site code from goatcounter.com, e.g. "monfont"; empty = off
 
 const MN_LIB = [
   ["Unbounded MN", "Unbounded", "S", 1, "wght:200:900:400", "build/UnboundedMN/UnboundedMN%5Bwght%5D.ttf", "UnboundedMN", "NaN"],
@@ -1226,6 +1254,12 @@ const I18N = {
     starAdd: n => `Жагсаалтад нэмэх: ${n}`, starRemove: n => `Жагсаалтаас хасах: ${n}`,
     copiedName: n => `“${n}” хуулагдлаа`, copiedCss: "CSS хуулагдлаа", copiedNames: n => `${n} фонтын нэр хуулагдлаа`,
     linkCopied: "Холбоос хуулагдлаа. Хүссэн хүндээ илгээгээрэй.",
+    copyTextLink: "Энэ текстээр холбоос хуулах",
+    fontNotFound: "Ийм фонт олдсонгүй. Фонтын сангаас хайж үзээрэй.",
+    collAria: "Цуглуулга", collAll: "Бүгд",
+    packLink: (n, mb) => `Үнэгүй фонтын багц татах · ${n} фонт · ${mb} MB`,
+    fontPage: "Фонтын хуудас →", mogulPage: "Дэлгэрэнгүй →",
+    footNavAria: "Хуудсууд", navFonts: "Фонтууд", navColl: "Цуглуулга", navGuides: "Заавар", navMogul: "Mogul фонтууд",
     added: n => `${n} фонт жагсаалтад нэмэгдлээ`,
     onlyFonts: "Зөвхөн .ttf, .otf, .ttc файл шалгана",
     skipped: ".ttf, .otf, .ttc биш файлуудыг алгаслаа",
@@ -1362,6 +1396,12 @@ const I18N = {
     starAdd: n => `Add ${n} to shortlist`, starRemove: n => `Remove ${n} from shortlist`,
     copiedName: n => `Copied “${n}”`, copiedCss: "Copied CSS", copiedNames: n => `Copied ${n} font name${n === 1 ? "" : "s"}`,
     linkCopied: "Link copied. Send it to anyone.",
+    copyTextLink: "Copy a link with this text",
+    fontNotFound: "Couldn't find that font. Try searching the library.",
+    collAria: "Collections", collAll: "All",
+    packLink: (n, mb) => `Download the free font pack · ${n} fonts · ${mb} MB`,
+    fontPage: "Font page →", mogulPage: "More about this font →",
+    footNavAria: "Pages", navFonts: "Fonts", navColl: "Collections", navGuides: "Guides", navMogul: "Mogul fonts",
     added: n => `Added ${n} font${n === 1 ? "" : "s"} to your shortlist`,
     onlyFonts: "Only .ttf, .otf and .ttc files can be checked",
     skipped: "Skipped files that aren't .ttf, .otf or .ttc",
@@ -1454,6 +1494,7 @@ const state = {
   lic: "all",
   kind: "free",
   cat: "all",
+  coll: null,   // slug of the chosen collection (data/collections.json), or null
   q: "",
   tugrik: false,
   variable: false,
@@ -1516,6 +1557,20 @@ async function copyText(text, msg) {
     ta.remove();
   }
   toast(msg);
+}
+// Same slug rule as tools/build_pages.mjs, so /font/<slug>/, /mogul/<slug>/ and ?font=<slug> agree.
+const slugOf = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+// Change one ?param in the address bar without reloading; the other params and the hash stay.
+function setParam(name, value) {
+  const u = new URL(location.href);
+  if (value == null) { if (!u.searchParams.has(name)) return; u.searchParams.delete(name); }
+  else u.searchParams.set(name, value);
+  history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+}
+// Counts an event when ANALYTICS.goatcounter is set (no cookies); does nothing when it's off.
+function track(name) {
+  if (!ANALYTICS.goatcounter) return;
+  try { window.goatcounter?.count?.({ path: name, title: name, event: true }); } catch { /* never break the page for a count */ }
 }
 function badge(box, text, cls, title) {
   const s = document.createElement("span");
@@ -1664,6 +1719,7 @@ async function addFiles(fileList) {
   const files = [...fileList];
   const ok = files.filter(f => /\.(ttf|otf|ttc)$/i.test(f.name));
   if (!ok.length) { toast(t("onlyFonts")); return; }
+  track("file-check");
   let added = 0;
   for (const file of ok) {
     try {
@@ -2136,6 +2192,50 @@ function resolveName(name) {
   return buildGhostCard(name);
 }
 
+// ---------- collections + starter pack ----------
+// Both load the first time the library shows. If a file is missing, its chips or link simply don't appear.
+const COLL = { list: null, bySlug: new Map(), p: null, lang: null };
+function loadCollections() {
+  return COLL.p || (COLL.p = fetch("data/collections.json")
+    .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
+    .then(d => {
+      COLL.list = (d.collections || []).filter(c => c && c.slug && Array.isArray(c.fonts));
+      for (const c of COLL.list) COLL.bySlug.set(c.slug, c);
+      if (state.coll && !COLL.bySlug.has(state.coll)) { state.coll = null; setParam("c", null); }
+      render();
+    })
+    .catch(() => {}));
+}
+const collText = (c, key) => (c[key] && (c[key][state.lang] || c[key].mn)) || "";
+const activeColl = () => (state.coll && COLL.bySlug.get(state.coll)) || null;
+function fillCollChips() {
+  if (COLL.lang === state.lang) return;
+  COLL.lang = state.lang;
+  const mk = (slug, text) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.s = slug; b.textContent = text;
+    return b;
+  };
+  $("#collSeg").replaceChildren(mk("all", t("collAll")), ...COLL.list.map(c => mk(c.slug, collText(c, "name") || c.slug)));
+}
+function setColl(slug) {
+  state.coll = slug && slug !== "all" ? slug : null;
+  setParam("c", state.coll);
+  if (state.coll) track("collection-" + state.coll);
+}
+const PACK = { info: null, p: null };
+function loadPack() {
+  return PACK.p || (PACK.p = fetch("downloads/starter-pack.json")
+    .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
+    .then(d => {
+      if (!d || !d.file || !Array.isArray(d.families) || !d.families.length) return;
+      PACK.info = d;
+      $("#packLink").href = d.file;
+      render();
+    })
+    .catch(() => {}));
+}
+
 // ---------- views ----------
 function setView(v) {
   state.view = v;
@@ -2175,6 +2275,16 @@ function libVisible(e, ignore) {
   return true;
 }
 
+// "Replaces: Mogul Kudriashov" when a Mogul search found a library font
+function fillAliases(list) {
+  for (const e of list) {
+    const a = $(".alias", e.el);
+    if (!a) continue;
+    const m = state.q && !e.family.toLowerCase().includes(state.q) ? mogulAltsMatching(e, state.q) : [];
+    a.textContent = m.length ? t("mogulInstead") + " " + m.map(n => "Mogul " + n).join(", ") : "";
+  }
+}
+
 function render() {
   clearTimeout(renderT); renderT = 0;
   const v = state.view;
@@ -2201,43 +2311,61 @@ function render() {
     status = hasLocal && !state.scanning ? t("status", counts.all, counts.mn, list.length) : "";
     if (!hasLocal) empty = "";
   } else if (v === "lib") {
-    for (const b of $("#kindSeg").children) {
-      const bb = b.querySelector("b");
-      if (bb) bb.textContent = b.dataset.k === "mogul" ? (MOGUL.rows ? mogulTabRows().length : "") : LIB.filter(e => e.kind === b.dataset.k && libVisible(e, "kind")).length;
+    loadCollections();
+    loadPack();
+    const coll = activeColl();
+    if (COLL.list) { fillCollChips(); setSeg("#collSeg", "s", coll ? coll.slug : "all"); }
+    $("#collSeg").hidden = !COLL.list || (!coll && (state.kind === "paid" || state.kind === "mogul"));
+    const pack = $("#packLink");
+    pack.hidden = !PACK.info || coll || state.kind !== "free";
+    if (PACK.info) pack.textContent = t("packLink", PACK.info.families.length, (PACK.info.bytes / 1048576).toFixed(1));
+    $("#collRow").hidden = $("#collSeg").hidden && pack.hidden;
+    setSeg("#kindSeg", "k", coll ? "" : state.kind);   // a collection mixes kinds and categories: nothing pressed
+    setSeg("#catSeg", "c", coll ? "" : state.cat);
+    $("#licNote summary").textContent = coll ? collText(coll, "name") : t("licInfo");
+    if (coll) {
+      for (const el of $$("#filterRow .chk")) el.hidden = true;
+      $("#catSeg").hidden = false;
+      const list = coll.fonts.map(n => LIB_BY_NAME.get(n.toLowerCase()))
+        .filter(e => e && (!state.q || e.family.toLowerCase().includes(state.q) || mogulAltsMatching(e, state.q).length));
+      cards = list.map(e => e.el || (e.el = buildLibCard(e)));
+      fillAliases(list);
+      $("#licNoteText").replaceChildren(collText(coll, "blurb"));
+      status = t("libCount", list.length);
+    } else {
+      for (const b of $("#kindSeg").children) {
+        const bb = b.querySelector("b");
+        if (bb) bb.textContent = b.dataset.k === "mogul" ? (MOGUL.rows ? mogulTabRows().length : "") : LIB.filter(e => e.kind === b.dataset.k && libVisible(e, "kind")).length;
+      }
+      for (const b of $("#catSeg").children) {
+        const c = b.dataset.c;
+        const n = LIB.filter(e => (c === "all" || e.cat === c) && libVisible(e, "cat")).length;
+        b.querySelector("b").textContent = n;
+        b.hidden = n === 0 && c !== "all" && state.cat !== c;
+      }
+      const list = state.kind === "mogul" ? [] : LIB.filter(e => libVisible(e));
+      cards = list.map(e => e.el || (e.el = buildLibCard(e)));
+      fillAliases(list);
+      if (state.kind === "paid") cards.push(buildSubmitCard());
+      const mogRows = state.kind === "mogul" ? mogulTabRows() : null;
+      if (mogRows) cards = mogRows.map(r => r.el || (r.el = buildMogulLibCard(r)));
+      const mog = mogRows ? [] : mogulMatches(state.q);   // on the other tabs, Mogul names still find their cards
+      if (mog.length) cards.unshift(...mog.slice(0, 60).map(buildMogulCard));
+      const have = state.scanned ? LIB.filter(e => e.kind === "free" && state.installed.has(e.family.toLowerCase())).length : null;
+      const note = state.kind === "free" ? t("libFreeStatus", FREE_COUNT, null)
+        : state.kind === "mn" ? t("libMnStatus", MN_COUNT)
+        : state.kind === "windows" ? t("libWinStatus", LIB.filter(e => e.kind === "windows").length) + (IS_WINDOWS ? "" : t("notWindows"))
+        : state.kind === "mogul" ? t("libMogulNote")
+        : t("libPaidStatus");
+      $("#licNoteText").replaceChildren(note + " ");
+      const more = document.createElement("a");
+      more.href = "#"; more.dataset.go = "guide"; more.textContent = t("licGuideLink");
+      more.addEventListener("click", ev => ev.preventDefault());
+      $("#licNoteText").append(more);
+      status = state.kind === "paid" ? "" : t("libCount", list.length) + (have === null || state.kind !== "free" ? "" : " · " + t("libHave", have));
+      if (mog.length) status = t("mogulCount", Math.min(mog.length, 60), mog.length) + (status ? " · " + status : "");
+      if (mogRows) status = MOGUL.rows ? t("libMogulCount", mogRows.length, mogRows.filter(r => r.local).length) : "";
     }
-    for (const b of $("#catSeg").children) {
-      const c = b.dataset.c;
-      const n = LIB.filter(e => (c === "all" || e.cat === c) && libVisible(e, "cat")).length;
-      b.querySelector("b").textContent = n;
-      b.hidden = n === 0 && c !== "all" && state.cat !== c;
-    }
-    const list = state.kind === "mogul" ? [] : LIB.filter(e => libVisible(e));
-    cards = list.map(e => e.el || (e.el = buildLibCard(e)));
-    for (const e of list) {   // "Replaces: Mogul Kudriashov" when a Mogul search found this font
-      const a = $(".alias", e.el);
-      if (!a) continue;
-      const m = state.q && !e.family.toLowerCase().includes(state.q) ? mogulAltsMatching(e, state.q) : [];
-      a.textContent = m.length ? t("mogulInstead") + " " + m.map(n => "Mogul " + n).join(", ") : "";
-    }
-    if (state.kind === "paid") cards.push(buildSubmitCard());
-    const mogRows = state.kind === "mogul" ? mogulTabRows() : null;
-    if (mogRows) cards = mogRows.map(r => r.el || (r.el = buildMogulLibCard(r)));
-    const mog = mogRows ? [] : mogulMatches(state.q);   // on the other tabs, Mogul names still find their cards
-    if (mog.length) cards.unshift(...mog.slice(0, 60).map(buildMogulCard));
-    const have = state.scanned ? LIB.filter(e => e.kind === "free" && state.installed.has(e.family.toLowerCase())).length : null;
-    const note = state.kind === "free" ? t("libFreeStatus", FREE_COUNT, null)
-      : state.kind === "mn" ? t("libMnStatus", MN_COUNT)
-      : state.kind === "windows" ? t("libWinStatus", LIB.filter(e => e.kind === "windows").length) + (IS_WINDOWS ? "" : t("notWindows"))
-      : state.kind === "mogul" ? t("libMogulNote")
-      : t("libPaidStatus");
-    $("#licNoteText").replaceChildren(note + " ");
-    const more = document.createElement("a");
-    more.href = "#"; more.dataset.go = "guide"; more.textContent = t("licGuideLink");
-    more.addEventListener("click", ev => ev.preventDefault());
-    $("#licNoteText").append(more);
-    status = state.kind === "paid" ? "" : t("libCount", list.length) + (have === null || state.kind !== "free" ? "" : " · " + t("libHave", have));
-    if (mog.length) status = t("mogulCount", Math.min(mog.length, 60), mog.length) + (status ? " · " + status : "");
-    if (mogRows) status = MOGUL.rows ? t("libMogulCount", mogRows.length, mogRows.filter(r => r.local).length) : "";
   } else if (v === "short" || v === "shared") {
     const names = (v === "short" ? [...state.shortlist] : state.shared || []).filter(n => !state.q || n.toLowerCase().includes(state.q));
     cards = names.map(resolveName);
@@ -2295,7 +2423,7 @@ function toggleStar(name) {
 }
 
 function shareLink(names) {
-  return location.href.split("#")[0] + "#list=" + encodeURIComponent(names.join("|"));
+  return location.origin + location.pathname + "#list=" + encodeURIComponent(names.join("|"));   // no ?font, ?t or ?c riding along
 }
 function readShared() {
   const m = location.hash.match(/^#list=(.*)$/);
@@ -2446,10 +2574,23 @@ function fillFiles(f) {
   }
 }
 
+// The font's own static page: /font/<slug>/ for library fonts, /mogul/<slug>/ for traced Mogul fonts
+function pageFor(f) {
+  if (isMogulName(f.name)) {
+    const r = mogulFor(f.name);
+    return r && r[1] ? { href: "/mogul/" + slugOf(r[0]) + "/", key: "mogulPage" } : null;
+  }
+  const e = LIB_BY_NAME.get(f.name.toLowerCase());
+  return e && (e.kind === "free" || e.kind === "mn" || e.kind === "windows") ? { href: "/font/" + slugOf(e.family) + "/", key: "fontPage" } : null;
+}
+
 function openDetail(f) {
   cur = f;
   const text = sampleText();
   $("#dTitle").textContent = f.name;
+  const page = pageFor(f);
+  $("#dPageP").hidden = !page;
+  if (page) { $("#dPage").href = page.href; $("#dPage").textContent = t(page.key); }
   fillBadges($("#dBadges"), f, true);
   setStar($("#dStar"), f.name);
 
@@ -2553,7 +2694,7 @@ function applyLang() {
 }
 
 // ---------- events ----------
-for (const b of $$("#scanBtn, #introScan, #shScan")) b.addEventListener("click", scanInstalled);
+for (const b of $$("#scanBtn, #introScan, #shScan")) b.addEventListener("click", () => { if (!state.scanning) track("scan"); scanInstalled(); });
 $("#fileInput").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
 $("#fileBtn").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#fileInput").click(); } });
 $("#langSw").addEventListener("click", e => {
@@ -2590,6 +2731,14 @@ sampleIn.addEventListener("input", () => {
   store.set("sample", state.sample);
   clearTimeout(sampleT);
   sampleT = setTimeout(refreshSpecs, 90);
+});
+// ?t=<text>: a link that opens MonFont with your own sample text
+const cleanSample = s => [...String(s).replace(/[\u0000-\u001f\u007f-\u009f]/g, "").trim()].slice(0, 200).join("");
+$("#sampleLink").addEventListener("click", () => {
+  const text = cleanSample(sampleIn.value) || sampleText();
+  const base = /(^|\.)monfont\.space$/.test(location.hostname) ? "https://monfont.space/" : location.origin + location.pathname;
+  copyText(base + "?t=" + encodeURIComponent(text), t("linkCopied"));
+  track("share-text");
 });
 // The pangram button starts in Mongolian and flips to English (and back) on each click.
 function pangramLang() { return state.sample === PANGRAMS.mn ? "mn" : state.sample === PANGRAMS.en ? "en" : null; }
@@ -2645,8 +2794,10 @@ const segClick = (id, attr, fn) => $(id).addEventListener("click", e => {
 });
 segClick("#seg", "f", setFilter);
 segClick("#licSeg", "l", setLic);
-segClick("#kindSeg", "k", setKind);
-segClick("#catSeg", "c", setCat);
+segClick("#kindSeg", "k", k => { if (state.coll) setColl(null); setKind(k); });
+segClick("#catSeg", "c", c => { if (state.coll) setColl(null); setCat(c); });
+segClick("#collSeg", "s", setColl);
+$("#packLink").addEventListener("click", () => track("starter-pack"));
 $("#search").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
 $("#fTug").addEventListener("change", e => { state.tugrik = e.target.checked; render(); });
 $("#fVar").addEventListener("change", e => { state.variable = e.target.checked; render(); });
@@ -2701,6 +2852,8 @@ dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener("close", () => { if (cur) for (const face of cur.faces) face.li = null; cur = null; });
 $("#dStar").addEventListener("click", () => cur && toggleStar(cur.name));
 $("#dMogul").addEventListener("click", e => { const a = e.target.closest(".alt"); if (a) openAlt(a.dataset.alt); });
+$("#dFilesList").addEventListener("click", e => { const a = e.target.closest("a[download]"); if (a) track("mn-download-" + a.getAttribute("download").replace(/\.ttf$/i, "")); });
+$("#dPage").addEventListener("click", () => track("font-page"));
 $("#dCopy").addEventListener("click", () => cur && copyText(cur.name, t("copiedName", cur.name)));
 $("#dCss").addEventListener("click", () => cur && copyText(`font-family: ${cssStr(cur.name)};`, t("copiedCss")));
 
@@ -2733,6 +2886,7 @@ $("#supportLink").addEventListener("click", () => {
   qr.hidden = !DONATE.qr;
   if (DONATE.qr) qr.src = DONATE.qr;
   supportDlg.showModal();
+  track("donate-open");
 });
 $("#sClose").addEventListener("click", () => supportDlg.close());
 supportDlg.addEventListener("click", e => { if (e.target === supportDlg) supportDlg.close(); });
@@ -2754,13 +2908,51 @@ window.addEventListener("drop", e => {
   addFiles(e.dataTransfer.files);
 });
 
+// ?font=<slug>: open that font's detail (library first, then Mogul). Closing it drops the param.
+async function openFontParam(value) {
+  const slug = slugOf(value);
+  const dropOnClose = () => dlg.addEventListener("close", () => setParam("font", null), { once: true });
+  const e = slug && LIB.find(x => (x.kind === "free" || x.kind === "mn" || x.kind === "windows") && slugOf(x.family) === slug);
+  if (e) {
+    if (!state.coll) { setKind(e.kind); render(); }
+    openLibDetail(e);
+    dropOnClose();
+    return;
+  }
+  if (slug) await loadMogul();
+  const r = slug && MOGUL.rows && MOGUL.rows.find(x => slugOf(x[0]) === slug);
+  if (r) {
+    if (!state.coll) { setKind("mogul"); render(); }
+    if (r.local === undefined) r.local = hasLocalFont("Mogul " + r[0]);
+    if (!dlg.open) { openMogulDetail(r); dropOnClose(); }
+    return;
+  }
+  setParam("font", null);
+  toast(t("fontNotFound"));
+}
+
 // ---------- start ----------
+if (ANALYTICS.goatcounter && !$("script[data-goatcounter]")) {
+  const s = document.createElement("script");
+  s.dataset.goatcounter = `https://${encodeURIComponent(ANALYTICS.goatcounter)}.goatcounter.com/count`;
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  document.head.append(s);
+}
+const PARAMS = new URLSearchParams(location.search);
+const wantFont = PARAMS.get("font"), wantColl = slugOf(PARAMS.get("c") || "");
 state.shared = readShared();
 if (state.shared) state.view = "shared";
-else if (location.hash === "#library" || PHONE) state.view = "lib";
+else if (location.hash === "#library" || PHONE || wantFont || wantColl) state.view = "lib";
+if (wantColl) state.coll = wantColl;
+if (PARAMS.has("t")) {
+  const s = cleanSample(PARAMS.get("t"));
+  if (s) { sampleIn.value = s; sampleIn.dispatchEvent(new Event("input")); }
+}
 applyLang();
 loadMogul();
 if (location.hash === "#guide") openGuide();
+if (wantFont && !state.shared) openFontParam(wantFont);
 (async () => {
   if (!("queryLocalFonts" in window)) { if (!PHONE) showNote(scanBlocker()); return; }
   try {

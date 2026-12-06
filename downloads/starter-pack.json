@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "file": "/downloads/monfont-starter-pack.zip",
+  "bytes": 6122583,
+  "families": [
+    {
+      "family": "Montserrat",
+      "kind": "free",
+      "category": "S",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Inter",
+      "kind": "free",
+      "category": "S",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Nunito",
+      "kind": "free",
+      "category": "S",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Rubik",
+      "kind": "free",
+      "category": "S",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Oswald",
+      "kind": "free",
+      "category": "S",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Cuprum",
+      "kind": "free",
+      "category": "S",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Lora",
+      "kind": "free",
+      "category": "R",
+      "styles": [
+        "Regular",
+        "Bold",
+        "Italic"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Merriweather",
+      "kind": "free",
+      "category": "R",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Cormorant Garamond",
+      "kind": "free",
+      "category": "R",
+      "styles": [
+        "Regular",
+        "Bold",
+        "Italic"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Comfortaa",
+      "kind": "free",
+      "category": "D",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Lobster",
+      "kind": "free",
+      "category": "D",
+      "styles": [
+        "Regular"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Yeseva One",
+      "kind": "free",
+      "category": "D",
+      "styles": [
+        "Regular"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Tektur",
+      "kind": "free",
+      "category": "D",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Press Start 2P",
+      "kind": "free",
+      "category": "D",
+      "styles": [
+        "Regular"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Caveat",
+      "kind": "free",
+      "category": "H",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Pacifico",
+      "kind": "free",
+      "category": "H",
+      "styles": [
+        "Regular"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Bad Script",
+      "kind": "free",
+      "category": "H",
+      "styles": [
+        "Regular"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "JetBrains Mono",
+      "kind": "free",
+      "category": "M",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Unbounded MN",
+      "kind": "mn",
+      "category": "S",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Sofia Sans MN",
+      "kind": "mn",
+      "category": "S",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Jost MN",
+      "kind": "mn",
+      "category": "S",
+      "styles": [
+        "Regular",
+        "Bold"
+      ],
+      "license": "OFL"
+    },
+    {
+      "family": "Dela Gothic One MN",
+      "kind": "mn",
+      "category": "D",
+      "styles": [
+        "Regular"
+      ],
+      "license": "OFL"
+    }
+  ]
+}

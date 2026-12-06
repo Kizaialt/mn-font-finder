@@ -27,6 +27,22 @@ python tools/update_gallery.py
 
 The script checks every Google Font with an extended-Cyrillic subset against the full Mongolian alphabet, looks up each family's license in the google/fonts repository, and rewrites the list in `index.html`. The non-Google free fonts, the Windows list and the paid sources are maintained by hand in `index.html` (`EXTRA_FREE`, `WINDOWS_LIB`, `PAID_LIB`). Card previews for `EXTRA_FREE` come from `previews/`; rebuild them with `python tools/make_extra_previews.py` after adding a font there.
 
+## Static pages, guides and the starter pack
+
+Besides the app, the site has plain HTML pages so search engines can find each font: `font/<slug>/` (every free, MN and Windows font), `mogul/<slug>/` (traced Mogul fonts, information only, no downloads), `collection/<slug>/` (fonts grouped by job, from `data/collections.json`), `guide/<slug>/` (app guides, from `content/guides/*.json`), plus `sitemap.xml`, `robots.txt` and `404.html`. They are generated files: after changing the font lists in `index.html`, `mogul.json`, the collections or a guide, rebuild them all:
+
+```bash
+node tools/export_lib.mjs    # font lists in index.html -> data/library.json
+node tools/build_pages.mjs   # -> font/ mogul/ collection/ guide/ sitemap.xml
+node tools/check_links.mjs   # every internal link and sitemap URL must resolve
+```
+
+Slugs are the name in lower case with every run of other characters turned into `-` (Unbounded MN → `unbounded-mn`; Mogul pages drop the "Mogul " prefix). The app uses the same rule for its links: `?font=<slug>` opens a font, `?c=<slug>` opens a collection, `?t=<text>` sets the sample text.
+
+The free starter pack (`downloads/monfont-starter-pack.zip`, open-licence fonts with every Mongolian letter and their licence files) is rebuilt with `python -I -X utf8 tools/build_starter_pack.py <cache folder>`; fonts already in the cache are reused, so the zip stays byte-identical. To test locally, run `node tools/serve.mjs 8770` and open http://127.0.0.1:8770/.
+
+Analytics are off. To switch on privacy-friendly counting (no cookies), set `ANALYTICS.goatcounter` in `index.html` to the GoatCounter site code.
+
 ## Suggesting a font
 
 Made a font with full Mongolian Cyrillic support? [Open an issue](https://github.com/Kizaialt/mn-font-finder/issues/new?title=Font%20suggestion%3A%20) with the font name, where to get it and its license.

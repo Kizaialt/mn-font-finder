@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "pairs": [
+    {
+      "heading": "Unbounded MN",
+      "body": "Inter",
+      "note": {
+        "mn": "Технологи, стартапын сайт, танилцуулгад.",
+        "en": "Tech and startup sites and pitch decks."
+      }
+    },
+    {
+      "heading": "Dela Gothic One MN",
+      "body": "Noto Sans",
+      "note": {
+        "mn": "Хямдралын постер, сошиал пост.",
+        "en": "Sale posters and social posts."
+      }
+    },
+    {
+      "heading": "Playfair",
+      "body": "Source Sans 3",
+      "note": {
+        "mn": "Сэтгүүл, нийтлэл, урт текст.",
+        "en": "Magazines, articles and long reads."
+      }
+    },
+    {
+      "heading": "Lobster",
+      "body": "Nunito",
+      "note": {
+        "mn": "Кафе, жижиг дэлгүүрийн цэс, пост.",
+        "en": "Café and small-shop menus and posts."
+      }
+    },
+    {
+      "heading": "Yeseva One",
+      "body": "Lora",
+      "note": {
+        "mn": "Урилга, өргөмжлөл, баярын мэндчилгээ.",
+        "en": "Invitations, certificates and holiday greetings."
+      }
+    },
+    {
+      "heading": "Oswald",
+      "body": "Roboto",
+      "note": {
+        "mn": "Мэдээ, спортын пост, баннер.",
+        "en": "News, sports posts and banners."
+      }
+    },
+    {
+      "heading": "Tuul One MN",
+      "body": "Golos Text",
+      "note": {
+        "mn": "Тоглоом, цахим спорт, залуучуудын арга хэмжээ.",
+        "en": "Gaming, esports and youth events."
+      }
+    },
+    {
+      "heading": "Bona Nova MN",
+      "body": "Wix Madefor Text MN",
+      "note": {
+        "mn": "Соёл, музей, номын танилцуулга.",
+        "en": "Culture, museums and book promotion."
+      }
+    },
+    {
+      "heading": "Comfortaa",
+      "body": "Mulish",
+      "note": {
+        "mn": "Хүүхдийн цэцэрлэг, сургалтын төв.",
+        "en": "Kindergartens and learning centres."
+      }
+    },
+    {
+      "heading": "Jost MN",
+      "body": "Merriweather",
+      "note": {
+        "mn": "Блог, урт нийтлэл, тайлан.",
+        "en": "Blogs, long articles and reports."
+      }
+    }
+  ]
+}

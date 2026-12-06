@@ -1,0 +1,55 @@
+{
+  "slug": "office-adobe",
+  "title": {"mn": "Word, PowerPoint, Adobe-д фонт ашиглах", "en": "Use fonts in Word, PowerPoint and Adobe apps"},
+  "description": {"mn": "Суулгасан фонтоо Word, PowerPoint, Photoshop, Illustrator, Premiere Pro-д олох, фонтоо файлд шингээж бусдад илгээх арга."},
+  "updated": "2026-12-06",
+  "intro": {"mn": "Word, PowerPoint, Adobe-ийн програмууд компьютерт суулгасан фонтыг ашигладаг. Эхлээд фонтоо компьютертээ суулгаад, дараа нь програмаа дахин нээнэ."},
+  "sections": [
+    {
+      "heading": {"mn": "Word, PowerPoint-д фонтоо олох"},
+      "steps": [
+        {"mn": "Фонтоо компьютертээ суулгана.", "note": {"mn": "Алхмуудыг манай «Windows, Mac-д фонт суулгах» заавраас үзнэ үү."}},
+        {"mn": "Word эсвэл PowerPoint нээлттэй байсан бол хаагаад дахин нээнэ.", "note": {"mn": "Office програм шинэ фонтыг өөрөө харуулдаггүй тул дахин нээх хэрэгтэй."}},
+        {"mn": "Фонтын жагсаалтаас шинэ фонтоо сонгоно."}
+      ]
+    },
+    {
+      "heading": {"mn": "Бусдад илгээхийн өмнө фонтоо файлд шингээх"},
+      "steps": [
+        {"mn": "\"File\" цэсийг дараад \"Options\"-ыг сонгоно."},
+        {"mn": "Зүүн талын жагсаалтаас \"Save\"-ийг сонгоно."},
+        {"mn": "\"Embed fonts in the file\"-ийг чагтална.", "note": {"mn": "PowerPoint-д \"Embed all characters (best for editing by other people)\"-ийг сонгоорой. \"Embed only the characters used in the presentation\" нь файлыг жижигрүүлдэг ч хүлээн авагч засахад фонт нь алдагдаж болно."}},
+        {"mn": "\"OK\"-ийг дарна."},
+        {"mn": "Файлаа хадгалаад илгээнэ."}
+      ],
+      "note": {"mn": "Фонтыг файлд шингээгээгүй бол хүлээн авагчийн компьютерт тэр фонт байхгүй үед текст өөр фонтоор харагдана. Зарим фонтын бүтээгч файлд шингээхийг хориглосон байдаг. Ийм фонт файлд шингэхгүй."}
+    },
+    {
+      "heading": {"mn": "Photoshop, Illustrator, Premiere Pro"},
+      "steps": [
+        {"mn": "Фонтоо компьютертээ суулгана."},
+        {"mn": "Програмынхаа фонтын цэсийг нээнэ."},
+        {"mn": "Фонтоо нэрээр нь хайж сонгоно.", "note": {"mn": "Програм бүр фонтын нэрийг арай өөрөөр харуулж болно. Жишээ нь нэрийн өмнөх үйлдвэрлэгчийн нэр хасагдсан байж болно."}},
+        {"mn": "Фонт харагдахгүй бол програмаа хаагаад дахин нээнэ."}
+      ],
+      "note": {"mn": "Premiere Pro-д шинэ фонт ашиглахын өмнө тэр нь компьютерт суусан эсвэл Adobe Fonts-оор идэвхжсэн байх ёстой."}
+    },
+    {
+      "heading": {"mn": "Монгол үсгээ шалгах"},
+      "steps": [
+        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ."},
+        {"mn": "Үсгүүдийг хооронд нь харьцуулна."},
+        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, програм түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг."}}
+      ]
+    }
+  ],
+  "sources": [
+    {"title": "Microsoft Support: Download and install custom fonts to use with Office", "url": "https://support.microsoft.com/en-us/office/fonts/download-and-install-custom-fonts-to-use-with-office"},
+    {"title": "Microsoft Support: Add a font", "url": "https://support.microsoft.com/en-us/office/add-a-font-b7c5f17c-4426-4b53-967f-455339c564c1"},
+    {"title": "Microsoft Support: Benefits of embedding custom fonts", "url": "https://support.microsoft.com/en-us/office/fonts/benefits-of-embedding-custom-fonts"},
+    {"title": "Adobe Help: Added fonts aren't showing in the font menu", "url": "https://helpx.adobe.com/fonts/web/getting-and-using-fonts/fonts-not-showing-in-the-menu.html"},
+    {"title": "Adobe Help: Fonts in Illustrator FAQ", "url": "https://helpx.adobe.com/illustrator/desktop/design-with-text/fonts-and-scripts/fonts-in-illustrator-faq.html"},
+    {"title": "Adobe Help: Replace fonts in Premiere", "url": "https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/replace-fonts.html"},
+    {"title": "MonFont", "url": "https://monfont.space"}
+  ]
+}

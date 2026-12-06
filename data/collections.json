@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "slug": "thumbnail",
+      "name": {
+        "mn": "Thumbnail-д",
+        "en": "Thumbnails"
+      },
+      "blurb": {
+        "mn": "Утасны жижиг дэлгэц дээр ч тод уншигдах бүдүүн, том фонтууд.",
+        "en": "Heavy, bold faces that still read on a small phone screen."
+      },
+      "sample": {
+        "mn": "ӨНӨӨДӨР Л ҮЗЭЭРЭЙ"
+      },
+      "fonts": [
+        "Unbounded MN",
+        "Dela Gothic One MN",
+        "Tuul One MN",
+        "Montserrat",
+        "Rubik",
+        "Oswald",
+        "Sofia Sans Extra Condensed MN",
+        "Alumni Sans MN",
+        "Science Gothic",
+        "Climate Crisis"
+      ]
+    },
+    {
+      "slug": "captions",
+      "name": {
+        "mn": "Видео хадмал, caption",
+        "en": "Video captions"
+      },
+      "blurb": {
+        "mn": "Видеон дээр хурдан уншигдах, тод жинтэй энгийн фонтууд.",
+        "en": "Plain sans faces with bold weights that read quickly over video."
+      },
+      "sample": {
+        "mn": "Өнөөдөр бид Өмнөговь руу явна"
+      },
+      "fonts": [
+        "Inter",
+        "Noto Sans",
+        "Montserrat",
+        "Nunito",
+        "TikTok Sans",
+        "Golos Text",
+        "Rubik",
+        "Wix Madefor Text MN",
+        "Sofia Sans MN",
+        "Murecho MN"
+      ]
+    },
+    {
+      "slug": "posters",
+      "name": {
+        "mn": "Постер, баннер",
+        "en": "Posters and banners"
+      },
+      "blurb": {
+        "mn": "Холоос харагдах гарчигт зориулсан онцлог фонтууд.",
+        "en": "Distinctive faces for headlines seen from across the room."
+      },
+      "sample": {
+        "mn": "Шинэ үзэсгэлэн өнөөдөр нээгдэнэ"
+      },
+      "fonts": [
+        "Unbounded MN",
+        "Dela Gothic One MN",
+        "Oswald",
+        "Science Gothic",
+        "Yeseva One",
+        "Playfair",
+        "Lobster",
+        "Jost MN",
+        "Sofia Sans Condensed MN",
+        "Orangerie MN",
+        "Rubik Spray Paint"
+      ]
+    },
+    {
+      "slug": "logos",
+      "name": {
+        "mn": "Лого",
+        "en": "Logos"
+      },
+      "blurb": {
+        "mn": "Брэндэд өөрийн гэсэн төрх өгөх, хэлбэр нь сонирхолтой фонтууд.",
+        "en": "Faces with a shape of their own, for a brand name."
+      },
+      "sample": {
+        "mn": "Өглөөний кофе"
+      },
+      "fonts": [
+        "Comfortaa",
+        "Montserrat Alternates",
+        "Jost MN",
+        "Unbounded MN",
+        "Tektur",
+        "Plain One MN",
+        "Tuul One MN",
+        "Jura MN",
+        "Alto Sans MN",
+        "Xolonium",
+        "Philosopher"
+      ]
+    },
+    {
+      "slug": "invitations",
+      "name": {
+        "mn": "Урилга, мэндчилгээ",
+        "en": "Invitations and greetings"
+      },
+      "blurb": {
+        "mn": "Шинэ жил, Цагаан сарын мэндчилгээнд тохирох гоёмсог фонтууд.",
+        "en": "Graceful faces for New Year and Tsagaan Sar greetings."
+      },
+      "sample": {
+        "mn": "Шинэ оны мэнд хүргэе"
+      },
+      "fonts": [
+        "Lobster",
+        "Pacifico",
+        "Bad Script",
+        "Caveat",
+        "Cormorant Garamond",
+        "Playfair",
+        "Prata",
+        "Yeseva One",
+        "Bona Nova MN",
+        "Orangerie MN",
+        "Miama Nueva"
+      ]
+    },
+    {
+      "slug": "menus",
+      "name": {
+        "mn": "Цэс, үнийн жагсаалт",
+        "en": "Menus and price lists"
+      },
+      "blurb": {
+        "mn": "₮ тэмдэгтэй, тоо нь тод уншигдах фонтууд.",
+        "en": "Faces with the ₮ sign and clear figures for prices."
+      },
+      "sample": {
+        "mn": "Хуушуур 3 500₮ · Бууз 1 200₮"
+      },
+      "fonts": [
+        "Montserrat",
+        "Oswald",
+        "Lora",
+        "Merriweather",
+        "Nunito",
+        "Rubik",
+        "Bitter",
+        "Caveat",
+        "Yanone Kaffeesatz MN",
+        "Jost MN",
+        "Sofia Sans Condensed MN",
+        "Wix Madefor Display MN"
+      ]
+    },
+    {
+      "slug": "school",
+      "name": {
+        "mn": "Сургууль, илтгэл",
+        "en": "School and presentations"
+      },
+      "blurb": {
+        "mn": "Илтгэл, бие даалтын ажилд уншихад амар фонтууд: Windows-тэй ирдэг болон үнэгүй.",
+        "en": "Easy-to-read faces for reports and slides, built into Windows or free to download."
+      },
+      "sample": {
+        "mn": "Өвөрхангай аймгийн түүх"
+      },
+      "fonts": [
+        "Arial",
+        "Times New Roman",
+        "Calibri",
+        "Cambria",
+        "Segoe UI",
+        "Verdana",
+        "Noto Sans",
+        "Noto Serif",
+        "Andika",
+        "Source Sans 3"
+      ]
+    },
+    {
+      "slug": "web",
+      "name": {
+        "mn": "Вэб, апп",
+        "en": "Web and apps"
+      },
+      "blurb": {
+        "mn": "Олон жинтэй, нээлттэй лицензтэй, вэб сайт болон апп-д тохирох фонтууд.",
+        "en": "Open-licence families with many weights for sites and apps."
+      },
+      "sample": {
+        "mn": "Үнэгүй бүртгүүлээд эхлээрэй"
+      },
+      "fonts": [
+        "Inter",
+        "Roboto",
+        "Noto Sans",
+        "Montserrat",
+        "Manrope",
+        "IBM Plex Sans",
+        "Source Sans 3",
+        "Onest",
+        "Golos Text",
+        "Rubik",
+        "Sofia Sans MN",
+        "Wix Madefor Text MN"
+      ]
+    }
+  ]
+}
