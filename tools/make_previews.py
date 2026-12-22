@@ -190,6 +190,22 @@ FILES = {
     "GoMonoMN": "GoMonoMN-Regular.ttf",
     "InconsolataLGCMN": "InconsolataLGCMN-Regular.ttf",
     "TushaalMN": "TushaalMN-Regular.ttf",
+    "UildverMN": "UildverMN-Regular.ttf",
+    "PermanentMarkerMN": "PermanentMarkerMN-Regular.ttf",
+    "DavalgaaMN": "DavalgaaMN-Regular.ttf",
+    "PoppinsMN": "PoppinsMN-Regular.ttf",
+    "ChildFunSansMN": "ChildFunSansMN-Regular.ttf",
+    "LibreCaslonCondensedMN": "LibreCaslonCondensedMN-Regular.ttf",
+    "NewsreaderDisplayMN": "NewsreaderDisplayMN-Regular.ttf",
+    "512x16SerifMN": "512x16SerifMN-Regular.ttf",
+    "LibreCaslonTextMN": "LibreCaslonTextMN-Regular.ttf",
+    "TomyoMN": "TomyoMN-Regular.ttf",
+    "WorkSansMN": "WorkSansMN-Regular.ttf",
+    "FicusMN": "FicusMN-Regular.ttf",
+    "InvolveMN": "InvolveMN-Regular.ttf",
+    "KobzaMonoMN": "KobzaMonoMN-Regular.ttf",
+    "BIZUDPGothicMN": "BIZUDPGothicMN-Regular.ttf",
+    "KosugiMN": "KosugiMN-Regular.ttf",
 }
 # Basic Latin, Latin-1 punctuation, Cyrillic, the tugrik and numero signs, general punctuation, minus
 UNICODES = "U+0020-007E,U+00A0,U+00AB,U+00BB,U+0400-04FF,U+2010-2027,U+2030,U+20AE,U+2116,U+2212"

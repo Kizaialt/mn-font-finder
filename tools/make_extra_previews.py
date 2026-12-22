@@ -10,6 +10,7 @@ Usage:
 """
 import io, pathlib, sys, tempfile, urllib.request, zipfile
 
+import ots
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
@@ -148,6 +149,37 @@ SOURCES = {
     "Dehuti": (FL + "dehuti/3516f81b97095022dfaa9aaa7e3eebd4/d6eee3266e3a788362c75736954e5c7b/DehutiBook.otf", None, None),
     "DraughtsmanA": (FL + "draughtsman-a/0bce0c7d052b26ba57055a72c7ad392b/1b0cd2c76171cf18e183bc896a9f5e2a/DraughtsmanARegular.ttf", None, None),
     "ConsolaMono": (FL + "consolamono/61cc2afcc4eca96efe7c6ebf178d39df/e2bec0073bba13897c8a28e927b65758/ConsolaMonoBook.ttf", None, None),
+    "MonaspaceArgon": ("https://github.com/githubnext/monaspace/releases/download/v1.400/monaspace-variable-v1.400.zip", "Variable Fonts/Monaspace Argon/Monaspace Argon Var.ttf", None),
+    "MonaspaceNeon": ("https://github.com/githubnext/monaspace/releases/download/v1.400/monaspace-variable-v1.400.zip", "Variable Fonts/Monaspace Neon/Monaspace Neon Var.ttf", None),
+    "MonaspaceXenon": ("https://github.com/githubnext/monaspace/releases/download/v1.400/monaspace-variable-v1.400.zip", "Variable Fonts/Monaspace Xenon/Monaspace Xenon Var.ttf", None),
+    "MonaspaceRadon": ("https://github.com/githubnext/monaspace/releases/download/v1.400/monaspace-variable-v1.400.zip", "Variable Fonts/Monaspace Radon/Monaspace Radon Var.ttf", None),
+    "MonaspaceKrypton": ("https://github.com/githubnext/monaspace/releases/download/v1.400/monaspace-variable-v1.400.zip", "Variable Fonts/Monaspace Krypton/Monaspace Krypton Var.ttf", None),
+    "IosevkaAile": ("https://github.com/be5invis/Iosevka/releases/download/v34.9.2/PkgTTF-Unhinted-IosevkaAile-34.9.2.zip", "IosevkaAile-Regular.ttf", None),
+    "IosevkaEtoile": ("https://github.com/be5invis/Iosevka/releases/download/v34.9.2/PkgTTF-Unhinted-IosevkaEtoile-34.9.2.zip", "IosevkaEtoile-Regular.ttf", None),
+    "Cozette": ("https://github.com/the-moonwitch/Cozette/releases/download/v.1.30.0/CozetteVector.ttf", None, None),
+    "ArkPixel": ("https://github.com/TakWolf/ark-pixel-font/releases/download/2026.11.10/ark-pixel-font-12px-proportional-ttf-v2026.11.10.zip", "ark-pixel-12px-proportional-latin.ttf", None),
+    "FusionPixel": ("https://github.com/TakWolf/fusion-pixel-font/releases/download/2026.11.10/fusion-pixel-font-12px-proportional-ttf-v2026.11.10.zip", "fusion-pixel-12px-proportional-latin.ttf", None),
+    "M0Ink": ("https://raw.githubusercontent.com/Hei33enberg/m0ink-font/HEAD/fonts/ttf/M0Ink-Regular.ttf", None, None),
+    "M0InkPunkt": ("https://raw.githubusercontent.com/Hei33enberg/m0ink-font/HEAD/fonts/ttf/M0InkPunkt-Regular.ttf", None, None),
+    "Monixend": ("https://raw.githubusercontent.com/xls2009/Monixend-Font/HEAD/fonts/monixend.ttf", None, None),
+    "CommonSerif": ("https://raw.githubusercontent.com/StefanPeev/Common-Serif/HEAD/fonts/variable_ttf/CommonSerif-VF.ttf", None, None),
+    "FasilaSans": ("https://raw.githubusercontent.com/MohAlkurdi/fasila/HEAD/fonts/FasilaSans%5Bwght%5D.ttf", None, None),
+    "FasilaSerif": ("https://raw.githubusercontent.com/MohAlkurdi/fasila/HEAD/fonts/FasilaSerif%5Bwght%5D.ttf", None, None),
+    "FasilaRound": ("https://raw.githubusercontent.com/MohAlkurdi/fasila/HEAD/fonts/FasilaRound%5Bwght%5D.ttf", None, None),
+    "FasilaMono": ("https://raw.githubusercontent.com/MohAlkurdi/fasila/HEAD/fonts/FasilaMono%5Bwght%5D.ttf", None, None),
+    "FixelDisplay": ("https://raw.githubusercontent.com/MacPaw/Fixel/HEAD/fonts/ttf/FixelDisplay-Regular.ttf", None, None),
+    "FixelText": ("https://raw.githubusercontent.com/MacPaw/Fixel/HEAD/fonts/ttf/FixelText-Regular.ttf", None, None),
+    "PICO8": ("https://raw.githubusercontent.com/Pixel-Matter/polyglot-8bit-fonts/HEAD/pico-8/pico-8.ttf", None, None),
+    "TIC80": ("https://raw.githubusercontent.com/Pixel-Matter/polyglot-8bit-fonts/HEAD/tic-80/tic-80.ttf", None, None),
+    "StykhiiaText": ("https://raw.githubusercontent.com/TheTurkeyProgramist/stykhiia-fonts/HEAD/fonts/ttf/StykhiiaText-Regular.ttf", None, None),
+    "ArpicSans": ("https://raw.githubusercontent.com/arpicme/Arpic-Fonts/HEAD/Arpic-Fonts/Arpic-Sans.ttf", None, None),
+    "BitigMonument": ("https://raw.githubusercontent.com/bitigfonts/bitig-fonts/HEAD/fonts/ttf/BitigMonument-Bold.ttf", None, None),
+    "BitigOrkhon": ("https://raw.githubusercontent.com/bitigfonts/bitig-fonts/HEAD/fonts/ttf/BitigOrkhon-Regular.ttf", None, None),
+    "BitigUI": ("https://raw.githubusercontent.com/bitigfonts/bitig-fonts/HEAD/fonts/ttf/BitigUI-Regular.ttf", None, None),
+    "AcariSans": ("https://raw.githubusercontent.com/cssobral2013/acari-sans/HEAD/fonts/vf/AcariSans%5Bwght%5D.ttf", None, None),
+    "TerminusPixel": ("https://raw.githubusercontent.com/Dezinger/terminus-pixel/HEAD/TerminusPixel16-Bold.ttf", None, None),
+    "Tiny5Mono": ("https://raw.githubusercontent.com/Gissio/font_Tiny5Mono/HEAD/fonts/ttf/Tiny5Mono-Regular.ttf", None, None),
+    "QazaqGrotesk": ("https://raw.githubusercontent.com/mugid/qazaq-grotesk/HEAD/public/fonts/QazaqGrotesk-Regular.ttf", None, None),
     "HussarPrint": ("https://fontlibrary.org/assets/downloads/hussar-print/1364bc7ab675e9d6cfc0afc73b3fec0e/hussar-print.zip", "HussarPrintA.otf", None),
     "HussarSzturm": ("https://fontlibrary.org/assets/downloads/hussar-szturm/821e82c526a0dac7c3686c461054fb14/hussar-szturm.zip", "HussarSzturm.otf", None),
     "Sztylet": ("https://fontlibrary.org/assets/downloads/sztylet/038189c773c5df0967987ddcb0fa2fc8/sztylet.zip", "SztyletBd.otf", None),
@@ -219,6 +251,20 @@ def build(name, data, location, index):
         cff.fontNames = [fam.replace(" ", "") + "-Regular"]
         top = cff.topDictIndex[0]
         top.FullName, top.FamilyName, top.Weight = fam, fam, "Regular"
+    if "glyf" in font:   # browsers accept the "overlapping contours" flag on a glyph's first point only (Iosevka Aile sets it on more)
+        for g in font["glyf"].glyphs.values():
+            g.expand(font["glyf"])
+            if g.numberOfContours > 0:
+                for k in range(1, len(g.flags)):
+                    g.flags[k] &= 0xBF
+    font.flavor = None
+    with tempfile.TemporaryDirectory() as tmp:   # the sanitizer browsers use: a preview it refuses would show in a fallback font
+        sfnt = pathlib.Path(tmp) / "preview.ttf"
+        font.save(sfnt)
+        r = ots.sanitize(str(sfnt), capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"{name}: browsers would refuse this preview: {(r.stderr or r.stdout).strip()[:300]}")
+    font.flavor = "woff2"
     dst = out / f"{name}.woff2"
     font.save(dst)
     return dst
