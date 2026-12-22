@@ -88,11 +88,11 @@ const fonts = [
   ...C.WINDOWS_LIB.map(([family, cat, tug, variable, url]) => rec({
     kind: "windows", family, cat, tug: !!tug, axes: variable ? [{ tag: "wght" }] : [], url, preview: "local",
   })),
-  ...C.MN_LIB.map(([family, basedOn, cat, tug, axes, file, zip, designers, get]) => {
+  ...C.MN_LIB.map(([family, basedOn, cat, tug, axes, file, zip, designers, get, lic]) => {
     const ax = parseAxes(axes);
     for (const a of ax) if (a.tag === "wght") a.def = Math.min(Math.max(400, a.min), a.max);
     return rec({
-      kind: "mn", family, basedOn, cat, tug: !!tug, axes: ax, lic: "OFL", designers, url: get || C.MN_ZIP + zip + ".zip",
+      kind: "mn", family, basedOn, cat, tug: !!tug, axes: ax, lic: lic || "OFL", designers, url: get || C.MN_ZIP + zip + ".zip",
       zip, ttf: file.startsWith("https:") ? file : C.MN_CDN + file, pv: `previews/${zip}.woff2`, preview: "url", files: mnFiles(zip),
     });
   }),
