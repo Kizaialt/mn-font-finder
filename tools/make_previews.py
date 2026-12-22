@@ -4,12 +4,12 @@ The full fonts are 350-420 KB each; the cards only need Latin + Cyrillic, so eac
 a few tens of KB. Downloads still point at the full fonts in mn-font-editions.
 
 Usage (both repos side by side in D:\\Claude):
-    python tools/make_previews.py [path-to-mn-font-editions]
+    python tools/make_previews.py [name ...]        all editions, or just the named ones (HuninnMN ...)
 """
 import sys, pathlib, subprocess
 
 here = pathlib.Path(__file__).resolve().parent.parent
-src = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else here.parent / "mn-font-editions"
+src = here.parent / "mn-font-editions"
 out = here / "previews"
 out.mkdir(exist_ok=True)
 
@@ -121,18 +121,43 @@ FILES = {
     "NimgenMN": "NimgenMN-Regular.ttf",
     "KhaanMN": "KhaanMN-Regular.ttf",
     "LapidarEwalleeMN": "LapidarEwalleeMN-Regular.ttf",
+    "BedsteadMN": "BedsteadMN-Regular.ttf",
+    "SynthaxMN": "SynthaxMN-Regular.ttf",
+    "FSDPixelMN": "FSDPixelMN-Regular.ttf",
+    "BonePixelMN": "BonePixelMN-Regular.ttf",
+    "MondealyMN": "MondealyMN-Regular.ttf",
+    "PutnikMN": "PutnikMN-Regular.ttf",
+    "IndictionMN": "IndictionMN-Regular.ttf",
+    "TriodionMN": "TriodionMN-Regular.ttf",
+    "PochaevskMN": "PochaevskMN-Regular.ttf",
+    "MonomakhMN": "MonomakhMN-Regular.ttf",
+    "KhatanMN": "KhatanMN-Regular.ttf",
+    "SplavMN": "SplavMN-Regular.ttf",
+    "DevterMN": "DevterMN-Regular.ttf",
+    "KaiseiTokuminMN": "KaiseiTokuminMN-Regular.ttf",
+    "HinaMinchoMN": "HinaMinchoMN-Regular.ttf",
+    "HuninnMN": "HuninnMN-Regular.ttf",
+    "UrSansMN": "UrSansMN-Regular.ttf",
+    "EmineMN": "EmineMN-Regular.ttf",
+    "AlloMN": "AlloMN-Regular.ttf",
 }
 # Basic Latin, Latin-1 punctuation, Cyrillic, the tugrik and numero signs, general punctuation, minus
 UNICODES = "U+0020-007E,U+00A0,U+00AB,U+00BB,U+0400-04FF,U+2010-2027,U+2030,U+20AE,U+2116,U+2212"
 
 total = 0
+only = sys.argv[1:]
+assert set(only) <= set(FILES), set(only) - set(FILES)
 for name, fn in FILES.items():
+    if only and name not in only:
+        continue
     f = src / "build" / name / fn
     dst = out / f"{name}.woff2"
     subprocess.run([sys.executable, "-m", "fontTools.subset", str(f), f"--unicodes={UNICODES}", "--flavor=woff2",
                     "--layout-features=" + ("kern,mark,mkmk,ccmp,locl" if name in LITE else "*"), "--no-hinting", "--desubroutinize", f"--output-file={dst}"], check=True)
     total += dst.stat().st_size
     print(f"{name:28} {f.stat().st_size // 1024:4d} KB -> {dst.stat().st_size // 1024:3d} KB")
+if only:
+    sys.exit()
 # DejaVu (Bitstream Vera licence: redistribution and subsetting allowed, names don't contain "Bitstream"/"Vera")
 import urllib.request, tempfile
 DEJAVU = {n: f"https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/{n}.ttf" for n in ("DejaVuSans", "DejaVuSerif", "DejaVuSansMono")}

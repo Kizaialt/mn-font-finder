@@ -1199,7 +1199,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/c1e62e76367277317389a9999ab1b760ce132362/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/403edd653f298de219c5729abdeac93e33eccdd5/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Single-weight files for phones and video editors (static/ unless the family has no static folder).
 const MN_STYLES = {
@@ -1280,7 +1280,7 @@ const MN_LIB = [
   ["Mogoi MN", "Ouroboros", "D", 1, "", MN_RAW + "build/MogoiMN/MogoiMN-Regular.ttf", "MogoiMN", "Ariel Martín Pérez", MN_REPO + "/tree/main/build/MogoiMN"],
   ["Shivnee MN", "Le Murmure", "D", 1, "", MN_RAW + "build/ShivneeMN/ShivneeMN-Regular.ttf", "ShivneeMN", "Jérémy Landes, Alexander Slobzheninov", MN_REPO + "/tree/main/build/ShivneeMN"],
   ["Sinistre MN", "Sinistre", "D", 1, "", MN_RAW + "build/SinistreMN/SinistreMN-Regular.ttf", "SinistreMN", "Jules Durand", MN_REPO + "/tree/main/build/SinistreMN"],
-  ["AVA MN", "AVA", "D", 1, "", MN_RAW + "build/AVAMN/AVAMN-Regular.ttf", "AVAMN", "GGBotNet", MN_REPO + "/tree/main/build/AVAMN"],
+  ["AVA MN", "AVA", "D", 1, "", MN_RAW + "build/AVAMN/AVAMN-Regular.ttf", "AVAMN", "GGBotNet", MN_REPO + "/tree/main/build/AVAMN", "CC0"],
   ["Shugam MN", "Grotesk", "D", 1, "", MN_RAW + "build/ShugamMN/ShugamMN-Regular.ttf", "ShugamMN", "Frank Adebiaye", MN_REPO + "/tree/main/build/ShugamMN"],
   ["Yomogi MN", "Yomogi", "H", 1, "", MN_RAW + "build/YomogiMN/YomogiMN-Regular.ttf", "YomogiMN", "Satsuyako", MN_REPO + "/tree/main/build/YomogiMN"],
   // Batch 5 (2026-12-22): 20 more display, script and Japanese fonts
@@ -1335,6 +1335,26 @@ const MN_LIB = [
   ["Nimgen MN", "Znikomit No25", "D", 1, "", MN_RAW + "build/NimgenMN/NimgenMN-Regular.ttf", "NimgenMN", "gluk", MN_REPO + "/tree/main/build/NimgenMN"],
   ["Khaan MN", "Constantine", "R", 1, "", MN_RAW + "build/KhaanMN/KhaanMN-Regular.ttf", "KhaanMN", "Dukom Design", MN_REPO + "/tree/main/build/KhaanMN"],
   ["Lapidar Ewallee MN", "Lapidar-Ewallee", "R", 1, "wght:400:900:400", MN_RAW + "build/LapidarEwalleeMN/LapidarEwalleeMN-Regular.ttf", "LapidarEwalleeMN", "Ewallee", MN_REPO + "/tree/main/build/LapidarEwalleeMN"],
+  // Batch 7 (2026-12-22): 19 more, from teletext and carved letters to book serifs
+  ["Bedstead MN", "Bedstead", "M", 1, "", MN_RAW + "build/BedsteadMN/BedsteadMN-Regular.ttf", "BedsteadMN", "Ben Harris", MN_REPO + "/tree/main/build/BedsteadMN", "CC0"],
+  ["Synthax MN", "Synthax", "M", 1, "", MN_RAW + "build/SynthaxMN/SynthaxMN-Regular.ttf", "SynthaxMN", "Seva Varfolomeev", MN_REPO + "/tree/main/build/SynthaxMN", "CC0"],
+  ["FSD Pixel MN", "FSD Pixel", "D", 1, "", MN_RAW + "build/FSDPixelMN/FSDPixelMN-Regular.ttf", "FSDPixelMN", "Mexanik95", MN_REPO + "/tree/main/build/FSDPixelMN"],
+  ["Bone Pixel MN", "Bone Pixel", "D", 1, "", MN_RAW + "build/BonePixelMN/BonePixelMN-Regular.ttf", "BonePixelMN", "ekolga, Jason Kottke", MN_REPO + "/tree/main/build/BonePixelMN"],
+  ["Mondealy MN", "Mondealy", "D", 1, "", MN_RAW + "build/MondealyMN/MondealyMN-Regular.ttf", "MondealyMN", "uglycoal", MN_REPO + "/tree/main/build/MondealyMN", "MIT"],
+  ["Putnik MN", "Putnik", "D", 1, "", MN_RAW + "build/PutnikMN/PutnikMN-Regular.ttf", "PutnikMN", "la-ninpre", MN_REPO + "/tree/main/build/PutnikMN"],
+  ["Indiction MN", "Indiction Unicode", "D", 1, "", MN_RAW + "build/IndictionMN/IndictionMN-Regular.ttf", "IndictionMN", "Vladislav Dorosh, Aleksandr Andreev", MN_REPO + "/tree/main/build/IndictionMN"],
+  ["Triodion MN", "Triodion", "D", 1, "", MN_RAW + "build/TriodionMN/TriodionMN-Regular.ttf", "TriodionMN", "Aleksandr Andreev", MN_REPO + "/tree/main/build/TriodionMN"],
+  ["Pochaevsk MN", "Pochaevsk", "D", 1, "", MN_RAW + "build/PochaevskMN/PochaevskMN-Regular.ttf", "PochaevskMN", "Aleksandr Andreev", MN_REPO + "/tree/main/build/PochaevskMN"],
+  ["Monomakh MN", "Monomakh", "D", 1, "", MN_RAW + "build/MonomakhMN/MonomakhMN-Regular.ttf", "MonomakhMN", "Aleksandr Andreev, Nikita Simmons", MN_REPO + "/tree/main/build/MonomakhMN"],
+  ["Khatan MN", "Elisabethische", "R", 1, "", MN_RAW + "build/KhatanMN/KhatanMN-Regular.ttf", "KhatanMN", "Oleg Matison", MN_REPO + "/tree/main/build/KhatanMN"],
+  ["Splav MN", "Splav", "R", 1, "", MN_RAW + "build/SplavMN/SplavMN-Regular.ttf", "SplavMN", "Igor Kupchinenko, Dan Sayers", MN_REPO + "/tree/main/build/SplavMN"],
+  ["Devter MN", "Ledger", "R", 1, "", MN_RAW + "build/DevterMN/DevterMN-Regular.ttf", "DevterMN", "Denis Masharov", MN_REPO + "/tree/main/build/DevterMN"],
+  ["Kaisei Tokumin MN", "Kaisei Tokumin", "R", 1, "", MN_RAW + "build/KaiseiTokuminMN/KaiseiTokuminMN-Regular.ttf", "KaiseiTokuminMN", "Font-Kai", MN_REPO + "/tree/main/build/KaiseiTokuminMN"],
+  ["Hina Mincho MN", "Hina Mincho", "R", 1, "", MN_RAW + "build/HinaMinchoMN/HinaMinchoMN-Regular.ttf", "HinaMinchoMN", "Satsuyako", MN_REPO + "/tree/main/build/HinaMinchoMN"],
+  ["Huninn MN", "Huninn", "S", 1, "", MN_RAW + "build/HuninnMN/HuninnMN-Regular.ttf", "HuninnMN", "justfont", MN_REPO + "/tree/main/build/HuninnMN"],
+  ["Ur Sans MN", "LINE Seed JP", "S", 1, "", MN_RAW + "build/UrSansMN/UrSansMN-Regular.ttf", "UrSansMN", "LY Corporation, RixFont, Fontworks", MN_REPO + "/tree/main/build/UrSansMN"],
+  ["Emine MN", "Emine", "S", 1, "", MN_RAW + "build/EmineMN/EmineMN-Regular.ttf", "EmineMN", "Stefan Peev", MN_REPO + "/tree/main/build/EmineMN"],
+  ["Allo MN", "AlloRU", "S", 1, "opsz:9:32:14 wght:100:900:400 ROND:0:100:50", MN_RAW + "build/AlloMN/AlloMN-Regular.ttf", "AlloMN", "Josh Puckett, 0nigiris", MN_REPO + "/tree/main/build/AlloMN"],
 ];
 
 const PAID_LIB = [
