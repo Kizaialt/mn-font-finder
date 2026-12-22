@@ -215,6 +215,67 @@
         "Sofia Sans MN",
         "Wix Madefor Text MN"
       ]
+    },
+    {
+      "slug": "avant-garde",
+      "name": {
+        "mn": "Авангард, хачин",
+        "en": "Avant-garde and odd"
+      },
+      "blurb": {
+        "mn": "Ердийн бус хэлбэртэй, анхаарал татах гарчиг, постерт зориулсан фонтууд.",
+        "en": "Unusual shapes for headlines and posters that need to stand out."
+      },
+      "sample": {
+        "mn": "Шинэ үеийн урлаг 2026"
+      },
+      "fonts": [
+        "Blaec",
+        "Gridtile",
+        "Novem",
+        "Unsightly",
+        "Operation Napalm",
+        "Y224",
+        "Liber Struct",
+        "Clickuper",
+        "Crosterian",
+        "Hussar Szturm",
+        "VEGESIGNES",
+        "Yantar",
+        "PocketGull Inline",
+        "Rubik Glitch",
+        "Rubik Beastly",
+        "Kablammo",
+        "Fungal"
+      ]
+    },
+    {
+      "slug": "pixel",
+      "name": {
+        "mn": "Пиксел, ретро",
+        "en": "Pixel and retro"
+      },
+      "blurb": {
+        "mn": "Хуучин дэлгэц, тоглоом, VHS маягийн фонтууд.",
+        "en": "Old screens, games and VHS looks."
+      },
+      "sample": {
+        "mn": "ТОГЛООМ ЭХЭЛЛЭЭ 1990"
+      },
+      "fonts": [
+        "Public Pixel",
+        "Pixelzone",
+        "Vyaz Pixel",
+        "Ahmi Pixel",
+        "Home Video",
+        "DotMatrix Sans",
+        "Departure Mono",
+        "Monocraft",
+        "Press Start 2P",
+        "Tiny5 Duo",
+        "Handjet",
+        "Rubik Pixels"
+      ]
     }
   ]
 }
