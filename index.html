@@ -293,6 +293,7 @@ button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Per-weight downloads, support dialog */
 .dl-note { color: var(--ink-3); font-size: 13px; margin: 0 0 12px; max-width: 72ch; }
+@media (max-width: 480px) { #dCss { display: none; } }   /* keeps the close button on the first row */
 .dl-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .dl-list a { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); font-size: 13px; font-weight: 600; text-decoration: none; }
 .dl-list a:hover { border-color: var(--ink-3); }
@@ -469,6 +470,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
         <span id="status2"></span>
         <details class="licnote" id="licNote" data-views="lib"><summary data-i18n="licInfo"></summary><p id="licNoteText"></p></details>
         <span class="spacer"></span>
+        <a id="getAll" class="link" href="#" role="button" data-views="short"></a>
         <button id="copyNames" class="link" type="button" data-views="short" data-i18n="copyNames"></button>
         <button id="copyLink" class="link" type="button" data-views="short" data-i18n="copyLink"></button>
       </div>
@@ -528,6 +530,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
         <p id="dPageP" class="d-page" hidden><a id="dPage" class="link"></a></p>
       </div>
       <div class="d-actions">
+        <a id="dGet" class="btn small primary" target="_blank" rel="noopener" hidden></a>
         <button id="dStar" class="star" type="button" aria-pressed="false"></button>
         <button id="dCopy" class="btn small" type="button" data-i18n="copyName"></button>
         <button id="dCss" class="btn small" type="button" data-i18n="copyCss"></button>
@@ -580,6 +583,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 <div id="drop" class="drop" hidden data-i18n="drop"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="/assets/get.js"></script>
 <script>
 "use strict";
 
@@ -1242,26 +1246,6 @@ const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999
 // Batch 4 and later: GitHub's own file host, no size limit.
 const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/bd5f336b02152f3d8e0164a8d28852e7d3da0654/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
-// Single-weight files for phones and video editors (static/ unless the family has no static folder).
-const MN_STYLES = {
-  UnboundedMN: "ExtraLight Light Regular Medium SemiBold Bold ExtraBold Black",
-  SofiaSansMN: "Thin ExtraLight Light Regular Medium SemiBold Bold ExtraBold Black Italic ThinItalic ExtraLightItalic LightItalic MediumItalic SemiBoldItalic BoldItalic ExtraBoldItalic BlackItalic",
-  YanoneKaffeesatzMN: "ExtraLight Light Regular Medium SemiBold Bold",
-  JuraMN: "Light Regular Medium SemiBold Bold",
-  AlumniSansMN: "Thin ExtraLight Light Regular Medium SemiBold Bold ExtraBold Black Italic ThinItalic ExtraLightItalic LightItalic MediumItalic SemiBoldItalic BoldItalic ExtraBoldItalic BlackItalic",
-  AlumniSansPinstripeMN: "Regular Italic",
-  WixMadeforTextMN: "Regular Medium SemiBold Bold ExtraBold",
-  WixMadeforDisplayMN: "Regular Medium SemiBold Bold ExtraBold",
-  MurechoMN: "Thin ExtraLight Light Regular Medium SemiBold Bold ExtraBold Black",
-  MartianMonoMN: "Thin ExtraLight Light Regular Medium SemiBold Bold ExtraBold",
-  BonaNovaMN: "Regular Bold",
-  BonaNovaSCMN: "Regular Bold",
-  OrangerieMN: "Regular",
-};
-for (const f of ["SofiaSansSemiCondensedMN", "SofiaSansCondensedMN", "SofiaSansExtraCondensedMN"]) MN_STYLES[f] = MN_STYLES.SofiaSansMN;
-MN_STYLES.AlumniSansSCMN = MN_STYLES.AlumniSansMN;
-const MN_ROOT_FILES = new Set(["AlumniSansPinstripeMN", "BonaNovaMN", "BonaNovaSCMN", "OrangerieMN"]);
-
 // Where support goes. Leave empty to hide the "Support" link.
 const DONATE = { bank: { mn: "Хаан банк", en: "Khan Bank" }, holder: { mn: "Оргил Амарсайхан", en: "Orgil Amarsaikhan" }, account: "", iban: "MN88 0005 00 5251817430", note: "", qr: "" };
 const ANALYTICS = { goatcounter: "" };   // site code from goatcounter.com, e.g. "monfont"; empty = off
@@ -1595,7 +1579,7 @@ const I18N = {
     skipped: ".ttf, .otf, .ttc биш файлуудыг алгаслаа",
     addedFiles: n => `${n} файл нэмэгдлээ. Жагсаалтын эхэнд харагдана.`,
     cantRead: n => `${n} файлыг уншиж чадсангүй`,
-    getFont: "Татах ↗", getFontT: "Албан ёсны сайтаас татах", info: "Мэдээлэл ↗", view: "Үзэх ↗", suggest: "Санал илгээх ↗",
+    getFont: "Татах", getFontT: "Бүх зузаан, лицензийн хамт ZIP файлаар татна", getAll: "Бүгдийг татах", getLeft: s => `Эдгээрийг тусад нь татна уу: ${s}`, getFail: "Татаж чадсангүй. Дахин оролдоно уу.", info: "Мэдээлэл ↗", view: "Үзэх ↗", suggest: "Санал илгээх ↗",
     foundry: "Фонтын компани", notVerified: "Шалгаагүй · худалдагчийн мэдээлэл",
     paidRentafont: "Фонт түрээслэх, худалдах сайт. «Mongolian Cyrillic» шүүлтүүрээр 94 фонтын гэр бүл (948 хэв маяг) гарна. Хэв маяг бүрийг тусад нь түрээслэх эсвэл худалдаж авна.",
     paidTypeType: "Олон улсын фонтын компани. Сайтын Mongolian ангилалд 25 гаруй фонт бий, бүгд Монгол цагаан толгойтой гэж бичсэн. Үнэгүй туршилтын хувилбартай.",
@@ -1737,7 +1721,7 @@ const I18N = {
     skipped: "Skipped files that aren't .ttf, .otf or .ttc",
     addedFiles: n => `Added ${n} file${n === 1 ? "" : "s"}, shown first`,
     cantRead: n => `Couldn't read ${n}`,
-    getFont: "Get font ↗", getFontT: "Download from the official source", info: "Details ↗", view: "View ↗", suggest: "Suggest a font ↗",
+    getFont: "Download", getFontT: "All weights and the license in one ZIP", getAll: "Download all", getLeft: s => `Download these separately: ${s}`, getFail: "The download failed. Please try again.", info: "Details ↗", view: "View ↗", suggest: "Suggest a font ↗",
     foundry: "Type foundry", notVerified: "Not verified · seller's claim",
     paidRentafont: "Font rental and purchase service. Its Mongolian Cyrillic filter lists 94 font families (948 styles), priced per style, to rent or buy.",
     paidTypeType: "International type foundry. Its Mongolian category lists 25+ font families and says each includes the Mongolian alphabet. Free trial versions available.",
@@ -1871,12 +1855,12 @@ async function pool(items, n, fn) {
 const chars = cps => cps.map(c => String.fromCodePoint(c)).join(" ");
 const axisName = tag => (I18N[state.lang].axes[tag]) || AXIS_EN[tag] || tag;
 let toastT = 0;
-function toast(msg) {
+function toast(msg, ms = 2400) {
   const el = $("#toast");
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toastT);
-  toastT = setTimeout(() => el.classList.remove("show"), 2400);
+  toastT = setTimeout(() => el.classList.remove("show"), ms);
 }
 async function copyText(text, msg) {
   try { await navigator.clipboard.writeText(text); }
@@ -2183,6 +2167,7 @@ function addLink(el, href, text, title) {
   a.textContent = text;
   if (title) a.title = title;
   $(".card-f", el).append(a);
+  return a;
 }
 
 // ---------- Mogul fonts ----------
@@ -2489,7 +2474,8 @@ function buildLibCard(e) {
   fillLibBadges($(".badges", el), e);
   $(".meta", el).after(licDot(e.kind === "windows" ? { kind: "windows" } : { kind: "free", name: e.lic }));
   if (e.kind === "mn") btn.title = t("mnBadgeT", e.basedOn, e.designers);
-  addLink(el, e.url, e.kind === "windows" ? t("info") : t("getFont"), e.kind === "windows" ? "" : t("getFontT"));
+  if (e.kind === "windows") addLink(el, e.url, t("info"));
+  else addLink(el, e.url, t("getFont"), t("getFontT")).dataset.get = slugOf(e.family);
   cardRef.set(el, { kind: "lib", e });
   io.observe(el);
   return el;
@@ -2703,6 +2689,8 @@ function render() {
       status = t("shortStatus", state.shortlist.size);
       empty = state.q ? t("emptyQ") : t("emptyShort");
       $("#copyNames").hidden = $("#copyLink").hidden = !state.shortlist.size;
+      $("#getAll").hidden = !shortSlugs().length;
+      if (!$("#getAll").hasAttribute("aria-busy")) $("#getAll").textContent = t("getAll");
     } else {
       const all = state.shared || [];
       const have = all.filter(n => state.installed.has(n.toLowerCase())).length;
@@ -2826,7 +2814,7 @@ function openLibDetail(e) {
     axes: e.axes.filter(a => a.max > a.min),
     faces: styles.map(([w, it]) => ({ style: styleLabel(w, it), css, weight: w, italic: it, result })),
     licInfo: e.kind === "windows" ? { kind: "windows" } : { kind: "free", name: e.lic },
-    mnZip: e.kind === "mn" ? e.zip : null,
+    get: e.kind === "windows" ? null : slugOf(e.family),
     libLicense: e.kind === "windows"
       ? { license: "Microsoft Windows", licenseUrl: MS_FAQ, source: e.url }
       : e.kind === "mn"
@@ -2887,21 +2875,34 @@ function fillLicense(box, f) {
   box.append(v, dl, note, g);
 }
 
+// The font's own files, one by one, for phones and video editors (assets/get.js saves each under its real name)
 function fillFiles(f) {
-  const ul = $("#dFilesList");
+  const ul = $("#dFilesList"), box = $("#dFiles"), get = $("#dGet");
   ul.replaceChildren();
-  const z = f.mnZip;
-  $("#dFiles").hidden = !z || !MN_STYLES[z];
-  if (!z || !MN_STYLES[z]) return;
-  for (const style of MN_STYLES[z].split(" ")) {
-    const li = document.createElement("li"), a = document.createElement("a");
-    a.href = `${MN_CDN}build/${z}/${MN_ROOT_FILES.has(z) ? "" : "static/"}${z}-${style}.ttf`;
-    a.textContent = style.replace(/([a-z])([A-Z])/g, "$1 $2");
-    a.rel = "noopener";
-    a.download = `${z}-${style}.ttf`;
-    li.append(a);
-    ul.append(li);
-  }
+  box.hidden = true;
+  const fresh = get.cloneNode();   // drops a progress state left by the previous font
+  fresh.hidden = !f.get;
+  fresh.textContent = t("getFont");
+  fresh.title = t("getFontT");
+  fresh.style.minWidth = "";
+  fresh.removeAttribute("aria-busy");
+  get.replaceWith(fresh);
+  if (!f.get) return;
+  fresh.dataset.get = f.get;
+  fresh.href = f.libLicense.source;
+  MonGet.info(f.get).then(d => {
+    if (cur !== f || !d.f) return;
+    for (const [name, url] of MonGet.singles(d.f)) {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = url;
+      a.rel = "noopener";
+      a.textContent = MonGet.styleOf(name);
+      a.dataset.file = name.split("/").pop();
+      li.append(a);
+      ul.append(li);
+    }
+    box.hidden = false;
+  }).catch(() => {});
 }
 
 // The font's own static page: /font/<slug>/ for library fonts, /mogul/<slug>/ for traced Mogul fonts
@@ -3132,6 +3133,24 @@ $("#search").addEventListener("input", e => { state.q = e.target.value.trim().to
 $("#fTug").addEventListener("change", e => { state.tugrik = e.target.checked; render(); });
 $("#fVar").addEventListener("change", e => { state.variable = e.target.checked; render(); });
 $("#fHide").addEventListener("change", e => { state.hideInstalled = e.target.checked; render(); });
+// Shortlisted fonts that can be downloaded: everything in the library except Windows fonts
+function shortSlugs() {
+  return [...state.shortlist].map(n => LIB_BY_NAME.get(n.toLowerCase())).filter(e => e && e.kind !== "windows").map(e => slugOf(e.family));
+}
+$("#getAll").addEventListener("click", async ev => {
+  ev.preventDefault();
+  const a = ev.currentTarget;
+  if (a.hasAttribute("aria-busy")) return;
+  a.setAttribute("aria-busy", "true");
+  a.textContent = "0%";
+  track("get-shortlist");
+  try {
+    const left = await MonGet.many(shortSlugs(), p => { a.textContent = Math.round(p * 100) + "%"; });
+    if (left.length) toast(t("getLeft", LIB.filter(e => left.includes(slugOf(e.family))).map(e => e.family).join(", ")), 9000);
+  } catch { toast(t("getFail")); }
+  a.removeAttribute("aria-busy");
+  a.textContent = t("getAll");
+});
 $("#copyNames").addEventListener("click", () => {
   const names = [...state.shortlist];
   copyText(names.join("\n"), t("copiedNames", names.length));
@@ -3182,7 +3201,7 @@ dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener("close", () => { if (cur) for (const face of cur.faces) face.li = null; cur = null; });
 $("#dStar").addEventListener("click", () => cur && toggleStar(cur.name));
 $("#dMogul").addEventListener("click", e => { const a = e.target.closest(".alt"); if (a) openAlt(a.dataset.alt); });
-$("#dFilesList").addEventListener("click", e => { const a = e.target.closest("a[download]"); if (a) track("mn-download-" + a.getAttribute("download").replace(/\.ttf$/i, "")); });
+
 $("#dPage").addEventListener("click", () => track("font-page"));
 $("#dCopy").addEventListener("click", () => cur && copyText(cur.name, t("copiedName", cur.name)));
 $("#dCss").addEventListener("click", () => cur && copyText(`font-family: ${cssStr(cur.name)};`, t("copiedCss")));

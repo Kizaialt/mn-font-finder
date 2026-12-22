@@ -48,33 +48,23 @@ function decl(name) {
   return { start: m.index, end: statementEnd(html, m.index) };
 }
 
-const NAMES = ["MS_FAQ", "OFL_URL", "MN_REPO", "MN_CDN", "MN_RAW", "MN_ZIP", "MN_STYLES", "MN_ROOT_FILES", "GALLERY_DATA", "EXTRA_FREE",
+const NAMES = ["MS_FAQ", "OFL_URL", "MN_REPO", "MN_CDN", "MN_RAW", "MN_ZIP", "GALLERY_DATA", "EXTRA_FREE",
   "WINDOWS_LIB", "MN_LIB", "PRESETS", "PANGRAMS", "CAT_KEY", "GF_LICENSE", "LICENSE_URLS", "I18N"];
 const parts = [];
 for (const n of NAMES) {
   const d = decl(n);
-  let code = html.slice(d.start, d.end);
-  if (n === "MN_STYLES") {
-    // the statements right after MN_STYLES copy its styles to more families; keep them, up to the next const
-    const next = html.indexOf("\nconst ", d.end);
-    code += html.slice(d.end, next);
-  }
-  parts.push(code);
+  parts.push(html.slice(d.start, d.end));
 }
 const ctx = vm.createContext({});
-vm.runInContext(parts.join("\n") + "\n;globalThis.__out = { MS_FAQ, OFL_URL, MN_REPO, MN_CDN, MN_ZIP, MN_STYLES, MN_ROOT_FILES, GALLERY_DATA, EXTRA_FREE, WINDOWS_LIB, MN_LIB, PRESETS, PANGRAMS, CAT_KEY, GF_LICENSE, LICENSE_URLS, I18N };", ctx);
+vm.runInContext(parts.join("\n") + "\n;globalThis.__out = { MS_FAQ, OFL_URL, MN_REPO, MN_CDN, MN_ZIP, GALLERY_DATA, EXTRA_FREE, WINDOWS_LIB, MN_LIB, PRESETS, PANGRAMS, CAT_KEY, GF_LICENSE, LICENSE_URLS, I18N };", ctx);
 const C = ctx.__out;
 
 const parseAxes = s => s ? s.split(" ").map(x => { const [tag, min, max, def] = x.split(":"); return { tag, min: +min, max: +max, def: +def }; }) : [];
 const slugOf = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-const mnFiles = z => !C.MN_STYLES[z] ? [] : C.MN_STYLES[z].split(" ").map(style => ({
-  style: style.replace(/([a-z])([A-Z])/g, "$1 $2"),
-  url: `${C.MN_CDN}build/${z}/${C.MN_ROOT_FILES.has(z) ? "" : "static/"}${z}-${style}.ttf`,
-}));
 
 // Same fields and order as LIB in index.html; null for fields a kind doesn't have, so every record has one shape.
 const blank = { kind: null, family: null, slug: null, cat: null, tug: false, axes: [], lic: null, designers: null, styles: null, q: null,
-  url: null, pv: null, preview: null, basedOn: null, zip: null, ttf: null, files: [] };
+  url: null, pv: null, preview: null, basedOn: null, zip: null, ttf: null };
 const rec = o => ({ ...blank, ...o, slug: slugOf(o.family) });
 const fonts = [
   ...C.GALLERY_DATA.map(([family, q, cat, tug, axes, lic, designers, styles]) => rec({
@@ -93,7 +83,7 @@ const fonts = [
     for (const a of ax) if (a.tag === "wght") a.def = Math.min(Math.max(400, a.min), a.max);
     return rec({
       kind: "mn", family, basedOn, cat, tug: !!tug, axes: ax, lic: lic || "OFL", designers, url: get || C.MN_ZIP + zip + ".zip",
-      zip, ttf: file.startsWith("https:") ? file : C.MN_CDN + file, pv: `previews/${zip}.woff2`, preview: "url", files: mnFiles(zip),
+      zip, ttf: file.startsWith("https:") ? file : C.MN_CDN + file, pv: `previews/${zip}.woff2`, preview: "url",
     });
   }),
 ];

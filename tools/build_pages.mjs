@@ -5,6 +5,7 @@
 // sitemap.xml, robots.txt, 404.html. Output is deterministic: the only date is --date (default today).
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -37,6 +38,18 @@ const LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" he
 const FAVICON = (() => { const m = /<link rel="icon" href="([^"]+)">/.exec(fs.readFileSync(path.join(ROOT, "index.html"), "utf8")); if (!m) throw new Error("favicon not found in index.html"); return m[1]; })();
 const NAV = [["/font/", "Фонтууд"], ["/collection/", "Цуглуулга"], ["/guide/", "Заавар"], ["/mogul/", "Mogul фонтууд"]];
 const SENTENCE = PRESETS.sentence;
+
+// What the download button gets (tools/make_downloads.py); null when only the source page is known
+function downloads(slug) {
+  const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/get", slug + ".json"), "utf8"));
+  return d.f || d.z ? d : null;
+}
+// The rules for the single-file list live in assets/get.js; the pages use the same ones
+const { styleOf, singles } = vm.runInNewContext("window.MonGet", (() => {
+  const c = { window: {}, document: { addEventListener() {}, documentElement: {} }, matchMedia: () => ({ matches: false }), Uint32Array, Map };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/get.js"), "utf8"), c);
+  return c;
+})());
 
 // Inline script: the text box updates the previews; previews of fonts that only work when installed
 // (Windows, Mogul, local-only) are dimmed when this computer doesn't have the font.
@@ -81,7 +94,7 @@ ${crumbs && crumbs.length ? `<nav class="crumbs" aria-label="Байршил"><ol
 <nav aria-label="Холбоосууд"><a href="/">MonFont</a><a href="/font/">Бүх фонт</a><a href="/collection/">Цуглуулга</a><a href="/guide/">Заавар</a><a href="/mogul/">Mogul фонтууд</a></nav>
 <p>Ө ө Ү ү үсэг бүрэн фонтыг олж, зар сурталчилгаанд ашиглаж болох эсэхийг харуулна. Лицензийн мэдээлэл нь лавлагаа бөгөөд хуулийн зөвлөгөө биш.</p>
 </div></footer>
-${script ? SCRIPT + "\n" : ""}</body>
+${script ? SCRIPT + "\n" : ""}${section === "/font/" && script ? `<script src="/assets/get.js" defer></script>\n` : ""}</body>
 </html>
 `;
 }
@@ -225,7 +238,8 @@ function fontPage(e) {
 
   // Get it
   let get;
-  if (e.kind === "mn") get = `<a class="btn primary" href="#download">Татах</a>`;   // the download box below has the links
+  const dl = e.kind === "windows" ? null : downloads(e.slug);
+  if (dl) get = `<a class="btn primary" data-get="${e.slug}" href="${esc(e.url)}" target="_blank" rel="noopener">Татах</a>`;
   else if (e.kind === "windows") get = ext(e.url, "Microsoft-ын хуудсыг үзэх", "btn primary");
   else get = ext(e.url, /^https:\/\/fonts\.google\.com\//.test(e.url) ? "Google Fonts-оос татах" : "Эх сурвалжаас татах", "btn primary");
   const open = `<a class="btn" href="/?font=${e.slug}">MonFont дээр нээх</a>`;
@@ -244,17 +258,15 @@ function fontPage(e) {
   }
   lic += `\n<p class="muted">${esc(S.libLicNote)}</p>`;
 
-  // MN files
+  // Every style on its own (assets/get.js saves each under its real name)
   let files = "";
-  if (e.kind === "mn") {
-    const zip = /\.zip$/.test(e.url);
-    const list = e.files.length
-      ? `<h3>${esc(S.filesH)}</h3>\n<ul class="files">${e.files.map(f => `<li><a href="${esc(f.url)}" download>${esc(f.style)}</a></li>`).join("")}</ul>\n<p class="muted">${esc(S.filesNote)}</p>`
-      : `<p><a href="${esc(e.ttf)}" download>Үндсэн файл (.ttf)</a></p>`;
+  if (dl) {
+    const zipNote = dl.f?.length === 1 ? "Фонт лицензийнхээ хамт ZIP файлаар татагдана. Утсан дээр .ttf файл нь шууд татагдана."
+      : dl.f ? "Бүх зузаан, лицензийн хамт нэг ZIP файлаар татагдана." : "Эх сурвалжийн файл шууд татагдана.";
     files = `<section class="box" id="download"><h2>Татах</h2>
-<p>${zip ? "Бүх файлыг нэг .zip файлаар татна." : "mn-font-editions дахь фонтын хавтас нээгдэнэ."}</p>
-<div class="btns">${ext(e.url, "MN хувилбарыг mn-font-editions-оос татах", "btn primary")}</div>
-${list}
+<p>Дээрх «Татах» товчийг дарна уу. ${zipNote}</p>
+${dl.f ? `<h3>${esc(S.filesH)}</h3>\n<ul class="files">${singles(dl.f).map(([name, url]) => `<li><a href="${esc(url)}" data-file="${esc(name.split("/").pop())}" rel="noopener">${esc(styleOf(name))}</a></li>`).join("")}</ul>\n<p class="muted">${esc(S.filesNote)}</p>` : ""}
+<p class="muted">Эх сурвалж: ${ext(e.url, e.url.replace(/^https?:\/\//, ""))}</p>
 </section>\n`;
   }
 

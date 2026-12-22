@@ -33,6 +33,7 @@ Besides the app, the site has plain HTML pages so search engines can find each f
 
 ```bash
 node tools/export_lib.mjs    # font lists in index.html -> data/library.json
+python tools/make_downloads.py [slug ...]   # new fonts -> data/get/<slug>.json, what the download button gets
 node tools/build_pages.mjs   # -> font/ mogul/ collection/ guide/ sitemap.xml
 node tools/check_links.mjs   # every internal link and sitemap URL must resolve
 ```

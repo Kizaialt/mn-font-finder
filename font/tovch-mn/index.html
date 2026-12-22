@@ -37,11 +37,13 @@
 <p class="big" style="font-family:'pv-tovch-mn', sans-serif" data-pv="Өндөр Үүлс хөх тэнгэрт хөвнө">Өндөр Үүлс хөх тэнгэрт хөвнө</p>
 <p class="full" style="font-family:'pv-tovch-mn', sans-serif">АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬЭЮЯ абвгдеёжзийклмноөпрстуүфхцчшщъыьэюя 0123456789 ₮ № «» .,:;!?-()%</p>
 </section>
-<div class="btns"><a class="btn primary" href="#download">Татах</a><a class="btn" href="/?font=tovch-mn">MonFont дээр нээх</a></div>
+<div class="btns"><a class="btn primary" data-get="tovch-mn" href="https://github.com/Kizaialt/mn-font-editions/tree/main/build/TovchMN" target="_blank" rel="noopener">Татах</a><a class="btn" href="/?font=tovch-mn">MonFont дээр нээх</a></div>
 <section class="box" id="download"><h2>Татах</h2>
-<p>mn-font-editions дахь фонтын хавтас нээгдэнэ.</p>
-<div class="btns"><a class="btn primary" href="https://github.com/Kizaialt/mn-font-editions/tree/main/build/TovchMN" target="_blank" rel="noopener">MN хувилбарыг mn-font-editions-оос татах</a></div>
-<p><a href="https://raw.githubusercontent.com/Kizaialt/mn-font-editions/bd5f336b02152f3d8e0164a8d28852e7d3da0654/build/TovchMN/TovchMN-Regular.ttf" download>Үндсэн файл (.ttf)</a></p>
+<p>Дээрх «Татах» товчийг дарна уу. Фонт лицензийнхээ хамт ZIP файлаар татагдана. Утсан дээр .ttf файл нь шууд татагдана.</p>
+<h3>Зузаан бүрээр нь татах (.ttf)</h3>
+<ul class="files"><li><a href="https://raw.githubusercontent.com/Kizaialt/mn-font-editions/bd5f336b02152f3d8e0164a8d28852e7d3da0654/build/TovchMN/TovchMN-Regular.ttf" data-file="TovchMN-Regular.ttf" rel="noopener">Regular</a></li></ul>
+<p class="muted">Утас болон видео засварлах апп-д зузаан бүрийг тусад нь .ttf файлаар оруулах нь хамгийн амар. Татсан файлаа апп-ынхаа фонт сонгох хэсгээс нэмнэ (апп бүрт арай өөр байж болно).</p>
+<p class="muted">Эх сурвалж: <a href="https://github.com/Kizaialt/mn-font-editions/tree/main/build/TovchMN" target="_blank" rel="noopener">github.com/Kizaialt/mn-font-editions/tree/main/build/TovchMN</a></p>
 </section>
 <section class="box"><h2>Лиценз</h2>
 <span class="badge ok">Үнэгүй · OFL</span>
@@ -57,5 +59,6 @@
 <p>Ө ө Ү ү үсэг бүрэн фонтыг олж, зар сурталчилгаанд ашиглаж болох эсэхийг харуулна. Лицензийн мэдээлэл нь лавлагаа бөгөөд хуулийн зөвлөгөө биш.</p>
 </div></footer>
 <script>(()=>{const i=document.getElementById("try"),b=[...document.querySelectorAll("[data-pv]")];if(i)i.addEventListener("input",()=>{for(const e of b)e.textContent=i.value.trim()?i.value:e.dataset.pv});const c=document.createElement("canvas").getContext("2d"),w=f=>{c.font="40px "+f;return c.measureText("\u04e8\u043d\u0434\u04e9\u0440 \u04ae\u04af\u043b\u0441 Mmwil 0123").width};for(const p of document.querySelectorAll("[data-local]")){const f='"'+p.dataset.local+'"';if(!["monospace","serif","sans-serif"].some(g=>w(f+", "+g)!==w(g)))p.classList.add("missing")}})();</script>
+<script src="/assets/get.js" defer></script>
 </body>
 </html>
