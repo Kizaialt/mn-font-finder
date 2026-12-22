@@ -1175,7 +1175,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Single-weight files for phones and video editors (static/ unless the family has no static folder).
 const MN_STYLES = {
@@ -1259,6 +1259,27 @@ const MN_LIB = [
   ["AVA MN", "AVA", "D", 1, "", MN_RAW + "build/AVAMN/AVAMN-Regular.ttf", "AVAMN", "GGBotNet", MN_REPO + "/tree/main/build/AVAMN"],
   ["Shugam MN", "Grotesk", "D", 1, "", MN_RAW + "build/ShugamMN/ShugamMN-Regular.ttf", "ShugamMN", "Frank Adebiaye", MN_REPO + "/tree/main/build/ShugamMN"],
   ["Yomogi MN", "Yomogi", "H", 1, "", MN_RAW + "build/YomogiMN/YomogiMN-Regular.ttf", "YomogiMN", "Satsuyako", MN_REPO + "/tree/main/build/YomogiMN"],
+  // Batch 5 (2026-12-22): 20 more display, script and Japanese fonts
+  ["Khurts MN", "Sacco", "D", 1, "", MN_RAW + "build/KhurtsMN/KhurtsMN-Regular.ttf", "KhurtsMN", "Chris M. Hughes", MN_REPO + "/tree/main/build/KhurtsMN"],
+  ["Baatar MN", "Fyodor", "D", 1, "", MN_RAW + "build/BaatarMN/BaatarMN-Regular.ttf", "BaatarMN", "Chris M. Hughes", MN_REPO + "/tree/main/build/BaatarMN"],
+  ["Triod Postnaja MN", "Triod Postnaja", "D", 1, "", MN_RAW + "build/TriodPostnajaMN/TriodPostnajaMN-Regular.ttf", "TriodPostnajaMN", "Daniel Johnson", MN_REPO + "/tree/main/build/TriodPostnajaMN"],
+  ["Nariin MN", "Marapfhont", "D", 1, "", MN_RAW + "build/NariinMN/NariinMN-Regular.ttf", "NariinMN", "Tim Larson", MN_REPO + "/tree/main/build/NariinMN"],
+  ["Cramaten MN", "Cramaten", "D", 1, "", MN_RAW + "build/CramatenMN/CramatenMN-Regular.ttf", "CramatenMN", "Denis Ignatov", MN_REPO + "/tree/main/build/CramatenMN"],
+  ["Erdene MN", "Indira K", "R", 1, "", MN_RAW + "build/ErdeneMN/ErdeneMN-Regular.ttf", "ErdeneMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ErdeneMN"],
+  ["WDXL Lubrifont MN", "WDXL Lubrifont JP N", "S", 1, "", MN_RAW + "build/WDXLLubrifontMN/WDXLLubrifontMN-Regular.ttf", "WDXLLubrifontMN", "NightFurySL2001", MN_REPO + "/tree/main/build/WDXLLubrifontMN"],
+  ["Salkhi MN", "Certege", "D", 1, "", MN_RAW + "build/SalkhiMN/SalkhiMN-Regular.ttf", "SalkhiMN", "Sergey Slyusarev", MN_REPO + "/tree/main/build/SalkhiMN"],
+  ["Ineemseg Sans MN", "Smiley Sans", "S", 1, "", MN_RAW + "build/IneemsegSansMN/IneemsegSansMN-Regular.ttf", "IneemsegSansMN", "atelierAnchor", MN_REPO + "/tree/main/build/IneemsegSansMN"],
+  ["Galmuri11 MN", "Galmuri11", "D", 1, "", MN_RAW + "build/Galmuri11MN/Galmuri11MN-Regular.ttf", "Galmuri11MN", "Lee Minseo", MN_REPO + "/tree/main/build/Galmuri11MN"],
+  ["Galmuri9 MN", "Galmuri9", "D", 1, "", MN_RAW + "build/Galmuri9MN/Galmuri9MN-Regular.ttf", "Galmuri9MN", "Lee Minseo", MN_REPO + "/tree/main/build/Galmuri9MN"],
+  ["Yuji Mai MN", "Yuji Mai", "R", 1, "", MN_RAW + "build/YujiMaiMN/YujiMaiMN-Regular.ttf", "YujiMaiMN", "Kinuta Font Factory", MN_REPO + "/tree/main/build/YujiMaiMN"],
+  ["Yuji Syuku MN", "Yuji Syuku", "R", 1, "", MN_RAW + "build/YujiSyukuMN/YujiSyukuMN-Regular.ttf", "YujiSyukuMN", "Kinuta Font Factory", MN_REPO + "/tree/main/build/YujiSyukuMN"],
+  ["Zen Antique MN", "Zen Antique", "R", 1, "", MN_RAW + "build/ZenAntiqueMN/ZenAntiqueMN-Regular.ttf", "ZenAntiqueMN", "Yoshimichi Ohira", MN_REPO + "/tree/main/build/ZenAntiqueMN"],
+  ["Zen Antique Soft MN", "Zen Antique Soft", "R", 1, "", MN_RAW + "build/ZenAntiqueSoftMN/ZenAntiqueSoftMN-Regular.ttf", "ZenAntiqueSoftMN", "Yoshimichi Ohira", MN_REPO + "/tree/main/build/ZenAntiqueSoftMN"],
+  ["Zen Kurenaido MN", "Zen Kurenaido", "S", 1, "", MN_RAW + "build/ZenKurenaidoMN/ZenKurenaidoMN-Regular.ttf", "ZenKurenaidoMN", "Yoshimichi Ohira", MN_REPO + "/tree/main/build/ZenKurenaidoMN"],
+  ["Klee One MN", "Klee One", "H", 1, "", MN_RAW + "build/KleeOneMN/KleeOneMN-Regular.ttf", "KleeOneMN", "Fontworks", MN_REPO + "/tree/main/build/KleeOneMN"],
+  ["Neucha MN", "Neucha", "H", 1, "", MN_RAW + "build/NeuchaMN/NeuchaMN-Regular.ttf", "NeuchaMN", "Jovanny Lemonad", MN_REPO + "/tree/main/build/NeuchaMN"],
+  ["Kiwi Maru MN", "Kiwi Maru", "R", 1, "", MN_RAW + "build/KiwiMaruMN/KiwiMaruMN-Regular.ttf", "KiwiMaruMN", "Hiroki-Chan", MN_REPO + "/tree/main/build/KiwiMaruMN"],
+  ["Comforter MN", "Comforter", "H", 1, "", MN_RAW + "build/ComforterMN/ComforterMN-Regular.ttf", "ComforterMN", "Robert Leuschke", MN_REPO + "/tree/main/build/ComforterMN"],
 ];
 
 const PAID_LIB = [

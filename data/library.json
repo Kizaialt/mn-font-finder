@@ -2,7 +2,7 @@
  "source": "index.html",
  "counts": {
   "free": 316,
-  "mn": 55,
+  "mn": 75,
   "windows": 15
  },
  "constants": {
@@ -116,7 +116,7 @@
   "tugT": "₮ тэмдэгтэй",
   "footer": "Бүх шалгалт таны хөтөч дотор хийгддэг тул фонт тань компьютерээс гарахгүй. Жишээ фонтуудыг Google Fonts, jsDelivr-ээс ачаална. Лицензийн мэдээлэл нь лавлагаа бөгөөд хуулийн зөвлөгөө биш. Компьютер дээр Chrome эсвэл Edge хөтчөөр хамгийн сайн ажиллана. <button type=\"button\" class=\"link\" data-go=\"guide\">Лицензийн заавар</button>",
   "libFreeStatus": "Монгол үсэг бүрэн 316 фонт. Зар сурталчилгаа, лого, хэвлэл, вэбэд үнэгүй ашиглаж болно.",
-  "libMnStatus": "Ө ө Ү ү, ₮ үсэггүй байсан 55 нээлттэй фонтод бид эдгээр үсгийг нэмсэн. Зар сурталчилгаанд ч үнэгүй ашиглаж болно (OFL).",
+  "libMnStatus": "Ө ө Ү ү, ₮ үсэггүй байсан 75 нээлттэй фонтод бид эдгээр үсгийг нэмсэн. Зар сурталчилгаанд ч үнэгүй ашиглаж болно (OFL).",
   "libWinStatus": "Windows-тэй хамт ирдэг, Монгол үсэг бүрэн 15 фонт. Зар сурталчилгаа, лого, хэвлэл, видеонд ашиглаж болно. Вэб сайтад байршуулах, бусдад дамжуулахыг хориглоно."
  },
  "fonts": [
@@ -10447,7 +10447,7 @@
    "preview": "url",
    "basedOn": "Stalinist One",
    "zip": "KhureeOneMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/KhureeOneMN/KhureeOneMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/KhureeOneMN/KhureeOneMN-Regular.ttf",
    "files": []
   },
   {
@@ -10466,7 +10466,7 @@
    "preview": "url",
    "basedOn": "Train One",
    "zip": "TrainOneMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/TrainOneMN/TrainOneMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/TrainOneMN/TrainOneMN-Regular.ttf",
    "files": []
   },
   {
@@ -10485,7 +10485,7 @@
    "preview": "url",
    "basedOn": "Reggae One",
    "zip": "ReggaeOneMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/ReggaeOneMN/ReggaeOneMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/ReggaeOneMN/ReggaeOneMN-Regular.ttf",
    "files": []
   },
   {
@@ -10504,7 +10504,7 @@
    "preview": "url",
    "basedOn": "Ruslan Display",
    "zip": "BogdDisplayMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/BogdDisplayMN/BogdDisplayMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/BogdDisplayMN/BogdDisplayMN-Regular.ttf",
    "files": []
   },
   {
@@ -10523,7 +10523,7 @@
    "preview": "url",
    "basedOn": "Rubik Mono One",
    "zip": "RubikMonoOneMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/RubikMonoOneMN/RubikMonoOneMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/RubikMonoOneMN/RubikMonoOneMN-Regular.ttf",
    "files": []
   },
   {
@@ -10542,7 +10542,7 @@
    "preview": "url",
    "basedOn": "Seymour One",
    "zip": "SeymourOneMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/SeymourOneMN/SeymourOneMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/SeymourOneMN/SeymourOneMN-Regular.ttf",
    "files": []
   },
   {
@@ -10561,7 +10561,7 @@
    "preview": "url",
    "basedOn": "Days One",
    "zip": "UdurOneMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/UdurOneMN/UdurOneMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/UdurOneMN/UdurOneMN-Regular.ttf",
    "files": []
   },
   {
@@ -10580,7 +10580,7 @@
    "preview": "url",
    "basedOn": "Pixelify Sans",
    "zip": "PixelifySansMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/PixelifySansMN/PixelifySansMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/PixelifySansMN/PixelifySansMN-Regular.ttf",
    "files": []
   },
   {
@@ -10599,7 +10599,7 @@
    "preview": "url",
    "basedOn": "DotGothic16",
    "zip": "DotGothic16MN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/DotGothic16MN/DotGothic16MN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/DotGothic16MN/DotGothic16MN-Regular.ttf",
    "files": []
   },
   {
@@ -10618,7 +10618,7 @@
    "preview": "url",
    "basedOn": "Poiret One",
    "zip": "PoiretOneMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/PoiretOneMN/PoiretOneMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/PoiretOneMN/PoiretOneMN-Regular.ttf",
    "files": []
   },
   {
@@ -10637,7 +10637,7 @@
    "preview": "url",
    "basedOn": "Stick",
    "zip": "StickMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/StickMN/StickMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/StickMN/StickMN-Regular.ttf",
    "files": []
   },
   {
@@ -10656,7 +10656,7 @@
    "preview": "url",
    "basedOn": "Hachi Maru Pop",
    "zip": "HachiMaruPopMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/HachiMaruPopMN/HachiMaruPopMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/HachiMaruPopMN/HachiMaruPopMN-Regular.ttf",
    "files": []
   },
   {
@@ -10675,7 +10675,7 @@
    "preview": "url",
    "basedOn": "Yuji Boku",
    "zip": "YujiBokuMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/YujiBokuMN/YujiBokuMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/YujiBokuMN/YujiBokuMN-Regular.ttf",
    "files": []
   },
   {
@@ -10694,7 +10694,7 @@
    "preview": "url",
    "basedOn": "Comforter Brush",
    "zip": "ComforterBrushMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/ComforterBrushMN/ComforterBrushMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/ComforterBrushMN/ComforterBrushMN-Regular.ttf",
    "files": []
   },
   {
@@ -10713,7 +10713,7 @@
    "preview": "url",
    "basedOn": "Marck Script",
    "zip": "BichigScriptMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/BichigScriptMN/BichigScriptMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/BichigScriptMN/BichigScriptMN-Regular.ttf",
    "files": []
   },
   {
@@ -10732,7 +10732,7 @@
    "preview": "url",
    "basedOn": "Pattaya",
    "zip": "PattayaMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/PattayaMN/PattayaMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/PattayaMN/PattayaMN-Regular.ttf",
    "files": []
   },
   {
@@ -10751,7 +10751,7 @@
    "preview": "url",
    "basedOn": "Underdog",
    "zip": "DogshinMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/DogshinMN/DogshinMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/DogshinMN/DogshinMN-Regular.ttf",
    "files": []
   },
   {
@@ -10770,7 +10770,7 @@
    "preview": "url",
    "basedOn": "Amatic SC",
    "zip": "AmaticSCMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/AmaticSCMN/AmaticSCMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/AmaticSCMN/AmaticSCMN-Regular.ttf",
    "files": []
   },
   {
@@ -10789,7 +10789,7 @@
    "preview": "url",
    "basedOn": "Kelly Slab",
    "zip": "KherlenSlabMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/KherlenSlabMN/KherlenSlabMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/KherlenSlabMN/KherlenSlabMN-Regular.ttf",
    "files": []
   },
   {
@@ -10808,7 +10808,7 @@
    "preview": "url",
    "basedOn": "Bellota",
    "zip": "BellotaMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/BellotaMN/BellotaMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/BellotaMN/BellotaMN-Regular.ttf",
    "files": []
   },
   {
@@ -10827,7 +10827,7 @@
    "preview": "url",
    "basedOn": "Kaisei Decol",
    "zip": "KaiseiDecolMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/KaiseiDecolMN/KaiseiDecolMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/KaiseiDecolMN/KaiseiDecolMN-Regular.ttf",
    "files": []
   },
   {
@@ -10846,7 +10846,7 @@
    "preview": "url",
    "basedOn": "Semyon Soviet",
    "zip": "UlaanOneMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/UlaanOneMN/UlaanOneMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/UlaanOneMN/UlaanOneMN-Regular.ttf",
    "files": []
   },
   {
@@ -10865,7 +10865,7 @@
    "preview": "url",
    "basedOn": "Some Time Later",
    "zip": "KhojimMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/KhojimMN/KhojimMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/KhojimMN/KhojimMN-Regular.ttf",
    "files": []
   },
   {
@@ -10884,7 +10884,7 @@
    "preview": "url",
    "basedOn": "Through The Black",
    "zip": "KharankhuiMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/KharankhuiMN/KharankhuiMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/KharankhuiMN/KharankhuiMN-Regular.ttf",
    "files": []
   },
   {
@@ -10903,7 +10903,7 @@
    "preview": "url",
    "basedOn": "Ouroboros",
    "zip": "MogoiMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/MogoiMN/MogoiMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/MogoiMN/MogoiMN-Regular.ttf",
    "files": []
   },
   {
@@ -10922,7 +10922,7 @@
    "preview": "url",
    "basedOn": "Le Murmure",
    "zip": "ShivneeMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/ShivneeMN/ShivneeMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/ShivneeMN/ShivneeMN-Regular.ttf",
    "files": []
   },
   {
@@ -10941,7 +10941,7 @@
    "preview": "url",
    "basedOn": "Sinistre",
    "zip": "SinistreMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/SinistreMN/SinistreMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/SinistreMN/SinistreMN-Regular.ttf",
    "files": []
   },
   {
@@ -10960,7 +10960,7 @@
    "preview": "url",
    "basedOn": "AVA",
    "zip": "AVAMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/AVAMN/AVAMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/AVAMN/AVAMN-Regular.ttf",
    "files": []
   },
   {
@@ -10979,7 +10979,7 @@
    "preview": "url",
    "basedOn": "Grotesk",
    "zip": "ShugamMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/ShugamMN/ShugamMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/ShugamMN/ShugamMN-Regular.ttf",
    "files": []
   },
   {
@@ -10998,7 +10998,387 @@
    "preview": "url",
    "basedOn": "Yomogi",
    "zip": "YomogiMN",
-   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/build/YomogiMN/YomogiMN-Regular.ttf",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/YomogiMN/YomogiMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Khurts MN",
+   "slug": "khurts-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Chris M. Hughes",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/KhurtsMN",
+   "pv": "previews/KhurtsMN.woff2",
+   "preview": "url",
+   "basedOn": "Sacco",
+   "zip": "KhurtsMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/KhurtsMN/KhurtsMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Baatar MN",
+   "slug": "baatar-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Chris M. Hughes",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/BaatarMN",
+   "pv": "previews/BaatarMN.woff2",
+   "preview": "url",
+   "basedOn": "Fyodor",
+   "zip": "BaatarMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/BaatarMN/BaatarMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Triod Postnaja MN",
+   "slug": "triod-postnaja-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Daniel Johnson",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/TriodPostnajaMN",
+   "pv": "previews/TriodPostnajaMN.woff2",
+   "preview": "url",
+   "basedOn": "Triod Postnaja",
+   "zip": "TriodPostnajaMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/TriodPostnajaMN/TriodPostnajaMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Nariin MN",
+   "slug": "nariin-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Tim Larson",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/NariinMN",
+   "pv": "previews/NariinMN.woff2",
+   "preview": "url",
+   "basedOn": "Marapfhont",
+   "zip": "NariinMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/NariinMN/NariinMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Cramaten MN",
+   "slug": "cramaten-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Denis Ignatov",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/CramatenMN",
+   "pv": "previews/CramatenMN.woff2",
+   "preview": "url",
+   "basedOn": "Cramaten",
+   "zip": "CramatenMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/CramatenMN/CramatenMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Erdene MN",
+   "slug": "erdene-mn",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Peter Wiegel",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/ErdeneMN",
+   "pv": "previews/ErdeneMN.woff2",
+   "preview": "url",
+   "basedOn": "Indira K",
+   "zip": "ErdeneMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/ErdeneMN/ErdeneMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "WDXL Lubrifont MN",
+   "slug": "wdxl-lubrifont-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "NightFurySL2001",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/WDXLLubrifontMN",
+   "pv": "previews/WDXLLubrifontMN.woff2",
+   "preview": "url",
+   "basedOn": "WDXL Lubrifont JP N",
+   "zip": "WDXLLubrifontMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/WDXLLubrifontMN/WDXLLubrifontMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Salkhi MN",
+   "slug": "salkhi-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Sergey Slyusarev",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/SalkhiMN",
+   "pv": "previews/SalkhiMN.woff2",
+   "preview": "url",
+   "basedOn": "Certege",
+   "zip": "SalkhiMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/SalkhiMN/SalkhiMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Ineemseg Sans MN",
+   "slug": "ineemseg-sans-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "atelierAnchor",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/IneemsegSansMN",
+   "pv": "previews/IneemsegSansMN.woff2",
+   "preview": "url",
+   "basedOn": "Smiley Sans",
+   "zip": "IneemsegSansMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/IneemsegSansMN/IneemsegSansMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Galmuri11 MN",
+   "slug": "galmuri11-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Lee Minseo",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/Galmuri11MN",
+   "pv": "previews/Galmuri11MN.woff2",
+   "preview": "url",
+   "basedOn": "Galmuri11",
+   "zip": "Galmuri11MN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/Galmuri11MN/Galmuri11MN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Galmuri9 MN",
+   "slug": "galmuri9-mn",
+   "cat": "D",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Lee Minseo",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/Galmuri9MN",
+   "pv": "previews/Galmuri9MN.woff2",
+   "preview": "url",
+   "basedOn": "Galmuri9",
+   "zip": "Galmuri9MN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/Galmuri9MN/Galmuri9MN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Yuji Mai MN",
+   "slug": "yuji-mai-mn",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Kinuta Font Factory",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/YujiMaiMN",
+   "pv": "previews/YujiMaiMN.woff2",
+   "preview": "url",
+   "basedOn": "Yuji Mai",
+   "zip": "YujiMaiMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/YujiMaiMN/YujiMaiMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Yuji Syuku MN",
+   "slug": "yuji-syuku-mn",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Kinuta Font Factory",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/YujiSyukuMN",
+   "pv": "previews/YujiSyukuMN.woff2",
+   "preview": "url",
+   "basedOn": "Yuji Syuku",
+   "zip": "YujiSyukuMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/YujiSyukuMN/YujiSyukuMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Zen Antique MN",
+   "slug": "zen-antique-mn",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Yoshimichi Ohira",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/ZenAntiqueMN",
+   "pv": "previews/ZenAntiqueMN.woff2",
+   "preview": "url",
+   "basedOn": "Zen Antique",
+   "zip": "ZenAntiqueMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/ZenAntiqueMN/ZenAntiqueMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Zen Antique Soft MN",
+   "slug": "zen-antique-soft-mn",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Yoshimichi Ohira",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/ZenAntiqueSoftMN",
+   "pv": "previews/ZenAntiqueSoftMN.woff2",
+   "preview": "url",
+   "basedOn": "Zen Antique Soft",
+   "zip": "ZenAntiqueSoftMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/ZenAntiqueSoftMN/ZenAntiqueSoftMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Zen Kurenaido MN",
+   "slug": "zen-kurenaido-mn",
+   "cat": "S",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Yoshimichi Ohira",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/ZenKurenaidoMN",
+   "pv": "previews/ZenKurenaidoMN.woff2",
+   "preview": "url",
+   "basedOn": "Zen Kurenaido",
+   "zip": "ZenKurenaidoMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/ZenKurenaidoMN/ZenKurenaidoMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Klee One MN",
+   "slug": "klee-one-mn",
+   "cat": "H",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Fontworks",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/KleeOneMN",
+   "pv": "previews/KleeOneMN.woff2",
+   "preview": "url",
+   "basedOn": "Klee One",
+   "zip": "KleeOneMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/KleeOneMN/KleeOneMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Neucha MN",
+   "slug": "neucha-mn",
+   "cat": "H",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Jovanny Lemonad",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/NeuchaMN",
+   "pv": "previews/NeuchaMN.woff2",
+   "preview": "url",
+   "basedOn": "Neucha",
+   "zip": "NeuchaMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/NeuchaMN/NeuchaMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Kiwi Maru MN",
+   "slug": "kiwi-maru-mn",
+   "cat": "R",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Hiroki-Chan",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/KiwiMaruMN",
+   "pv": "previews/KiwiMaruMN.woff2",
+   "preview": "url",
+   "basedOn": "Kiwi Maru",
+   "zip": "KiwiMaruMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/KiwiMaruMN/KiwiMaruMN-Regular.ttf",
+   "files": []
+  },
+  {
+   "kind": "mn",
+   "family": "Comforter MN",
+   "slug": "comforter-mn",
+   "cat": "H",
+   "tug": true,
+   "axes": [],
+   "lic": "OFL",
+   "designers": "Robert Leuschke",
+   "styles": null,
+   "q": null,
+   "url": "https://github.com/Kizaialt/mn-font-editions/tree/main/build/ComforterMN",
+   "pv": "previews/ComforterMN.woff2",
+   "preview": "url",
+   "basedOn": "Comforter",
+   "zip": "ComforterMN",
+   "ttf": "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/79f4d97cf2f2bca66bd207ea6b3cc572d64db6e7/build/ComforterMN/ComforterMN-Regular.ttf",
    "files": []
   }
  ]
