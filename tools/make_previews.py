@@ -13,6 +13,8 @@ src = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else here.parent / "mn-font
 out = here / "previews"
 out.mkdir(exist_ok=True)
 
+# nine worn-out versions of every letter, picked by contextual alternates: too heavy for a card
+LITE = {"BichmelMN"}
 FILES = {
     "UnboundedMN": "UnboundedMN[wght].ttf",
     "SofiaSansMN": "SofiaSansMN[wght].ttf",
@@ -89,6 +91,36 @@ FILES = {
     "NeuchaMN": "NeuchaMN-Regular.ttf",
     "KiwiMaruMN": "KiwiMaruMN-Regular.ttf",
     "ComforterMN": "ComforterMN-Regular.ttf",
+    "KJV1611MN": "KJV1611MN-Regular.ttf",
+    "LisalaGrandeMN": "LisalaGrandeMN-Regular.ttf",
+    "CrosspathHandMN": "CrosspathHandMN-Regular.ttf",
+    "TemdeglelMN": "TemdeglelMN-Regular.ttf",
+    "ZakhiaMN": "ZakhiaMN-Regular.ttf",
+    "GreatVibesMN": "GreatVibesMN-Regular.ttf",
+    "ComicReliefMN": "ComicReliefMN-Regular.ttf",
+    "IansuiMN": "IansuiMN-Regular.ttf",
+    "BichmelMN": "BichmelMN-Regular.ttf",
+    "ZuragMN": "ZuragMN-Regular.ttf",
+    "TsegenMN": "TsegenMN-Regular.ttf",
+    "PixCyrillicMN": "PixCyrillicMN-Regular.ttf",
+    "SelyodkaMN": "SelyodkaMN-Regular.ttf",
+    "TalstMN": "TalstMN-Regular.ttf",
+    "GranMN": "GranMN-Regular.ttf",
+    "TovchMN": "TovchMN-Regular.ttf",
+    "CoddyRoundMN": "CoddyRoundMN-Regular.ttf",
+    "ShalymenovBlockMN": "ShalymenovBlockMN-Regular.ttf",
+    "BananaBrickMN": "BananaBrickMN-Regular.ttf",
+    "BoxfontRoundMN": "BoxfontRoundMN-Regular.ttf",
+    "MeloTypeMN": "MeloTypeMN-Regular.ttf",
+    "NambliMN": "NambliMN-Regular.ttf",
+    "BarilgaMN": "BarilgaMN-Regular.ttf",
+    "ZenMaruGothicMN": "ZenMaruGothicMN-Regular.ttf",
+    "RocknRollOneMN": "RocknRollOneMN-Regular.ttf",
+    "KhosgarMN": "KhosgarMN-Regular.ttf",
+    "ShafarikMN": "ShafarikMN-Regular.ttf",
+    "NimgenMN": "NimgenMN-Regular.ttf",
+    "KhaanMN": "KhaanMN-Regular.ttf",
+    "LapidarEwalleeMN": "LapidarEwalleeMN-Regular.ttf",
 }
 # Basic Latin, Latin-1 punctuation, Cyrillic, the tugrik and numero signs, general punctuation, minus
 UNICODES = "U+0020-007E,U+00A0,U+00AB,U+00BB,U+0400-04FF,U+2010-2027,U+2030,U+20AE,U+2116,U+2212"
@@ -98,7 +130,7 @@ for name, fn in FILES.items():
     f = src / "build" / name / fn
     dst = out / f"{name}.woff2"
     subprocess.run([sys.executable, "-m", "fontTools.subset", str(f), f"--unicodes={UNICODES}", "--flavor=woff2",
-                    "--layout-features=*", "--no-hinting", "--desubroutinize", f"--output-file={dst}"], check=True)
+                    "--layout-features=" + ("kern,mark,mkmk,ccmp,locl" if name in LITE else "*"), "--no-hinting", "--desubroutinize", f"--output-file={dst}"], check=True)
     total += dst.stat().st_size
     print(f"{name:28} {f.stat().st_size // 1024:4d} KB -> {dst.stat().st_size // 1024:3d} KB")
 # DejaVu (Bitstream Vera licence: redistribution and subsetting allowed, names don't contain "Bitstream"/"Vera")

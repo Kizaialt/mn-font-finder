@@ -6,7 +6,7 @@ Bitstream Vera / Hack licences) a subset is a Modified Version, which may not us
 Name. Copyright and licence name records are kept. Downloads on the site point at the official files.
 
 Usage:
-    python tools/make_extra_previews.py
+    python tools/make_extra_previews.py [preview-name ...]
 """
 import io, pathlib, sys, tempfile, urllib.request, zipfile
 
@@ -144,6 +144,28 @@ SOURCES = {
     "BabelstoneModern": ("https://fontlibrary.org/assets/downloads/babelstone-modern/1fe2f5b6a0c5236fd1b07fc560ad6c1d/babelstone-modern.zip", "BabelStoneModern.ttf", None),
     "VEGESIGNES": ("https://fontlibrary.org/assets/downloads/vegesignes/5707981fd46102548acbc3be02ef31da/vegesignes.zip", "VEGESIGNES copie.ttf", None),
     "Kaligrafica": ("https://fontlibrary.org/assets/downloads/kaligrafica-kaligraf/f5fa94490360f0e2bdb3964907ab2fcb/kaligrafica-kaligraf.zip", "Kaligrafica.ttf", None),
+    "Achieve": ("https://raw.githubusercontent.com/Isosceles/Achieve/e7bdd201e91f/fonts/ttf/Achieve-Regular.ttf", None, None),
+    "BatumiSans": ("https://raw.githubusercontent.com/Borbalo/batumi-sans/54bd9ec7c6e3/fonts/variable/BatumiSans%5Bwdth,wght%5D.ttf", None, None),
+    "BatumiSansRounded": ("https://raw.githubusercontent.com/Borbalo/batumi-sans/54bd9ec7c6e3/fonts/variable/BatumiSansRounded%5Bwdth,wght%5D.ttf", None, None),
+    "Bukvotron": ("https://raw.githubusercontent.com/darko-sys/bukvotron/27ae0bebc057/fonts/Bukvotron-Regular.ttf", None, None),
+    "CactusClassicalSerif": ("https://raw.githubusercontent.com/google/fonts/main/ofl/cactusclassicalserif/CactusClassicalSerif-Regular.ttf", None, None),
+    "ChocolateClassicalSans": ("https://raw.githubusercontent.com/google/fonts/main/ofl/chocolateclassicalsans/ChocolateClassicalSans-Regular.ttf", None, None),
+    "DenseDisplay": ("https://raw.githubusercontent.com/Tsogbat/hovr-type/d5bdda3326d42d04564eca606affcaefd3c1f1ad/dense-display/fonts/DenseDisplay-Regular.ttf", None, None),
+    "Giphurs": ("https://raw.githubusercontent.com/Corne2Plum3/Giphurs/ae4a8d0dd1a8/fonts/ttf/Giphurs-Regular.ttf", None, None),
+    "GiphursExtraBlack": ("https://raw.githubusercontent.com/Corne2Plum3/Giphurs/ae4a8d0dd1a8/fonts/ttf/GiphursExtraBlack-Regular.ttf", None, None),
+    "Guidy": ("https://raw.githubusercontent.com/collectivetypeworks/Guidy/c9b90a59ac29/Guidy.otf", None, None),
+    "HovrSelvedge": ("https://raw.githubusercontent.com/Tsogbat/hovr-type/d5bdda3326d42d04564eca606affcaefd3c1f1ad/selvedge/fonts/HovrSelvedge-Regular.otf", None, None),
+    "Lytkin": ("https://raw.githubusercontent.com/collectivetypeworks/Lytkin/b9516fb5ff1a/fonts/ttf/Lytkin-Regular.ttf", None, None),
+    "MedeoPixel": ("https://raw.githubusercontent.com/DNFDEVS/medeo-font/dafdc89b1be3/fonts/MedeoPixel/ttf/MedeoPixel-Square.ttf", None, None),
+    "Octahedron": ("https://raw.githubusercontent.com/Fox-Novak/octahedron/8df24085ff0e/Octahedron-Regular.ttf", None, None),
+    "PiaroSerif": ("https://raw.githubusercontent.com/nikolaikushner/piaro-serif/df07a8975f02/fonts/variable/PiaroSerif%5Bwght%5D.ttf", None, None),
+    "PicksDisplay": ("https://raw.githubusercontent.com/Tsogbat/hovr-type/d5bdda3326d42d04564eca606affcaefd3c1f1ad/picks-display/release/Desktop/PicksDisplay-Regular.ttf", None, None),
+    "PlayfairDisplay": ("https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf", None, None),
+    "PlayfairDisplaySC": ("https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplaysc/PlayfairDisplaySC-Regular.ttf", None, None),
+    "Ruda": ("https://raw.githubusercontent.com/google/fonts/main/ofl/ruda/Ruda%5Bwght%5D.ttf", None, None),
+    "Spritulo": ("https://raw.githubusercontent.com/HaleyHalcyon/spritulo/28b4055fa417/fonts/Spritulo-Regular.ttf", None, None),
+    "TalynBrush": ("https://raw.githubusercontent.com/christophbuehler/talyn-brush/84f1c7342baf/fonts/TalynBrush-Regular.ttf", None, None),
+    "TetheraMono": ("https://raw.githubusercontent.com/Tsogbat/hovr-type/d5bdda3326d42d04564eca606affcaefd3c1f1ad/tethera-mono/fonts/static/TetheraMono-Regular.ttf", None, None),
 }
 # Basic Latin, Latin-1 punctuation, Cyrillic, the tugrik and numero signs, general punctuation, minus
 UNICODES = [*range(0x20, 0x7F), 0xA0, 0xAB, 0xBB, *range(0x400, 0x500), *range(0x2010, 0x2028), 0x2030, 0x20AE, 0x2116, 0x2212]
@@ -192,10 +214,12 @@ def build(name, data, location, index):
     return dst
 
 
-def main():
+def main(only=()):
     out.mkdir(exist_ok=True)
     total = 0
     for i, (name, (url, member, location)) in enumerate(SOURCES.items(), 1):
+        if only and name not in only:
+            continue
         try:
             data = fetch(url, member)
         except Exception as e:   # a source moved: keep the preview built earlier, if there is one
@@ -211,4 +235,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

@@ -1144,6 +1144,30 @@ const EXTRA_FREE = [
   ["Babelstone Modern", "D", 1, "OFL", "https://fontlibrary.org/en/font/babelstone-modern", "BabelstoneModern", "Andrew West"],
   ["VEGESIGNES", "D", 0, "OFL", "https://fontlibrary.org/en/font/vegesignes", "VEGESIGNES", "Laval Chabon"],
   ["Kaligrafica", "H", 0, "MIT", "https://fontlibrary.org/en/font/kaligrafica-kaligraf", "Kaligrafica", "Lazar Dimitrijevic"],
+  // Added 2026-12-22 (third sweep): the five Google families have Ө ө Ү ү in the downloaded files, but Google's web CSS leaves them out,
+  // so they are listed here with our own previews instead of in GALLERY_DATA. hovr.type is a Mongolian foundry.
+  ["Achieve", "S", 0, "OFL", "https://github.com/Isosceles/Achieve", "Achieve", "Lauren Herda"],
+  ["Batumi Sans", "S", 0, "OFL", "https://github.com/Borbalo/batumi-sans", "BatumiSans", "Koba Jgenti, Borbalo"],
+  ["Batumi Sans Rounded", "S", 0, "OFL", "https://github.com/Borbalo/batumi-sans", "BatumiSansRounded", "Koba Jgenti, Borbalo"],
+  ["Bukvotron", "D", 0, "OFL", "https://github.com/darko-sys/bukvotron", "Bukvotron", "Brian J. Bonislawsky (Latin), darko-sys (Cyrillic)"],
+  ["Cactus Classical Serif", "R", 1, "OFL", "https://fonts.google.com/specimen/Cactus+Classical+Serif", "CactusClassicalSerif", "Henry Chan, Tian Haidong, Moonlit Owen"],
+  ["Chocolate Classical Sans", "S", 1, "OFL", "https://fonts.google.com/specimen/Chocolate+Classical+Sans", "ChocolateClassicalSans", "Moonlit Owen"],
+  ["Dense Display", "D", 1, "OFL", "https://github.com/Tsogbat/hovr-type/tree/main/dense-display", "DenseDisplay", "hovr.type"],
+  ["Giphurs", "S", 1, "OFL", "https://github.com/Corne2Plum3/Giphurs", "Giphurs", "Corne2Plum3"],
+  ["Giphurs ExtraBlack", "D", 1, "OFL", "https://github.com/Corne2Plum3/Giphurs", "GiphursExtraBlack", "Corne2Plum3"],
+  ["Guidy", "S", 0, "OFL", "https://github.com/collectivetypeworks/Guidy", "Guidy", "Matveij Malkin, Danilo Borovinić (Collective Typeworks)"],
+  ["Hovr Selvedge", "R", 1, "OFL", "https://github.com/Tsogbat/hovr-type/tree/main/selvedge", "HovrSelvedge", "hovr.type"],
+  ["Lytkin", "S", 0, "OFL", "https://github.com/collectivetypeworks/Lytkin", "Lytkin", "Danilo Borovinić, Antonina Samokhina (Collective Typeworks)"],
+  ["Medeo Pixel", "D", 0, "OFL", "https://github.com/DNFDEVS/medeo-font", "MedeoPixel", "DNF Studio"],
+  ["Octahedron", "D", 0, "OFL", "https://github.com/Fox-Novak/octahedron", "Octahedron", "Fox Novak"],
+  ["Piaro Serif", "R", 1, "OFL", "https://github.com/nikolaikushner/piaro-serif", "PiaroSerif", "Nikolai Kushner, based on Alegreya"],
+  ["Picks Display", "S", 1, "OFL", "https://github.com/Tsogbat/hovr-type/tree/main/picks-display", "PicksDisplay", "hovr.type, based on Geologica by Monokrom"],
+  ["Playfair Display", "R", 0, "OFL", "https://fonts.google.com/specimen/Playfair+Display", "PlayfairDisplay", "Claus Eggers Sørensen"],
+  ["Playfair Display SC", "R", 0, "OFL", "https://fonts.google.com/specimen/Playfair+Display+SC", "PlayfairDisplaySC", "Claus Eggers Sørensen"],
+  ["Ruda", "S", 0, "OFL", "https://fonts.google.com/specimen/Ruda", "Ruda", "Mariela Monsalve, Angelina Sanchez"],
+  ["Spritulo", "H", 0, "OFL", "https://github.com/HaleyHalcyon/spritulo", "Spritulo", "UkiyoMoji Fonts"],
+  ["Talyn Brush", "H", 1, "OFL", "https://github.com/christophbuehler/talyn-brush", "TalynBrush", "Christoph Bühler, based on Nanum Brush Script by Sandoll"],
+  ["Tethera Mono", "M", 1, "OFL", "https://github.com/Tsogbat/hovr-type/tree/main/tethera-mono", "TetheraMono", "hovr.type, based on JetBrains Mono"],
 ];
 
 // Fonts that ship with Windows 11 and pass the full Mongolian check (every style).
@@ -1175,7 +1199,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/332d6f2bc2138b852f35ab169cc1d854b4bddb2d/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/c1e62e76367277317389a9999ab1b760ce132362/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Single-weight files for phones and video editors (static/ unless the family has no static folder).
 const MN_STYLES = {
@@ -1280,6 +1304,37 @@ const MN_LIB = [
   ["Neucha MN", "Neucha", "H", 1, "", MN_RAW + "build/NeuchaMN/NeuchaMN-Regular.ttf", "NeuchaMN", "Jovanny Lemonad", MN_REPO + "/tree/main/build/NeuchaMN"],
   ["Kiwi Maru MN", "Kiwi Maru", "R", 1, "", MN_RAW + "build/KiwiMaruMN/KiwiMaruMN-Regular.ttf", "KiwiMaruMN", "Hiroki-Chan", MN_REPO + "/tree/main/build/KiwiMaruMN"],
   ["Comforter MN", "Comforter", "H", 1, "", MN_RAW + "build/ComforterMN/ComforterMN-Regular.ttf", "ComforterMN", "Robert Leuschke", MN_REPO + "/tree/main/build/ComforterMN"],
+  // Batch 6 (2026-12-22): 30 more styles, from blackletter and pencil to dots and pixels
+  ["KJV1611 MN", "KJV1611", "D", 1, "", MN_RAW + "build/KJV1611MN/KJV1611MN-Regular.ttf", "KJV1611MN", "Fredrick R. Brennan", MN_REPO + "/tree/main/build/KJV1611MN"],
+  ["Lisa la Grande MN", "Lisa la Grande", "D", 1, "", MN_RAW + "build/LisalaGrandeMN/LisalaGrandeMN-Regular.ttf", "LisalaGrandeMN", "Grigoriy Semenenkov, Crystal Kluge", MN_REPO + "/tree/main/build/LisalaGrandeMN"],
+  ["Crosspath Hand MN", "Crosspath Hand", "H", 1, "", MN_RAW + "build/CrosspathHandMN/CrosspathHandMN-Regular.ttf", "CrosspathHandMN", "Victor Popov", MN_REPO + "/tree/main/build/CrosspathHandMN"],
+  ["Temdeglel MN", "Tedeev", "H", 1, "", MN_RAW + "build/TemdeglelMN/TemdeglelMN-Regular.ttf", "TemdeglelMN", "AR", MN_REPO + "/tree/main/build/TemdeglelMN"],
+  ["Zakhia MN", "Pirogov", "H", 1, "", MN_RAW + "build/ZakhiaMN/ZakhiaMN-Regular.ttf", "ZakhiaMN", "AR", MN_REPO + "/tree/main/build/ZakhiaMN"],
+  ["Great Vibes MN", "Great Vibes", "H", 1, "", MN_RAW + "build/GreatVibesMN/GreatVibesMN-Regular.ttf", "GreatVibesMN", "Robert Leuschke, Viktoriya Grabowska", MN_REPO + "/tree/main/build/GreatVibesMN"],
+  ["Comic Relief MN", "Comic Relief", "H", 1, "", MN_RAW + "build/ComicReliefMN/ComicReliefMN-Regular.ttf", "ComicReliefMN", "Jeff Davis", MN_REPO + "/tree/main/build/ComicReliefMN"],
+  ["Iansui MN", "Iansui", "H", 1, "", MN_RAW + "build/IansuiMN/IansuiMN-Regular.ttf", "IansuiMN", "But Ko, Fontworks", MN_REPO + "/tree/main/build/IansuiMN"],
+  ["Bichmel MN", "TT2020 Style B", "M", 1, "", MN_RAW + "build/BichmelMN/BichmelMN-Regular.ttf", "BichmelMN", "Fredrick R. Brennan", MN_REPO + "/tree/main/build/BichmelMN"],
+  ["Zurag MN", "GOSTRUS Type A", "S", 1, "", MN_RAW + "build/ZuragMN/ZuragMN-Regular.ttf", "ZuragMN", "Yuriy & Tatyana Krivoguz", MN_REPO + "/tree/main/build/ZuragMN"],
+  ["Tsegen MN", "5by7", "D", 1, "", MN_RAW + "build/TsegenMN/TsegenMN-Regular.ttf", "TsegenMN", "Peter Wiegel", MN_REPO + "/tree/main/build/TsegenMN"],
+  ["Pix Cyrillic MN", "Pix Cyrillic", "D", 1, "", MN_RAW + "build/PixCyrillicMN/PixCyrillicMN-Regular.ttf", "PixCyrillicMN", "zedseven, lotva", MN_REPO + "/tree/main/build/PixCyrillicMN"],
+  ["Selyodka MN", "Selyodka", "D", 1, "", MN_RAW + "build/SelyodkaMN/SelyodkaMN-Regular.ttf", "SelyodkaMN", "Wendy", MN_REPO + "/tree/main/build/SelyodkaMN", "CC0"],
+  ["Talst MN", "Hooskai Chamfered Square", "D", 1, "", MN_RAW + "build/TalstMN/TalstMN-Regular.ttf", "TalstMN", "Hooskai", MN_REPO + "/tree/main/build/TalstMN"],
+  ["Gran MN", "Gran", "S", 1, "", MN_RAW + "build/GranMN/GranMN-Regular.ttf", "GranMN", "ungurenko", MN_REPO + "/tree/main/build/GranMN"],
+  ["Tovch MN", "Pusto Pin", "D", 1, "", MN_RAW + "build/TovchMN/TovchMN-Regular.ttf", "TovchMN", "Pustota", MN_REPO + "/tree/main/build/TovchMN"],
+  ["Coddy Round MN", "Coddy Round", "S", 1, "", MN_RAW + "build/CoddyRoundMN/CoddyRoundMN-Regular.ttf", "CoddyRoundMN", "Coddy, Brian J. Bonislawsky", MN_REPO + "/tree/main/build/CoddyRoundMN"],
+  ["Shalymenov Block MN", "Shalymenov Block", "D", 1, "", MN_RAW + "build/ShalymenovBlockMN/ShalymenovBlockMN-Regular.ttf", "ShalymenovBlockMN", "Alexander Shalymenov", MN_REPO + "/tree/main/build/ShalymenovBlockMN"],
+  ["Banana Brick MN", "Banana Brick", "D", 1, "", MN_RAW + "build/BananaBrickMN/BananaBrickMN-Regular.ttf", "BananaBrickMN", "artmaker", MN_REPO + "/tree/main/build/BananaBrickMN"],
+  ["Boxfont Round MN", "Boxfont Round", "D", 1, "", MN_RAW + "build/BoxfontRoundMN/BoxfontRoundMN-Regular.ttf", "BoxfontRoundMN", "mold", MN_REPO + "/tree/main/build/BoxfontRoundMN", "CC0"],
+  ["MeloType MN", "MeloType", "D", 1, "", MN_RAW + "build/MeloTypeMN/MeloTypeMN-Regular.ttf", "MeloTypeMN", "Project MeloDRAMa", MN_REPO + "/tree/main/build/MeloTypeMN", "CC0"],
+  ["Nambli MN", "Nambli", "S", 1, "", MN_RAW + "build/NambliMN/NambliMN-Regular.ttf", "NambliMN", "Yurii Tor", MN_REPO + "/tree/main/build/NambliMN"],
+  ["Barilga MN", "Baumans", "D", 1, "", MN_RAW + "build/BarilgaMN/BarilgaMN-Regular.ttf", "BarilgaMN", "Henadij Zarechnjuk (Cyreal)", MN_REPO + "/tree/main/build/BarilgaMN"],
+  ["Zen Maru Gothic MN", "Zen Maru Gothic", "S", 1, "", MN_RAW + "build/ZenMaruGothicMN/ZenMaruGothicMN-Regular.ttf", "ZenMaruGothicMN", "Yoshimichi Ohira", MN_REPO + "/tree/main/build/ZenMaruGothicMN"],
+  ["RocknRoll One MN", "RocknRoll One", "D", 1, "", MN_RAW + "build/RocknRollOneMN/RocknRollOneMN-Regular.ttf", "RocknRollOneMN", "Fontworks", MN_REPO + "/tree/main/build/RocknRollOneMN"],
+  ["Khosgar MN", "Ambidexter", "D", 1, "", MN_RAW + "build/KhosgarMN/KhosgarMN-Regular.ttf", "KhosgarMN", "Egor Belozerov", MN_REPO + "/tree/main/build/KhosgarMN"],
+  ["Shafarik MN", "Shafarik", "D", 1, "", MN_RAW + "build/ShafarikMN/ShafarikMN-Regular.ttf", "ShafarikMN", "Aleksandr Andreev", MN_REPO + "/tree/main/build/ShafarikMN"],
+  ["Nimgen MN", "Znikomit No25", "D", 1, "", MN_RAW + "build/NimgenMN/NimgenMN-Regular.ttf", "NimgenMN", "gluk", MN_REPO + "/tree/main/build/NimgenMN"],
+  ["Khaan MN", "Constantine", "R", 1, "", MN_RAW + "build/KhaanMN/KhaanMN-Regular.ttf", "KhaanMN", "Dukom Design", MN_REPO + "/tree/main/build/KhaanMN"],
+  ["Lapidar Ewallee MN", "Lapidar-Ewallee", "R", 1, "wght:400:900:400", MN_RAW + "build/LapidarEwalleeMN/LapidarEwalleeMN-Regular.ttf", "LapidarEwalleeMN", "Ewallee", MN_REPO + "/tree/main/build/LapidarEwalleeMN"],
 ];
 
 const PAID_LIB = [
@@ -1612,10 +1667,10 @@ const LIB = [
   })),
   ...EXTRA_FREE.map(([family, cat, tug, lic, url, pv, designers]) => ({ kind: "free", family, cat, tug: !!tug, axes: [], lic, url, designers, pv: pv ? `previews/${pv}.woff2` : null, preview: pv ? "url" : "local" })),
   ...WINDOWS_LIB.map(([family, cat, tug, variable, url]) => ({ kind: "windows", family, cat, tug: !!tug, axes: variable ? [{ tag: "wght" }] : [], url, preview: "local" })),
-  ...MN_LIB.map(([family, basedOn, cat, tug, axes, file, zip, designers, get]) => {
+  ...MN_LIB.map(([family, basedOn, cat, tug, axes, file, zip, designers, get, lic]) => {
     const ax = parseAxes(axes);
     for (const a of ax) if (a.tag === "wght") a.def = Math.min(Math.max(400, a.min), a.max);   // open at Regular, not the file's default
-    return { kind: "mn", family, basedOn, cat, tug: !!tug, axes: ax, lic: "OFL", designers, url: get || MN_ZIP + zip + ".zip", zip, ttf: file.startsWith("https:") ? file : MN_CDN + file, pv: `previews/${zip}.woff2`, preview: "url" };
+    return { kind: "mn", family, basedOn, cat, tug: !!tug, axes: ax, lic: lic || "OFL", designers, url: get || MN_ZIP + zip + ".zip", zip, ttf: file.startsWith("https:") ? file : MN_CDN + file, pv: `previews/${zip}.woff2`, preview: "url" };
   }),
   ...PAID_LIB.map(p => ({ kind: "paid", ...p, axes: [] })),
 ];
