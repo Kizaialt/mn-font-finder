@@ -3,7 +3,7 @@
 // Finds each `const NAME = …;` declaration the library needs, evaluates only those literals in node:vm,
 // and builds one record per font exactly like the app's LIB (index.html, "const LIB = [").
 // Also exports the app's own Mongolian wording that the static pages reuse (strings), so the pages
-// never drift from the app's words. Exits non-zero unless the counts are free 316, mn 25, windows 15.
+// never drift from the app's words. Exits non-zero unless the counts are free 316, mn 55, windows 15.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const EXPECT = { free: 316, mn: 25, windows: 15 };
+const EXPECT = { free: 316, mn: 55, windows: 15 };
 
 // Index just past the end of the statement that starts at `from` (the `;` at bracket depth 0),
 // skipping strings, template literals (with ${…}) and comments.
@@ -48,7 +48,7 @@ function decl(name) {
   return { start: m.index, end: statementEnd(html, m.index) };
 }
 
-const NAMES = ["MS_FAQ", "OFL_URL", "MN_REPO", "MN_CDN", "MN_ZIP", "MN_STYLES", "MN_ROOT_FILES", "GALLERY_DATA", "EXTRA_FREE",
+const NAMES = ["MS_FAQ", "OFL_URL", "MN_REPO", "MN_CDN", "MN_RAW", "MN_ZIP", "MN_STYLES", "MN_ROOT_FILES", "GALLERY_DATA", "EXTRA_FREE",
   "WINDOWS_LIB", "MN_LIB", "PRESETS", "PANGRAMS", "CAT_KEY", "GF_LICENSE", "LICENSE_URLS", "I18N"];
 const parts = [];
 for (const n of NAMES) {
@@ -93,7 +93,7 @@ const fonts = [
     for (const a of ax) if (a.tag === "wght") a.def = Math.min(Math.max(400, a.min), a.max);
     return rec({
       kind: "mn", family, basedOn, cat, tug: !!tug, axes: ax, lic: "OFL", designers, url: get || C.MN_ZIP + zip + ".zip",
-      zip, ttf: C.MN_CDN + file, pv: `previews/${zip}.woff2`, preview: "url", files: mnFiles(zip),
+      zip, ttf: file.startsWith("https:") ? file : C.MN_CDN + file, pv: `previews/${zip}.woff2`, preview: "url", files: mnFiles(zip),
     });
   }),
 ];

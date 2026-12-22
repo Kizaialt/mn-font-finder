@@ -1172,7 +1172,10 @@ const WINDOWS_LIB = [
 // [family, based on, category, has ₮, axes "tag:min:max:default", preview file, release zip, original designers]
 const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned to a commit so the files never change under the site; v1.1 files are byte-identical there.
+// Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
+// Batch 4 and later: GitHub's own file host, no size limit.
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/af37a053a1f3c64a4cbc8dcc4d36189831195e6e/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Single-weight files for phones and video editors (static/ unless the family has no static folder).
 const MN_STYLES = {
@@ -1225,6 +1228,37 @@ const MN_LIB = [
   ["El Messiri MN", "El Messiri", "S", 1, "wght:400:700:400", "build/ElMessiriMN/ElMessiriMN%5Bwght%5D.ttf", "ElMessiriMN", "Mohamed Gaber, Jovanny Lemonad", MN_REPO + "/tree/main/build/ElMessiriMN"],
   ["Plain One MN", "Prosto One", "D", 1, "", "build/PlainOneMN/PlainOneMN-Regular.ttf", "PlainOneMN", "Jovanny Lemonad, Pavel Emelyanov", MN_REPO + "/tree/main/build/PlainOneMN"],
   ["Selenge Sans MN", "Sansation", "S", 1, "", "build/SelengeSansMN/SelengeSansMN-Regular.ttf", "SelengeSansMN", "Bernd Montag", MN_REPO + "/tree/main/build/SelengeSansMN"],
+  // Batch 4 (2026-12-22): 30 display, script and avant-garde editions
+  ["Khuree One MN", "Stalinist One", "D", 1, "", MN_RAW + "build/KhureeOneMN/KhureeOneMN-Regular.ttf", "KhureeOneMN", "Alexey Maslov, Jovanny Lemonad", MN_REPO + "/tree/main/build/KhureeOneMN"],
+  ["Train One MN", "Train One", "D", 1, "", MN_RAW + "build/TrainOneMN/TrainOneMN-Regular.ttf", "TrainOneMN", "Fontworks", MN_REPO + "/tree/main/build/TrainOneMN"],
+  ["Reggae One MN", "Reggae One", "D", 1, "", MN_RAW + "build/ReggaeOneMN/ReggaeOneMN-Regular.ttf", "ReggaeOneMN", "Fontworks", MN_REPO + "/tree/main/build/ReggaeOneMN"],
+  ["Bogd Display MN", "Ruslan Display", "D", 1, "", MN_RAW + "build/BogdDisplayMN/BogdDisplayMN-Regular.ttf", "BogdDisplayMN", "Oleg Snarsky, Denis Masharov, Vladimir Rabdu", MN_REPO + "/tree/main/build/BogdDisplayMN"],
+  ["Rubik Mono One MN", "Rubik Mono One", "S", 1, "", MN_RAW + "build/RubikMonoOneMN/RubikMonoOneMN-Regular.ttf", "RubikMonoOneMN", "Hubert and Fischer", MN_REPO + "/tree/main/build/RubikMonoOneMN"],
+  ["Seymour One MN", "Seymour One", "S", 1, "", MN_RAW + "build/SeymourOneMN/SeymourOneMN-Regular.ttf", "SeymourOneMN", "Vernon Adams", MN_REPO + "/tree/main/build/SeymourOneMN"],
+  ["Udur One MN", "Days One", "S", 1, "", MN_RAW + "build/UdurOneMN/UdurOneMN-Regular.ttf", "UdurOneMN", "Alexander Kalachev, Alexey Maslov, Jovanny Lemonad", MN_REPO + "/tree/main/build/UdurOneMN"],
+  ["Pixelify Sans MN", "Pixelify Sans", "D", 1, "", MN_RAW + "build/PixelifySansMN/PixelifySansMN-Regular.ttf", "PixelifySansMN", "Stefie Justprince", MN_REPO + "/tree/main/build/PixelifySansMN"],
+  ["DotGothic16 MN", "DotGothic16", "S", 1, "", MN_RAW + "build/DotGothic16MN/DotGothic16MN-Regular.ttf", "DotGothic16MN", "Fontworks", MN_REPO + "/tree/main/build/DotGothic16MN"],
+  ["Poiret One MN", "Poiret One", "D", 1, "", MN_RAW + "build/PoiretOneMN/PoiretOneMN-Regular.ttf", "PoiretOneMN", "Denis Masharov", MN_REPO + "/tree/main/build/PoiretOneMN"],
+  ["Stick MN", "Stick", "S", 1, "", MN_RAW + "build/StickMN/StickMN-Regular.ttf", "StickMN", "Fontworks", MN_REPO + "/tree/main/build/StickMN"],
+  ["Hachi Maru Pop MN", "Hachi Maru Pop", "H", 1, "", MN_RAW + "build/HachiMaruPopMN/HachiMaruPopMN-Regular.ttf", "HachiMaruPopMN", "Nonty", MN_REPO + "/tree/main/build/HachiMaruPopMN"],
+  ["Yuji Boku MN", "Yuji Boku", "R", 1, "", MN_RAW + "build/YujiBokuMN/YujiBokuMN-Regular.ttf", "YujiBokuMN", "Kinuta Font Factory", MN_REPO + "/tree/main/build/YujiBokuMN"],
+  ["Comforter Brush MN", "Comforter Brush", "H", 1, "", MN_RAW + "build/ComforterBrushMN/ComforterBrushMN-Regular.ttf", "ComforterBrushMN", "Robert Leuschke", MN_REPO + "/tree/main/build/ComforterBrushMN"],
+  ["Bichig Script MN", "Marck Script", "H", 1, "", MN_RAW + "build/BichigScriptMN/BichigScriptMN-Regular.ttf", "BichigScriptMN", "Denis Masharov", MN_REPO + "/tree/main/build/BichigScriptMN"],
+  ["Pattaya MN", "Pattaya", "S", 1, "", MN_RAW + "build/PattayaMN/PattayaMN-Regular.ttf", "PattayaMN", "Cadson Demak", MN_REPO + "/tree/main/build/PattayaMN"],
+  ["Dogshin MN", "Underdog", "D", 1, "", MN_RAW + "build/DogshinMN/DogshinMN-Regular.ttf", "DogshinMN", "Sergey Steblina, Jovanny Lemonad", MN_REPO + "/tree/main/build/DogshinMN"],
+  ["Amatic SC MN", "Amatic SC", "H", 1, "", MN_RAW + "build/AmaticSCMN/AmaticSCMN-Regular.ttf", "AmaticSCMN", "Vernon Adams, Ben Nathan, Thomas Jockin", MN_REPO + "/tree/main/build/AmaticSCMN"],
+  ["Kherlen Slab MN", "Kelly Slab", "D", 1, "", MN_RAW + "build/KherlenSlabMN/KherlenSlabMN-Regular.ttf", "KherlenSlabMN", "Denis Masharov", MN_REPO + "/tree/main/build/KherlenSlabMN"],
+  ["Bellota MN", "Bellota", "D", 1, "", MN_RAW + "build/BellotaMN/BellotaMN-Regular.ttf", "BellotaMN", "Kemie Guaida", MN_REPO + "/tree/main/build/BellotaMN"],
+  ["Kaisei Decol MN", "Kaisei Decol", "R", 1, "", MN_RAW + "build/KaiseiDecolMN/KaiseiDecolMN-Regular.ttf", "KaiseiDecolMN", "Font-Kai", MN_REPO + "/tree/main/build/KaiseiDecolMN"],
+  ["Ulaan One MN", "Semyon Soviet", "D", 1, "", MN_RAW + "build/UlaanOneMN/UlaanOneMN-Regular.ttf", "UlaanOneMN", "Semyon Voronov", MN_REPO + "/tree/main/build/UlaanOneMN"],
+  ["Khojim MN", "Some Time Later", "D", 1, "", MN_RAW + "build/KhojimMN/KhojimMN-Regular.ttf", "KhojimMN", "Fredrick R Brennan", MN_REPO + "/tree/main/build/KhojimMN"],
+  ["Kharankhui MN", "Through The Black", "D", 1, "", MN_RAW + "build/KharankhuiMN/KharankhuiMN-Regular.ttf", "KharankhuiMN", "Robert Jablonski", MN_REPO + "/tree/main/build/KharankhuiMN"],
+  ["Mogoi MN", "Ouroboros", "D", 1, "", MN_RAW + "build/MogoiMN/MogoiMN-Regular.ttf", "MogoiMN", "Ariel Martín Pérez", MN_REPO + "/tree/main/build/MogoiMN"],
+  ["Shivnee MN", "Le Murmure", "D", 1, "", MN_RAW + "build/ShivneeMN/ShivneeMN-Regular.ttf", "ShivneeMN", "Jérémy Landes, Alexander Slobzheninov", MN_REPO + "/tree/main/build/ShivneeMN"],
+  ["Sinistre MN", "Sinistre", "D", 1, "", MN_RAW + "build/SinistreMN/SinistreMN-Regular.ttf", "SinistreMN", "Jules Durand", MN_REPO + "/tree/main/build/SinistreMN"],
+  ["AVA MN", "AVA", "D", 1, "", MN_RAW + "build/AVAMN/AVAMN-Regular.ttf", "AVAMN", "GGBotNet", MN_REPO + "/tree/main/build/AVAMN"],
+  ["Shugam MN", "Grotesk", "D", 1, "", MN_RAW + "build/ShugamMN/ShugamMN-Regular.ttf", "ShugamMN", "Frank Adebiaye", MN_REPO + "/tree/main/build/ShugamMN"],
+  ["Yomogi MN", "Yomogi", "H", 1, "", MN_RAW + "build/YomogiMN/YomogiMN-Regular.ttf", "YomogiMN", "Satsuyako", MN_REPO + "/tree/main/build/YomogiMN"],
 ];
 
 const PAID_LIB = [
@@ -1560,7 +1594,7 @@ const LIB = [
   ...MN_LIB.map(([family, basedOn, cat, tug, axes, file, zip, designers, get]) => {
     const ax = parseAxes(axes);
     for (const a of ax) if (a.tag === "wght") a.def = Math.min(Math.max(400, a.min), a.max);   // open at Regular, not the file's default
-    return { kind: "mn", family, basedOn, cat, tug: !!tug, axes: ax, lic: "OFL", designers, url: get || MN_ZIP + zip + ".zip", zip, ttf: MN_CDN + file, pv: `previews/${zip}.woff2`, preview: "url" };
+    return { kind: "mn", family, basedOn, cat, tug: !!tug, axes: ax, lic: "OFL", designers, url: get || MN_ZIP + zip + ".zip", zip, ttf: file.startsWith("https:") ? file : MN_CDN + file, pv: `previews/${zip}.woff2`, preview: "url" };
   }),
   ...PAID_LIB.map(p => ({ kind: "paid", ...p, axes: [] })),
 ];
