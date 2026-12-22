@@ -1138,6 +1138,11 @@ const EXTRA_FREE = [
   ["Clickuper", "D", 0, "OFL", "https://fontlibrary.org/en/font/clickuper", "Clickuper", "Denis Ignatov"],
   ["Crosterian", "D", 0, "OFL", "https://fontlibrary.org/en/font/crosterian", "Crosterian", "Denis Ignatov"],
   ["Hussar Bold", "D", 1, "OFL", "https://fontlibrary.org/en/font/hussar-bold", "HussarBold", "Cannot Into Space Fonts, PlusOne Fonts"],
+  ["Liora Chip 10x12", "D", 1, "OFL", "https://github.com/LioraChen09/LioraChip10x12", "LioraChip", "Liora Chen"],
+  ["Mahone Sans", "S", 0, "OFL", "https://github.com/Bronnel721/Mahone-Sans", "MahoneSans", "Marco G Mahone"],
+  ["Alco Sans", "S", 1, "OFL", "https://github.com/kreativekorp/open-relay", "AlcoSans", "Kreative Software"],
+  ["Fairfax", "M", 1, "OFL", "https://github.com/kreativekorp/open-relay", "Fairfax", "Kreative Software"],
+  ["Local Mono", "M", 1, "OFL", "https://github.com/skaft-software/local-typeface", "LocalMono", "Skaft Software, IBM"],
   ["Hussar Print", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-print", "HussarPrint", "Cannot Into Space Fonts"],
   ["Hussar Szturm", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-szturm", "HussarSzturm", "Cannot Into Space Fonts"],
   ["Sztylet", "D", 0, "OFL", "https://fontlibrary.org/en/font/sztylet", "Sztylet", "Cannot Into Space Fonts, PlusOne Fonts"],
@@ -1199,7 +1204,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/403edd653f298de219c5729abdeac93e33eccdd5/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/e684bd3b0be2d3e1c8a1416e81b229cceccd0d0b/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Single-weight files for phones and video editors (static/ unless the family has no static folder).
 const MN_STYLES = {
@@ -1355,6 +1360,41 @@ const MN_LIB = [
   ["Ur Sans MN", "LINE Seed JP", "S", 1, "", MN_RAW + "build/UrSansMN/UrSansMN-Regular.ttf", "UrSansMN", "LY Corporation, RixFont, Fontworks", MN_REPO + "/tree/main/build/UrSansMN"],
   ["Emine MN", "Emine", "S", 1, "", MN_RAW + "build/EmineMN/EmineMN-Regular.ttf", "EmineMN", "Stefan Peev", MN_REPO + "/tree/main/build/EmineMN"],
   ["Allo MN", "AlloRU", "S", 1, "opsz:9:32:14 wght:100:900:400 ROND:0:100:50", MN_RAW + "build/AlloMN/AlloMN-Regular.ttf", "AlloMN", "Josh Puckett, 0nigiris", MN_REPO + "/tree/main/build/AlloMN"],
+  // Batch 8 (2026-12-22): 34 more, from 3D letters and typewriters to church initials
+  ["Rampart One MN", "Rampart One", "D", 1, "", MN_RAW + "build/RampartOneMN/RampartOneMN-Regular.ttf", "RampartOneMN", "Fontworks", MN_REPO + "/tree/main/build/RampartOneMN"],
+  ["Alumni Collegiate MN", "Alumni Sans Collegiate One", "D", 1, "", MN_RAW + "build/AlumniCollegiateMN/AlumniCollegiateMN-Regular.ttf", "AlumniCollegiateMN", "Robert Leuschke", MN_REPO + "/tree/main/build/AlumniCollegiateMN"],
+  ["Bebas Neue MN", "Bebas Neue", "D", 1, "", MN_RAW + "build/BebasNeueMN/BebasNeueMN-Regular.ttf", "BebasNeueMN", "Ryoichi Tsunekawa", MN_REPO + "/tree/main/build/BebasNeueMN"],
+  ["Mashinka Bambino MN", "Mashinka Bambino Print", "M", 1, "", MN_RAW + "build/MashinkaBambinoMN/MashinkaBambinoMN-Regular.ttf", "MashinkaBambinoMN", "Ivan Vukolov", MN_REPO + "/tree/main/build/MashinkaBambinoMN"],
+  ["Mashinka Blick MN", "Mashinka Blick 5 Print", "M", 1, "", MN_RAW + "build/MashinkaBlickMN/MashinkaBlickMN-Regular.ttf", "MashinkaBlickMN", "Ivan Vukolov", MN_REPO + "/tree/main/build/MashinkaBlickMN"],
+  ["Mashinka GS MN", "Mashinka GS Print", "M", 1, "", MN_RAW + "build/MashinkaGSMN/MashinkaGSMN-Regular.ttf", "MashinkaGSMN", "Ivan Vukolov", MN_REPO + "/tree/main/build/MashinkaGSMN"],
+  ["Mashinka Moskva MN", "Mashinka Moskva 8M Print", "M", 1, "", MN_RAW + "build/MashinkaMoskvaMN/MashinkaMoskvaMN-Regular.ttf", "MashinkaMoskvaMN", "Ivan Vukolov", MN_REPO + "/tree/main/build/MashinkaMoskvaMN"],
+  ["Tamga MN", "GNUTypewriter", "M", 1, "", MN_RAW + "build/TamgaMN/TamgaMN-Regular.ttf", "TamgaMN", "Lukasz Komsta", MN_REPO + "/tree/main/build/TamgaMN"],
+  ["Vertograd MN", "Vertograd", "D", 1, "", MN_RAW + "build/VertogradMN/VertogradMN-Regular.ttf", "VertogradMN", "Aleksandr Andreev", MN_REPO + "/tree/main/build/VertogradMN"],
+  ["Oglavie MN", "Oglavie", "D", 1, "", MN_RAW + "build/OglavieMN/OglavieMN-Regular.ttf", "OglavieMN", "Aleksandr Andreev", MN_REPO + "/tree/main/build/OglavieMN"],
+  ["Cathisma MN", "Cathisma", "D", 1, "", MN_RAW + "build/CathismaMN/CathismaMN-Regular.ttf", "CathismaMN", "Aleksandr Andreev", MN_REPO + "/tree/main/build/CathismaMN"],
+  ["Fedorovsk MN", "Fedorovsk", "D", 1, "", MN_RAW + "build/FedorovskMN/FedorovskMN-Regular.ttf", "FedorovskMN", "Aleksandr Andreev, Nikita Simmons", MN_REPO + "/tree/main/build/FedorovskMN"],
+  ["Menaion MN", "Menaion", "D", 1, "", MN_RAW + "build/MenaionMN/MenaionMN-Regular.ttf", "MenaionMN", "Aleksandr Andreev", MN_REPO + "/tree/main/build/MenaionMN"],
+  ["Zen Old Mincho MN", "Zen Old Mincho", "R", 1, "", MN_RAW + "build/ZenOldMinchoMN/ZenOldMinchoMN-Regular.ttf", "ZenOldMinchoMN", "Yoshimichi Ohira", MN_REPO + "/tree/main/build/ZenOldMinchoMN"],
+  ["Zen Kaku Gothic MN", "Zen Kaku Gothic New", "S", 1, "", MN_RAW + "build/ZenKakuGothicMN/ZenKakuGothicMN-Regular.ttf", "ZenKakuGothicMN", "Yoshimichi Ohira", MN_REPO + "/tree/main/build/ZenKakuGothicMN"],
+  ["Kosugi Maru MN", "Kosugi Maru", "S", 1, "", MN_RAW + "build/KosugiMaruMN/KosugiMaruMN-Regular.ttf", "KosugiMaruMN", "MOTOYA", MN_REPO + "/tree/main/build/KosugiMaruMN", "Apache"],
+  ["BIZ UDPMincho MN", "BIZ UDPMincho", "R", 1, "", MN_RAW + "build/BIZUDPMinchoMN/BIZUDPMinchoMN-Regular.ttf", "BIZUDPMinchoMN", "TypeBank, Morisawa", MN_REPO + "/tree/main/build/BIZUDPMinchoMN"],
+  ["UoqMunThenKhung MN", "UoqMunThenKhung", "R", 1, "", MN_RAW + "build/UoqMunThenKhungMN/UoqMunThenKhungMN-Regular.ttf", "UoqMunThenKhungMN", "Moonlit Owen, Font-Kai", MN_REPO + "/tree/main/build/UoqMunThenKhungMN"],
+  ["Sawarabi Gothic MN", "Sawarabi Gothic", "S", 1, "", MN_RAW + "build/SawarabiGothicMN/SawarabiGothicMN-Regular.ttf", "SawarabiGothicMN", "mshio", MN_REPO + "/tree/main/build/SawarabiGothicMN"],
+  ["Zuulun MN", "ChillRoundM", "S", 1, "", MN_RAW + "build/ZuulunMN/ZuulunMN-Regular.ttf", "ZuulunMN", "ChillType", MN_REPO + "/tree/main/build/ZuulunMN"],
+  ["MaruMinya MN", "x12y12pxMaruMinya", "D", 1, "", MN_RAW + "build/MaruMinyaMN/MaruMinyaMN-Regular.ttf", "MaruMinyaMN", "hicchicc", MN_REPO + "/tree/main/build/MaruMinyaMN"],
+  ["Cubic 11 MN", "Cubic 11", "D", 1, "", MN_RAW + "build/Cubic11MN/Cubic11MN-Regular.ttf", "Cubic11MN", "ACh-K", MN_REPO + "/tree/main/build/Cubic11MN"],
+  ["Catseye MN", "CatseyeClearCode", "M", 1, "", MN_RAW + "build/CatseyeMN/CatseyeMN-Regular.ttf", "CatseyeMN", "Servail", MN_REPO + "/tree/main/build/CatseyeMN", "MIT"],
+  ["Urgun MN", "PROBE_10PX", "D", 1, "", MN_RAW + "build/UrgunMN/UrgunMN-Regular.ttf", "UrgunMN", "Andrew Sigurow", MN_REPO + "/tree/main/build/UrgunMN"],
+  ["Bellota Text MN", "Bellota Text", "S", 1, "", MN_RAW + "build/BellotaTextMN/BellotaTextMN-Regular.ttf", "BellotaTextMN", "Kemie Guaida", MN_REPO + "/tree/main/build/BellotaTextMN"],
+  ["Liter MN", "Liter", "S", 1, "", MN_RAW + "build/LiterMN/LiterMN-Regular.ttf", "LiterMN", "Anton Skugarov, Alexandr Ivanin", MN_REPO + "/tree/main/build/LiterMN"],
+  ["Nerguii MN", "Anonymous Pro", "M", 1, "", MN_RAW + "build/NerguiiMN/NerguiiMN-Regular.ttf", "NerguiiMN", "Mark Simonson", MN_REPO + "/tree/main/build/NerguiiMN"],
+  ["Grana Padano MN", "GranaPadano", "R", 1, "", MN_RAW + "build/GranaPadanoMN/GranaPadanoMN-Regular.ttf", "GranaPadanoMN", "Daniel Johnson", MN_REPO + "/tree/main/build/GranaPadanoMN"],
+  ["Toirog MN", "Omnibus", "S", 1, "", MN_RAW + "build/ToirogMN/ToirogMN-Regular.ttf", "ToirogMN", "Andrew Sigurow", MN_REPO + "/tree/main/build/ToirogMN"],
+  ["Shine MN", "Neocyr", "R", 1, "", MN_RAW + "build/ShineMN/ShineMN-Regular.ttf", "ShineMN", "Viktar Palstsiuk", MN_REPO + "/tree/main/build/ShineMN"],
+  ["Nom MN", "Theano ModernC", "R", 1, "", MN_RAW + "build/NomMN/NomMN-Regular.ttf", "NomMN", "Alexey Kryukov", MN_REPO + "/tree/main/build/NomMN"],
+  ["Gerel MN", "Luculent", "M", 1, "", MN_RAW + "build/GerelMN/GerelMN-Regular.ttf", "GerelMN", "Andrew Kensler", MN_REPO + "/tree/main/build/GerelMN"],
+  ["Oin MN", "mononoki", "M", 1, "", MN_RAW + "build/OinMN/OinMN-Regular.ttf", "OinMN", "Matthias Tellen", MN_REPO + "/tree/main/build/OinMN"],
+  ["Sudo MN", "Sudo Var", "M", 1, "wght:200:700:400 YTDE:-231:-77:-231 ital:0:1:0", MN_RAW + "build/SudoMN/SudoMN-Regular.ttf", "SudoMN", "Jens Kutilek", MN_REPO + "/tree/main/build/SudoMN"],
 ];
 
 const PAID_LIB = [
