@@ -174,6 +174,22 @@ FILES = {
     "GerelMN": "GerelMN-Regular.ttf",
     "OinMN": "OinMN-Regular.ttf",
     "SudoMN": "SudoMN-Regular.ttf",
+    "LCD14MN": "LCD14MN-Regular.ttf",
+    "AcathistMN": "AcathistMN-Regular.ttf",
+    "BoutiqueBitmap9x9MN": "BoutiqueBitmap9x9MN-Regular.ttf",
+    "BoutiqueBitmap7x7MN": "BoutiqueBitmap7x7MN-Regular.ttf",
+    "SelyodkaMiniMN": "SelyodkaMiniMN-Regular.ttf",
+    "KhurenMN": "KhurenMN-Regular.ttf",
+    "MananMN": "MananMN-Regular.ttf",
+    "ClearSansMN": "ClearSansMN-Regular.ttf",
+    "RoundoMN": "RoundoMN-Regular.ttf",
+    "EzarionMN": "EzarionMN-Regular.ttf",
+    "TanugoMN": "TanugoMN-Regular.ttf",
+    "UtasMN": "UtasMN-Regular.ttf",
+    "GoMN": "GoMN-Regular.ttf",
+    "GoMonoMN": "GoMonoMN-Regular.ttf",
+    "InconsolataLGCMN": "InconsolataLGCMN-Regular.ttf",
+    "TushaalMN": "TushaalMN-Regular.ttf",
 }
 # Basic Latin, Latin-1 punctuation, Cyrillic, the tugrik and numero signs, general punctuation, minus
 UNICODES = "U+0020-007E,U+00A0,U+00AB,U+00BB,U+0400-04FF,U+2010-2027,U+2030,U+20AE,U+2116,U+2212"

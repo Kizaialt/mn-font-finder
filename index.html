@@ -1143,6 +1143,11 @@ const EXTRA_FREE = [
   ["Alco Sans", "S", 1, "OFL", "https://github.com/kreativekorp/open-relay", "AlcoSans", "Kreative Software"],
   ["Fairfax", "M", 1, "OFL", "https://github.com/kreativekorp/open-relay", "Fairfax", "Kreative Software"],
   ["Local Mono", "M", 1, "OFL", "https://github.com/skaft-software/local-typeface", "LocalMono", "Skaft Software, IBM"],
+  ["Horta", "D", 1, "OFL", "https://fontlibrary.org/en/font/horta", "Horta", "Tim Larson"],
+  ["Natural Mono", "M", 0, "OFL", "https://fontlibrary.org/en/font/natural-mono", "NaturalMono", "Vasily Draigo"],
+  ["Dehuti", "R", 1, "OFL", "https://fontlibrary.org/en/font/dehuti", "Dehuti", "T. Christopher White"],
+  ["Draughtsman A", "D", 0, "OFL", "https://fontlibrary.org/en/font/draughtsman-a", "DraughtsmanA", "Nick Matavka"],
+  ["Consola Mono", "M", 0, "OFL", "https://fontlibrary.org/en/font/consolamono", "ConsolaMono", "wmk69"],
   ["Hussar Print", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-print", "HussarPrint", "Cannot Into Space Fonts"],
   ["Hussar Szturm", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-szturm", "HussarSzturm", "Cannot Into Space Fonts"],
   ["Sztylet", "D", 0, "OFL", "https://fontlibrary.org/en/font/sztylet", "Sztylet", "Cannot Into Space Fonts, PlusOne Fonts"],
@@ -1204,7 +1209,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/e684bd3b0be2d3e1c8a1416e81b229cceccd0d0b/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/2fe02f1503de40ed0ffd932c666178c6cc484470/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Single-weight files for phones and video editors (static/ unless the family has no static folder).
 const MN_STYLES = {
@@ -1395,6 +1400,23 @@ const MN_LIB = [
   ["Gerel MN", "Luculent", "M", 1, "", MN_RAW + "build/GerelMN/GerelMN-Regular.ttf", "GerelMN", "Andrew Kensler", MN_REPO + "/tree/main/build/GerelMN"],
   ["Oin MN", "mononoki", "M", 1, "", MN_RAW + "build/OinMN/OinMN-Regular.ttf", "OinMN", "Matthias Tellen", MN_REPO + "/tree/main/build/OinMN"],
   ["Sudo MN", "Sudo Var", "M", 1, "wght:200:700:400 YTDE:-231:-77:-231 ital:0:1:0", MN_RAW + "build/SudoMN/SudoMN-Regular.ttf", "SudoMN", "Jens Kutilek", MN_REPO + "/tree/main/build/SudoMN"],
+  // Batch 9 (2026-12-22): 16 more, from LCD segments and pixels to book and code faces
+  ["LCD 14 MN", "LCD", "D", 1, "", MN_RAW + "build/LCD14MN/LCD14MN-Regular.ttf", "LCD14MN", "Fredrick Brennan", MN_REPO + "/tree/main/build/LCD14MN"],
+  ["Acathist MN", "Acathist", "D", 1, "", MN_RAW + "build/AcathistMN/AcathistMN-Regular.ttf", "AcathistMN", "Aleksandr Andreev", MN_REPO + "/tree/main/build/AcathistMN"],
+  ["Boutique Bitmap 9x9 MN", "BoutiqueBitmap9x9", "D", 1, "", MN_RAW + "build/BoutiqueBitmap9x9MN/BoutiqueBitmap9x9MN-Regular.ttf", "BoutiqueBitmap9x9MN", "Luke Liu", MN_REPO + "/tree/main/build/BoutiqueBitmap9x9MN"],
+  ["Boutique Bitmap 7x7 MN", "BoutiqueBitmap7x7", "D", 1, "", MN_RAW + "build/BoutiqueBitmap7x7MN/BoutiqueBitmap7x7MN-Regular.ttf", "BoutiqueBitmap7x7MN", "Luke Liu", MN_REPO + "/tree/main/build/BoutiqueBitmap7x7MN"],
+  ["Selyodka Mini MN", "Selyodka Mini", "D", 1, "", MN_RAW + "build/SelyodkaMiniMN/SelyodkaMiniMN-Regular.ttf", "SelyodkaMiniMN", "Wendy", MN_REPO + "/tree/main/build/SelyodkaMiniMN", "CC0"],
+  ["Khuren MN", "Crimson", "R", 1, "", MN_RAW + "build/KhurenMN/KhurenMN-Regular.ttf", "KhurenMN", "Sebastian Kosch", MN_REPO + "/tree/main/build/KhurenMN"],
+  ["Manan MN", "Mga", "R", 1, "", MN_RAW + "build/MananMN/MananMN-Regular.ttf", "MananMN", "Marath Salychow", MN_REPO + "/tree/main/build/MananMN"],
+  ["Clear Sans MN", "Clear Sans", "S", 1, "", MN_RAW + "build/ClearSansMN/ClearSansMN-Regular.ttf", "ClearSansMN", "Intel", MN_REPO + "/tree/main/build/ClearSansMN", "Apache"],
+  ["Roundo MN", "Roundo Cyr", "S", 1, "", MN_RAW + "build/RoundoMN/RoundoMN-Regular.ttf", "RoundoMN", "Alexey Burba, Indian Type Foundry", MN_REPO + "/tree/main/build/RoundoMN"],
+  ["Ezarion MN", "Ezarion", "S", 1, "", MN_RAW + "build/EzarionMN/EzarionMN-Regular.ttf", "EzarionMN", "Natanael Gama", MN_REPO + "/tree/main/build/EzarionMN"],
+  ["Tanugo MN", "Tanugo", "S", 1, "", MN_RAW + "build/TanugoMN/TanugoMN-Regular.ttf", "TanugoMN", "Tanukizamurai", MN_REPO + "/tree/main/build/TanugoMN"],
+  ["Utas MN", "Armata", "S", 1, "", MN_RAW + "build/UtasMN/UtasMN-Regular.ttf", "UtasMN", "Jasper", MN_REPO + "/tree/main/build/UtasMN"],
+  ["Go MN", "Go", "S", 1, "", MN_RAW + "build/GoMN/GoMN-Regular.ttf", "GoMN", "Bigelow & Holmes", MN_REPO + "/tree/main/build/GoMN", "BSD"],
+  ["Go Mono MN", "Go Mono", "M", 1, "", MN_RAW + "build/GoMonoMN/GoMonoMN-Regular.ttf", "GoMonoMN", "Bigelow & Holmes", MN_REPO + "/tree/main/build/GoMonoMN", "BSD"],
+  ["Inconsolata LGC MN", "Inconsolata LGC", "M", 1, "", MN_RAW + "build/InconsolataLGCMN/InconsolataLGCMN-Regular.ttf", "InconsolataLGCMN", "Raph Levien, Dimosthenis Kaponis, MihailJP", MN_REPO + "/tree/main/build/InconsolataLGCMN"],
+  ["Tushaal MN", "Anka/Coder", "M", 1, "", MN_RAW + "build/TushaalMN/TushaalMN-Regular.ttf", "TushaalMN", "Andrey Makarov", MN_REPO + "/tree/main/build/TushaalMN"],
 ];
 
 const PAID_LIB = [
@@ -1543,7 +1565,7 @@ const I18N = {
 <p class="lead">Фонт бол программ шиг лицензтэй бүтээл. Үнэгүй татаж авсан ч зар сурталчилгаанд ашиглаж болно гэсэн үг биш.</p>
 <p class="legend"><span class="lg"><span class="lic-dot ok"></span> Нээлттэй лиценз</span> <span class="lg"><span class="lic-dot ok ring"></span> Windows-тэй ирдэг</span> <span class="lg"><span class="lic-dot warn"></span> Лиценз хэрэгтэй</span> <span class="lg"><span class="lic-dot bad"></span> Зөвхөн хувийн / Demo</span> <span class="lg"><span class="lic-dot"></span> Тодорхойгүй</span><br><small>Фонтын карт дээрх жижиг цэг ийм утгатай. Хулганаа дээр нь аваачвал тайлбар гарна.</small></p>
 <div class="rules">
-<article class="rule ok"><h3><span>✓</span> Нээлттэй лицензтэй фонт</h3><p><b>OFL, Apache, MIT, Ubuntu Font Licence, DejaVu / Bitstream Vera.</b> Зар сурталчилгаа, лого, хэвлэл, видео, вэб, апп, бүгдэд үнэгүй. Фонтын файлыг дангаар нь зарж болохгүй. Бусдад дамжуулбал лицензийн файлыг хамт өгнө. <button type="button" class="link" data-go="lib">Фонтын сангийн</button> «Үнэгүй» хэсгийн бүх фонт ийм.</p></article>
+<article class="rule ok"><h3><span>✓</span> Нээлттэй лицензтэй фонт</h3><p><b>OFL, Apache, MIT, BSD, Ubuntu Font Licence, DejaVu / Bitstream Vera.</b> Зар сурталчилгаа, лого, хэвлэл, видео, вэб, апп, бүгдэд үнэгүй. Фонтын файлыг дангаар нь зарж болохгүй. Бусдад дамжуулбал лицензийн файлыг хамт өгнө. <button type="button" class="link" data-go="lib">Фонтын сангийн</button> «Үнэгүй» хэсгийн бүх фонт ийм.</p></article>
 <article class="rule ok"><h3><span>✓</span> Windows-тэй хамт ирдэг фонт</h3><p>Зар сурталчилгаа, лого, постер, хэвлэмэл бүтээгдэхүүн, видеонд ашиглаж болно. Харин фонтын файлыг бусдад өгөх, вэб сайтад байршуулах, апп-д оруулахыг хориглоно. Office-ийн «Home &amp; Student» зэрэг арилжааны бус хувилбараар хийсэн ажилд энэ эрх хамаарахгүй.</p></article>
 <article class="rule info"><h3><span>✓</span> Төлбөртэй фонт</h3><p>Лицензийн төрлөө шалгаарай: компьютерт (хэвлэл, зураг), вэбэд, апп-д тус тусад нь зардаг. Хэдэн хүн, хэдэн компьютерт ашиглахыг ч лицензэд заадаг.</p></article>
 <article class="rule bad"><h3><span>✗</span> «Personal use», «Demo», «Trial» фонт</h3><p>Зөвхөн хувийн хэрэглээнд. Зар сурталчилгаа, лого, захиалгат ажилд ашиглаж болохгүй. Үнэгүй фонтын сайтуудаас татсан гоё фонтуудын ихэнх нь ийм байдаг.</p></article>
@@ -1685,7 +1707,7 @@ const I18N = {
 <p class="lead">Fonts are licensed like software. A free download doesn't mean you can use it in an ad.</p>
 <p class="legend"><span class="lg"><span class="lic-dot ok"></span> Open license</span> <span class="lg"><span class="lic-dot ok ring"></span> Comes with Windows</span> <span class="lg"><span class="lic-dot warn"></span> License needed</span> <span class="lg"><span class="lic-dot bad"></span> Personal use / demo</span> <span class="lg"><span class="lic-dot"></span> Unknown</span><br><small>This is what the small dot on each font card means. Hover it for the explanation.</small></p>
 <div class="rules">
-<article class="rule ok"><h3><span>✓</span> Open-license fonts</h3><p><b>OFL, Apache, MIT, Ubuntu Font Licence, DejaVu / Bitstream Vera.</b> Free for ads, logos, print, video, web and apps. You can't sell the font file on its own, and if you pass the font on, include its license file. Every font in the <button type="button" class="link" data-go="lib">Font library</button>'s Free section is like this.</p></article>
+<article class="rule ok"><h3><span>✓</span> Open-license fonts</h3><p><b>OFL, Apache, MIT, BSD, Ubuntu Font Licence, DejaVu / Bitstream Vera.</b> Free for ads, logos, print, video, web and apps. You can't sell the font file on its own, and if you pass the font on, include its license file. Every font in the <button type="button" class="link" data-go="lib">Font library</button>'s Free section is like this.</p></article>
 <article class="rule ok"><h3><span>✓</span> Fonts that come with Windows</h3><p>OK for ads, logos, posters, printed products and video captions. You may not give the font files to others, host them on your website or put them in an app. These rights don't apply to work made with software licensed for non-commercial use, such as Home &amp; Student editions.</p></article>
 <article class="rule info"><h3><span>✓</span> Paid fonts</h3><p>Check which license you bought: desktop (print and images), web and app licenses are sold separately, and licenses also limit how many people or computers can use the font.</p></article>
 <article class="rule bad"><h3><span>✗</span> "Personal use", "Demo", "Trial" fonts</h3><p>Personal use only. Not for ads, logos or client work. Most of the eye-catching fonts on free-font sites are like this.</p></article>
@@ -1715,7 +1737,7 @@ const STAR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
 const STYLE_ORDER = ["hairline", "thin", "extralight", "ultralight", "light", "book", "regular", "normal", "roman", "", "medium", "semibold", "demibold", "bold", "extrabold", "ultrabold", "black", "heavy", "ultra"];
 const CAT_KEY = { S: "catS", R: "catR", D: "catD", H: "catH", M: "catM" };
 const GF_LICENSE = { O: "OFL", A: "Apache", U: "Ubuntu Font Licence" };
-const LICENSE_URLS = { OFL: OFL_URL, Apache: "https://www.apache.org/licenses/LICENSE-2.0", "Ubuntu Font Licence": "https://ubuntu.com/legal/font-licence", DejaVu: "https://dejavu-fonts.github.io/License.html", MIT: "https://opensource.org/license/mit", "Bitstream Vera": "https://dejavu-fonts.github.io/License.html", CC0: "https://creativecommons.org/publicdomain/zero/1.0/" };
+const LICENSE_URLS = { OFL: OFL_URL, Apache: "https://www.apache.org/licenses/LICENSE-2.0", "Ubuntu Font Licence": "https://ubuntu.com/legal/font-licence", DejaVu: "https://dejavu-fonts.github.io/License.html", BSD: "https://opensource.org/license/bsd-3-clause", MIT: "https://opensource.org/license/mit", "Bitstream Vera": "https://dejavu-fonts.github.io/License.html", CC0: "https://creativecommons.org/publicdomain/zero/1.0/" };
 const parseAxes = s => s ? s.split(" ").map(x => { const [tag, min, max, def] = x.split(":"); return { tag, min: +min, max: +max, def: +def, hidden: false }; }) : [];
 
 // One list for the whole library: free (Google Fonts + others), Windows, paid.
