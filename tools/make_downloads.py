@@ -25,6 +25,8 @@ STYLE = re.compile(r"(thin|hairline|extra|ultra|semi|demi|light|book|regular|nor
 SKIP = re.compile(r"(^|/)(\.|node_modules|test|old|archive|sources?/|src/|web|woff|hinted/|nerd|docs?/)", re.I)
 LIC = re.compile(r"^(?!.*faq)(ofl|licen[sc]e|copying|unlicense|ufl|gust)([-_. ].*)?$", re.I)
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+# The repository these come from carries another licence file; this is the makers' own, as recorded and checked by Debian (OFL 1.1 or LGPL 3)
+LICENCES = {"ukij-": ("OFL.txt", ROOT / "tools" / "licences" / "ukij.txt")}
 
 
 def fetch(url, tries=3):
@@ -167,6 +169,9 @@ def check(d):
 def one(e):
     try:
         d = google(e) if e["url"].startswith("https://fonts.google.com/") else edition(e) if e["kind"] == "mn" else other(e)
+        own = next((v for k, v in LICENCES.items() if e["slug"].startswith(k)), None)
+        if own and d.get("f"):
+            d["l"] = [own[0], own[1].read_text(encoding="utf-8")]; d["f"] = [[n.replace("-b.ttf", "-Bold.ttf"), u] for n, u in d["f"]]
         if d.get("f") and not check(d):
             d, note = {}, "NO Ө Ү in the file found"
         else:
