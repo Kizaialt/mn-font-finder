@@ -3566,6 +3566,8 @@ function showParts() {
   if (COLL.failed) $("#collSeg").hidden = true;
   const hasLocal = state.scanned || state.scanning || state.families.length > 0;
   $("#intro").hidden = v !== "mine" || hasLocal;
+  $("#stick").hidden = v === "mine" && !hasLocal;   // nothing to search or preview before the first check
+  if (PHONE && !hasLocal) $("#fileBtn").hidden = true;   // the introduction has the same button
   $("#filters").hidden = (v === "mine" && !hasLocal) || v === "short" || v === "shared" || v === "mogul";
   $("#moreBtn").hidden = v === "mogul";
   $("#search").placeholder = t("searchPh")[v];
