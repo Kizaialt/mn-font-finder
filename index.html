@@ -1274,7 +1274,14 @@ const EXTRA_FREE = [
   ["Fairfax HD", "M", 1, "OFL", "https://github.com/kreativekorp/open-relay", "FairfaxHD", "Kreative Software"],
   ["Greybeard", "M", 1, "MIT", "https://github.com/flowchartsman/greybeard", "Greybeard", "Uwe Waldmann, Andy Walker"],
   ["Eldur", "M", 1, "OFL", "https://github.com/molarmanful/eldur", "Eldur", "Benjamin Pang"],
-  ["B2 Hana", "S", 1, "OFL", "https://github.com/max32002/max-hana", "B2Hana", "GlyphWiki, Max Yao (max32002)"],
+  ["B2 Hana", "R", 1, "OFL", "https://github.com/max32002/max-hana", "B2Hana", "GlyphWiki, Max Yao (max32002)"],
+  ["Octal Titan", "D", 0, "OFL", "https://github.com/octalmesh/octalfont-titan", "OctalTitan", "Octalmesh"],
+  ["Arcticons Sans", "S", 0, "OFL", "https://github.com/Arcticons-Team/Arcticons-Font", "ArcticonsSans", "Arcticons Team"],
+  ["Myia Didot", "R", 1, "OFL", "https://github.com/ghschaden/MyiaDidot", "MyiaDidot", "Alexey Kryukov, ghschaden"],
+  ["Voto Serif GX Extended", "R", 1, "OFL", "https://github.com/twardoch/varfonts-ofl", "VotoSerifGXExtended", "Monotype, Adam Twardoch"],
+  ["Voto Serif GX Condensed", "R", 1, "OFL", "https://github.com/twardoch/varfonts-ofl", "VotoSerifGXCondensed", "Monotype, Adam Twardoch"],
+  ["Buena Mono", "M", 1, "OFL", "https://github.com/buenagames/buena-mono", "BuenaMono", "Buena"],
+  ["Groef Sans", "S", 0, "OFL", "https://github.com/jtorhoff/groef-sans", "GroefSans", "Koto, Dylan Young, jtorhoff"],
   ["Hussar Print", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-print", "HussarPrint", "Cannot Into Space Fonts"],
   ["Hussar Szturm", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-szturm", "HussarSzturm", "Cannot Into Space Fonts"],
   ["Sztylet", "D", 0, "OFL", "https://fontlibrary.org/en/font/sztylet", "Sztylet", "Cannot Into Space Fonts, PlusOne Fonts"],
@@ -1336,7 +1343,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/112d8cc1d4fb5f1fac5bc5efec36da78231b8c3e/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/2185d85b007254b1ef2f8236f7d20e241c057160/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Where support goes. Leave empty to hide the "Support" link.
 const DONATE = { bank: { mn: "Хаан банк", en: "Khan Bank" }, holder: { mn: "Оргил Амарсайхан", en: "Orgil Amarsaikhan" }, account: "", iban: "MN88 0005 00 5251817430", note: "", qr: "" };
@@ -1693,19 +1700,32 @@ const MN_LIB = [
   ["Buduun Gar MN", "NaniFont", "H", 1, "", MN_RAW + "build/BuduunGarMN/BuduunGarMN-Regular.ttf", "BuduunGarMN", "Nanigashitei, Max Yao (max32002)", MN_REPO + "/tree/main/build/BuduunGarMN"],
   // Batch 18 (2026-12-23): 14 more: wedding script, comic-book hand, angular signs, pixels, text families from source
   ["Bombon MN", "APL386 Unicode", "M", 1, "", MN_RAW + "build/BombonMN/BombonMN-Regular.ttf", "BombonMN", "Adám Brudzewsky", MN_REPO + "/tree/main/build/BombonMN", "Unlicense"],
-  ["Cochineal MN", "Cochineal", "S", 1, "", MN_RAW + "build/CochinealMN/CochinealMN-Regular.ttf", "CochinealMN", "Sebastian Kosch, Michael Sharpe", MN_REPO + "/tree/main/build/CochinealMN"],
+  ["Cochineal MN", "Cochineal", "R", 1, "", MN_RAW + "build/CochinealMN/CochinealMN-Regular.ttf", "CochinealMN", "Sebastian Kosch, Michael Sharpe", MN_REPO + "/tree/main/build/CochinealMN"],
   ["Zurgan Nom MN", "Y.F.M", "H", 1, "", MN_RAW + "build/ZurganNomMN/ZurganNomMN-Regular.ttf", "ZurganNomMN", "naymert", MN_REPO + "/tree/main/build/ZurganNomMN"],
   ["Ontsog MN", "Brutalita Rus Mono", "D", 1, "", MN_RAW + "build/OntsogMN/OntsogMN-Regular.ttf", "OntsogMN", "Javier Bórquez, q3vub1h", MN_REPO + "/tree/main/build/OntsogMN", "BSD"],
   ["Temtsel MN", "Swanston", "M", 1, "", MN_RAW + "build/TemtselMN/TemtselMN-Regular.ttf", "TemtselMN", "Liam Whitelaw", MN_REPO + "/tree/main/build/TemtselMN"],
   ["Tulaan MN", "Tactical Pixel", "D", 1, "", MN_RAW + "build/TulaanMN/TulaanMN-Regular.ttf", "TulaanMN", "neoru-droid", MN_REPO + "/tree/main/build/TulaanMN"],
   ["Khurim MN", "Civil Manuscript", "H", 1, "", MN_RAW + "build/KhurimMN/KhurimMN-Regular.ttf", "KhurimMN", "Tseko Tsekov, Stefan Peev", MN_REPO + "/tree/main/build/KhurimMN"],
-  ["Common Sans MN", "Common Sans", "R", 1, "", MN_RAW + "build/CommonSansMN/CommonSansMN-Regular.ttf", "CommonSansMN", "Stefan Peev", MN_REPO + "/tree/main/build/CommonSansMN"],
+  ["Common Sans MN", "Common Sans", "S", 1, "", MN_RAW + "build/CommonSansMN/CommonSansMN-Regular.ttf", "CommonSansMN", "Stefan Peev", MN_REPO + "/tree/main/build/CommonSansMN"],
   ["Common Sans Expanded Black MN", "Common Sans Expanded Black", "D", 1, "", MN_RAW + "build/CommonSansExpandedBlackMN/CommonSansExpandedBlackMN-Regular.ttf", "CommonSansExpandedBlackMN", "Stefan Peev", MN_REPO + "/tree/main/build/CommonSansExpandedBlackMN"],
   ["Common Sans Condensed Black MN", "Common Sans Condensed Black", "D", 1, "", MN_RAW + "build/CommonSansCondensedBlackMN/CommonSansCondensedBlackMN-Regular.ttf", "CommonSansCondensedBlackMN", "Stefan Peev", MN_REPO + "/tree/main/build/CommonSansCondensedBlackMN"],
-  ["Coval Light MN", "Coval Light", "R", 1, "", MN_RAW + "build/CovalLightMN/CovalLightMN-Regular.ttf", "CovalLightMN", "Stefan Peev", MN_REPO + "/tree/main/build/CovalLightMN"],
+  ["Coval Light MN", "Coval Light", "S", 1, "", MN_RAW + "build/CovalLightMN/CovalLightMN-Regular.ttf", "CovalLightMN", "Stefan Peev", MN_REPO + "/tree/main/build/CovalLightMN"],
   ["Coval Black MN", "Coval Black", "D", 1, "", MN_RAW + "build/CovalBlackMN/CovalBlackMN-Regular.ttf", "CovalBlackMN", "Stefan Peev", MN_REPO + "/tree/main/build/CovalBlackMN"],
-  ["Ezerovo MN", "Ezerovo", "S", 1, "", MN_RAW + "build/EzerovoMN/EzerovoMN-Regular.ttf", "EzerovoMN", "Stefan Peev", MN_REPO + "/tree/main/build/EzerovoMN"],
-  ["Ezerovo Bold MN", "Ezerovo Bold", "S", 1, "", MN_RAW + "build/EzerovoBoldMN/EzerovoBoldMN-Regular.ttf", "EzerovoBoldMN", "Stefan Peev", MN_REPO + "/tree/main/build/EzerovoBoldMN"],
+  ["Ezerovo MN", "Ezerovo", "R", 1, "", MN_RAW + "build/EzerovoMN/EzerovoMN-Regular.ttf", "EzerovoMN", "Stefan Peev", MN_REPO + "/tree/main/build/EzerovoMN"],
+  ["Ezerovo Bold MN", "Ezerovo Bold", "R", 1, "", MN_RAW + "build/EzerovoBoldMN/EzerovoBoldMN-Regular.ttf", "EzerovoBoldMN", "Stefan Peev", MN_REPO + "/tree/main/build/EzerovoBoldMN"],
+  // Batch 19 (2026-12-23): 12 more: lava, hairline, theme-park pixel signs, engineering letters
+  ["Laav MN", "Pilowlava", "D", 1, "", MN_RAW + "build/LaavMN/LaavMN-Regular.ttf", "LaavMN", "Anton Moglia, Jérémy Landes, Maksym Kobuzan", MN_REPO + "/tree/main/build/LaavMN"],
+  ["Sans Normalcy MN", "Sans Normalcy", "D", 1, "", MN_RAW + "build/SansNormalcyMN/SansNormalcyMN-Regular.ttf", "SansNormalcyMN", "SYwaves, SCP Wiki", MN_REPO + "/tree/main/build/SansNormalcyMN"],
+  ["STYX Timeless Hairline MN", "STYX Timeless Hairline", "S", 1, "", MN_RAW + "build/STYXTimelessHairlineMN/STYXTimelessHairlineMN-Regular.ttf", "STYXTimelessHairlineMN", "Styx, Owen Earl", MN_REPO + "/tree/main/build/STYXTimelessHairlineMN"],
+  ["STYX Timeless Round Bold MN", "STYX Timeless Round Bold", "S", 1, "", MN_RAW + "build/STYXTimelessRoundBoldMN/STYXTimelessRoundBoldMN-Regular.ttf", "STYXTimelessRoundBoldMN", "Styx, Owen Earl", MN_REPO + "/tree/main/build/STYXTimelessRoundBoldMN"],
+  ["Impactful Bits MN", "Impactful Bits", "D", 1, "", MN_RAW + "build/ImpactfulBitsMN/ImpactfulBitsMN-Regular.ttf", "ImpactfulBitsMN", "SpicyGame Studios", MN_REPO + "/tree/main/build/ImpactfulBitsMN", "CC0"],
+  ["Hibana MN", "Hibana", "S", 1, "", MN_RAW + "build/HibanaMN/HibanaMN-Regular.ttf", "HibanaMN", "Shichao Yang", MN_REPO + "/tree/main/build/HibanaMN"],
+  ["Tenuulch MN", "Freeride One", "H", 1, "", MN_RAW + "build/TenuulchMN/TenuulchMN-Regular.ttf", "TenuulchMN", "Nina Kulakova, Jovanny Lemonad", MN_REPO + "/tree/main/build/TenuulchMN"],
+  ["Construction Bold MN", "Construction Bold", "D", 1, "", MN_RAW + "build/ConstructionBoldMN/ConstructionBoldMN-Regular.ttf", "ConstructionBoldMN", "Marijn van der Werf", MN_REPO + "/tree/main/build/ConstructionBoldMN"],
+  ["Construction Light MN", "Construction Light", "D", 1, "", MN_RAW + "build/ConstructionLightMN/ConstructionLightMN-Regular.ttf", "ConstructionLightMN", "Marijn van der Werf", MN_REPO + "/tree/main/build/ConstructionLightMN"],
+  ["Khot MN", "Leutkirch Sans", "S", 1, "", MN_RAW + "build/KhotMN/KhotMN-Regular.ttf", "KhotMN", "probonopd, Seoul Metropolitan Government", MN_REPO + "/tree/main/build/KhotMN"],
+  ["Injener MN", "GOST 2.304-81 type A", "S", 1, "", MN_RAW + "build/InjenerMN/InjenerMN-Regular.ttf", "InjenerMN", "Metrolog", MN_REPO + "/tree/main/build/InjenerMN", "Apache"],
+  ["Qalam Badi MN", "Qalam Badi", "R", 1, "", MN_RAW + "build/QalamBadiMN/QalamBadiMN-Regular.ttf", "QalamBadiMN", "LaPingvino", MN_REPO + "/tree/main/build/QalamBadiMN"],
 ];
 
 const PAID_LIB = [
