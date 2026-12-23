@@ -40,7 +40,8 @@ function update() {
 
 // The page has all preview packs: store them, and drop those of older versions
 async function keepPacks() {
-  const page = await match(APP, "/");
+  let page = await match(APP, "/");
+  if (!page) { await update(); page = await match(APP, "/"); }
   if (!page) return;
   const cache = await caches.open(FILES), want = new Set([...(await page.text()).matchAll(/^ {2}\["([0-9a-f]{10})", "/gm)].map(m => `/previews/p/${m[1]}.bin`));
   if (!want.size) return;

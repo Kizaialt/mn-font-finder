@@ -2784,7 +2784,8 @@ function tiny(e, soon) {
     if (typeof b === "string") b = Uint8Array.from(atob(b), c => c.charCodeAt(0));
     return register(r, b);
   };
-  r.p = tinyBytes.has(r.slug) ? use() : fetchPack(r.pack, soon).then(use);
+  if (tinyBytes.has(r.slug)) try { r.p = use(); } catch { failed(r)(); }
+  else r.p = fetchPack(r.pack, soon).then(use);
   if (r.p) r.p = r.p.catch(failed(r));
   return r;
 }
@@ -2886,7 +2887,7 @@ function background() {
     onWay++;
     fetchPack(i).catch(() => {}).then(() => { onWay--; background(); });
   }
-  if (!onWay && packs.every(k => k.p)) navigator.serviceWorker?.controller?.postMessage("keep-packs");   // for the next visit
+  if (!onWay && packs.every(k => k.p)) navigator.serviceWorker?.ready.then(sw => sw.active.postMessage("keep-packs"));   // for the next visit
 }
 const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 const warmCard = (el, soon) => { const r = cardRef.get(el); if (r && r.kind === "lib" && r.e.mid) mid(r.e, soon); };
