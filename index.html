@@ -1247,6 +1247,15 @@ const EXTRA_FREE = [
   ["Fifteen", "R", 1, "MIT", "https://github.com/burodepeper/fifteen", "Fifteen", "David van Gemeren"],
   ["Sevenish", "D", 1, "MIT", "https://github.com/SauceDLX/Sevenish", "Sevenish", "SauceDLX"],
   ["Myanmar Pauklay", "H", 0, "OFL", "https://github.com/khmertype/Pauklay", "MyanmarPauklay", "Danh Hong"],
+  ["Boecklins Universe", "D", 0, "OFL", "https://www.peter-wiegel.de/Fonts/BoecklinsUniverse.zip", "BoecklinsUniverse", "Peter Wiegel"],
+  ["CAT Linz", "S", 0, "OFL", "https://www.peter-wiegel.de/Fonts/CATLinz_1.8.zip", "CATLinz", "Peter Wiegel"],
+  ["Eirik Raude", "S", 0, "OFL", "https://www.peter-wiegel.de/Fonts/EirikRaude.zip", "EirikRaude", "Peter Wiegel"],
+  ["Fette Bauersche Antiqua UNZ Pro", "R", 0, "OFL", "https://www.peter-wiegel.de/Fonts/FetteBauerscheAntiqua.zip", "FetteBauerscheAntiquaUNZPro", "Peter Wiegel"],
+  ["Isar CAT", "D", 0, "OFL", "https://www.peter-wiegel.de/Fonts/IsarCAT.zip", "IsarCAT", "Peter Wiegel"],
+  ["Proletarsk", "S", 0, "OFL", "https://www.peter-wiegel.de/Fonts/Proletarsk.zip", "Proletarsk", "Peter Wiegel"],
+  ["TGL12096.01", "S", 0, "OFL", "https://www.peter-wiegel.de/Fonts/TGL12096_01_ttf.zip", "TGL1209601", "Peter Wiegel"],
+  ["Zyxali", "S", 0, "OFL", "https://www.peter-wiegel.de/Fonts/Zyxali.zip", "Zyxali", "Peter Wiegel"],
+  ["ChunkFive Ex", "R", 0, "OFL", "https://www.peter-wiegel.de/Fonts/Chunkfive%20Ex.zip", "ChunkFiveEx", "Meredith Mandel, Peter Wiegel"],
   ["Hussar Print", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-print", "HussarPrint", "Cannot Into Space Fonts"],
   ["Hussar Szturm", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-szturm", "HussarSzturm", "Cannot Into Space Fonts"],
   ["Sztylet", "D", 0, "OFL", "https://fontlibrary.org/en/font/sztylet", "Sztylet", "Cannot Into Space Fonts, PlusOne Fonts"],
@@ -1308,7 +1317,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/226572c5e4876ab57b014d5130f0e44260e1aaec/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/367f611d597dad1a8a8ebab2e47890b2d962925e/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Where support goes. Leave empty to hide the "Support" link.
 const DONATE = { bank: { mn: "Хаан банк", en: "Khan Bank" }, holder: { mn: "Оргил Амарсайхан", en: "Orgil Amarsaikhan" }, account: "", iban: "MN88 0005 00 5251817430", note: "", qr: "" };
@@ -1587,6 +1596,48 @@ const MN_LIB = [
   ["Spleen MN", "Spleen 16x32", "M", 1, "", MN_RAW + "build/SpleenMN/SpleenMN-Regular.ttf", "SpleenMN", "Frederic Cambus", MN_REPO + "/tree/main/build/SpleenMN", "BSD"],
   ["Motoya Maru MN", "MotoyaLMaru", "S", 1, "", MN_RAW + "build/MotoyaMaruMN/MotoyaMaruMN-Regular.ttf", "MotoyaMaruMN", "Motoya", MN_REPO + "/tree/main/build/MotoyaMaruMN", "Apache"],
   ["Glass TTY VT220 MN", "Glass TTY VT220", "M", 1, "", MN_RAW + "build/GlassTTYVT220MN/GlassTTYVT220MN-Regular.ttf", "GlassTTYVT220MN", "Viacheslav Slavinsky", MN_REPO + "/tree/main/build/GlassTTYVT220MN", "Unlicense"],
+  // Batch 15 (2026-12-23): 41 more by Peter Wiegel, shaded, patterned, stencil, tiles, lamps, sign lettering
+  ["10mal12 Lampen MN", "10mal12Lampen", "D", 1, "", MN_RAW + "build/10mal12LampenMN/10mal12LampenMN-Regular.ttf", "10mal12LampenMN", "Peter Wiegel", MN_REPO + "/tree/main/build/10mal12LampenMN"],
+  ["5by7 MN", "5by7", "D", 1, "", MN_RAW + "build/5by7MN/5by7MN-Regular.ttf", "5by7MN", "Peter Wiegel", MN_REPO + "/tree/main/build/5by7MN"],
+  ["Baavgai MN", "Aurach Heavy", "S", 1, "", MN_RAW + "build/BaavgaiMN/BaavgaiMN-Regular.ttf", "BaavgaiMN", "Peter Wiegel", MN_REPO + "/tree/main/build/BaavgaiMN"],
+  ["Fehmarn Belt MN", "Fehmarn Belt", "S", 1, "", MN_RAW + "build/FehmarnBeltMN/FehmarnBeltMN-Regular.ttf", "FehmarnBeltMN", "Peter Wiegel", MN_REPO + "/tree/main/build/FehmarnBeltMN"],
+  ["Zagvar MN", "Bernardo Moda", "S", 1, "", MN_RAW + "build/ZagvarMN/ZagvarMN-Regular.ttf", "ZagvarMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ZagvarMN"],
+  ["Goyol MN", "Bernardo Moda Contrast", "D", 1, "", MN_RAW + "build/GoyolMN/GoyolMN-Regular.ttf", "GoyolMN", "Peter Wiegel", MN_REPO + "/tree/main/build/GoyolMN"],
+  ["Khavtan MN", "CAT DyFa", "D", 1, "", MN_RAW + "build/KhavtanMN/KhavtanMN-Regular.ttf", "KhavtanMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhavtanMN"],
+  ["Surguuli MN", "CAT Kakographie", "S", 1, "", MN_RAW + "build/SurguuliMN/SurguuliMN-Regular.ttf", "SurguuliMN", "Peter Wiegel", MN_REPO + "/tree/main/build/SurguuliMN"],
+  ["Shine Tsag MN", "CAT Neuzeit", "S", 1, "", MN_RAW + "build/ShineTsagMN/ShineTsagMN-Regular.ttf", "ShineTsagMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ShineTsagMN"],
+  ["Khemnel MN", "CAT Rhythmus", "D", 1, "", MN_RAW + "build/KhemnelMN/KhemnelMN-Regular.ttf", "KhemnelMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhemnelMN"],
+  ["Lantuu MN", "Doergon", "R", 1, "", MN_RAW + "build/LantuuMN/LantuuMN-Regular.ttf", "LantuuMN", "Peter Wiegel", MN_REPO + "/tree/main/build/LantuuMN"],
+  ["Suuri MN", "Fundamental Brigade", "S", 1, "", MN_RAW + "build/SuuriMN/SuuriMN-Regular.ttf", "SuuriMN", "Peter Wiegel", MN_REPO + "/tree/main/build/SuuriMN"],
+  ["Khund Suuri MN", "Fundamental Brigade Schwer", "S", 1, "", MN_RAW + "build/KhundSuuriMN/KhundSuuriMN-Regular.ttf", "KhundSuuriMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhundSuuriMN"],
+  ["Shoo MN", "Googee", "S", 1, "", MN_RAW + "build/ShooMN/ShooMN-Regular.ttf", "ShooMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ShooMN"],
+  ["Gudamj MN", "Kanalisirung", "S", 1, "", MN_RAW + "build/GudamjMN/GudamjMN-Regular.ttf", "GudamjMN", "Peter Wiegel", MN_REPO + "/tree/main/build/GudamjMN"],
+  ["Tumur Zam MN", "KKBahn", "S", 1, "", MN_RAW + "build/TumurZamMN/TumurZamMN-Regular.ttf", "TumurZamMN", "Peter Wiegel", MN_REPO + "/tree/main/build/TumurZamMN"],
+  ["Guur MN", "Luxembourg 1910", "D", 1, "", MN_RAW + "build/GuurMN/GuurMN-Regular.ttf", "GuurMN", "Peter Wiegel", MN_REPO + "/tree/main/build/GuurMN"],
+  ["Tsever MN", "Nathan", "R", 1, "", MN_RAW + "build/TseverMN/TseverMN-Regular.ttf", "TseverMN", "Peter Wiegel", MN_REPO + "/tree/main/build/TseverMN"],
+  ["Uudam MN", "Nathan Expandet", "R", 1, "", MN_RAW + "build/UudamMN/UudamMN-Regular.ttf", "UudamMN", "Peter Wiegel", MN_REPO + "/tree/main/build/UudamMN"],
+  ["Subd MN", "Omega CAT", "D", 1, "", MN_RAW + "build/SubdMN/SubdMN-Regular.ttf", "SubdMN", "Peter Wiegel", MN_REPO + "/tree/main/build/SubdMN"],
+  ["Tuulai MN", "Osterbar", "S", 1, "", MN_RAW + "build/TuulaiMN/TuulaiMN-Regular.ttf", "TuulaiMN", "Peter Wiegel", MN_REPO + "/tree/main/build/TuulaiMN"],
+  ["Shuudan MN", "PostBus", "S", 1, "", MN_RAW + "build/ShuudanMN/ShuudanMN-Regular.ttf", "ShuudanMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ShuudanMN"],
+  ["Khurd MN", "Rueck", "S", 1, "", MN_RAW + "build/KhurdMN/KhurdMN-Regular.ttf", "KhurdMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhurdMN"],
+  ["Nisleg MN", "Tyskland45", "D", 1, "", MN_RAW + "build/NislegMN/NislegMN-Regular.ttf", "NislegMN", "Peter Wiegel", MN_REPO + "/tree/main/build/NislegMN"],
+  ["Zavod MN", "Sowjetschablone", "D", 1, "", MN_RAW + "build/ZavodMN/ZavodMN-Regular.ttf", "ZavodMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ZavodMN"],
+  ["Delgets MN", "Tokeely Brookings", "D", 1, "", MN_RAW + "build/DelgetsMN/DelgetsMN-Regular.ttf", "DelgetsMN", "Peter Wiegel", MN_REPO + "/tree/main/build/DelgetsMN"],
+  ["Zokhiomj MN", "Tschichold", "D", 1, "", MN_RAW + "build/ZokhiomjMN/ZokhiomjMN-Regular.ttf", "ZokhiomjMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ZokhiomjMN"],
+  ["Taivan MN", "Wattauchimma", "S", 1, "", MN_RAW + "build/TaivanMN/TaivanMN-Regular.ttf", "TaivanMN", "Peter Wiegel", MN_REPO + "/tree/main/build/TaivanMN"],
+  ["Elsen MN", "Baltic Beach", "D", 1, "", MN_RAW + "build/ElsenMN/ElsenMN-Regular.ttf", "ElsenMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ElsenMN"],
+  ["Khuus MN", "Baltic Bubbles", "D", 1, "", MN_RAW + "build/KhuusMN/KhuusMN-Regular.ttf", "KhuusMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhuusMN"],
+  ["Dolgio MN", "Baltic Nehrung", "D", 1, "", MN_RAW + "build/DolgioMN/DolgioMN-Regular.ttf", "DolgioMN", "Peter Wiegel", MN_REPO + "/tree/main/build/DolgioMN"],
+  ["Tenger MN", "Baltic Sky", "D", 1, "", MN_RAW + "build/TengerMN/TengerMN-Regular.ttf", "TengerMN", "Peter Wiegel", MN_REPO + "/tree/main/build/TengerMN"],
+  ["Shuurga MN", "Baltic Storm", "D", 1, "", MN_RAW + "build/ShuurgaMN/ShuurgaMN-Regular.ttf", "ShuurgaMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ShuurgaMN"],
+  ["Khavtan Urvuu MN", "CAT DyFa invers", "D", 1, "", MN_RAW + "build/KhavtanUrvuuMN/KhavtanUrvuuMN-Regular.ttf", "KhavtanUrvuuMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhavtanUrvuuMN"],
+  ["Suuder MN", "CAT Neuzeit Schatten", "D", 1, "", MN_RAW + "build/SuuderMN/SuuderMN-Regular.ttf", "SuuderMN", "Peter Wiegel", MN_REPO + "/tree/main/build/SuuderMN"],
+  ["Davkhar MN", "CAT Stack", "D", 1, "", MN_RAW + "build/DavkharMN/DavkharMN-Regular.ttf", "DavkharMN", "Peter Wiegel", MN_REPO + "/tree/main/build/DavkharMN"],
+  ["Zuzaan MN", "Doergon Shift", "D", 1, "", MN_RAW + "build/ZuzaanMN/ZuzaanMN-Regular.ttf", "ZuzaanMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ZuzaanMN"],
+  ["Dugtui MN", "Lichte PostBus", "D", 1, "", MN_RAW + "build/DugtuiMN/DugtuiMN-Regular.ttf", "DugtuiMN", "Peter Wiegel", MN_REPO + "/tree/main/build/DugtuiMN"],
+  ["Khairtsag MN", "Tokeely Brookings Schatten", "D", 1, "", MN_RAW + "build/KhairtsagMN/KhairtsagMN-Regular.ttf", "KhairtsagMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhairtsagMN"],
+  ["Zaag MN", "Via-A-Vis", "D", 1, "", MN_RAW + "build/ZaagMN/ZaagMN-Regular.ttf", "ZaagMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ZaagMN"],
+  ["Khashaa MN", "XAYAX", "D", 1, "", MN_RAW + "build/KhashaaMN/KhashaaMN-Regular.ttf", "KhashaaMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhashaaMN"],
 ];
 
 const PAID_LIB = [
