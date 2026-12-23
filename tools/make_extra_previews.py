@@ -271,6 +271,7 @@ SOURCES = {
     "FairfaxHD": ("https://raw.githubusercontent.com/kreativekorp/open-relay/HEAD/FairfaxHD/FairfaxHD.ttf", None, None),
     "Greybeard": ("https://github.com/flowchartsman/greybeard/releases/download/v1.0.0/Greybeard-v1.0.0-ttf.zip", "Greybeard-16px.ttf", None),
     "Eldur": ("https://github.com/molarmanful/eldur/releases/download/v0.0.5/eldur.ttf", None, None),
+    "B2Hana": ("https://raw.githubusercontent.com/max32002/max-hana/HEAD/ttf/B2Hana-Regular-Lite.ttf", None, None),
     "HussarPrint": ("https://fontlibrary.org/assets/downloads/hussar-print/1364bc7ab675e9d6cfc0afc73b3fec0e/hussar-print.zip", "HussarPrintA.otf", None),
     "HussarSzturm": ("https://fontlibrary.org/assets/downloads/hussar-szturm/821e82c526a0dac7c3686c461054fb14/hussar-szturm.zip", "HussarSzturm.otf", None),
     "Sztylet": ("https://fontlibrary.org/assets/downloads/sztylet/038189c773c5df0967987ddcb0fa2fc8/sztylet.zip", "SztyletBd.otf", None),
