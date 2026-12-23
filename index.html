@@ -148,8 +148,9 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 #collSeg { order: 3; }
 .controls::before { content: ""; order: 4; flex-basis: 100%; margin-top: -10px; }   /* the count starts a new line */
 .listhead > *, .listhead > .link { order: 5; font-size: 13px; }
-.chks { order: 6; display: flex; gap: 6px 14px; flex-wrap: wrap; }
-.listhead .pack, .listhead .sort { order: 7; color: var(--ink-2); }
+.chks { order: 7; display: flex; gap: 6px 14px; flex-wrap: wrap; }
+.listhead .pack { order: 6; color: var(--ink-2); }
+.listhead .sort { order: 8; }
 .listhead .spacer { flex: 1; }
 .listhead .lh-text { margin: 0; color: var(--ink-3); max-width: 84ch; min-height: 20px; }
 .lh-text b { color: var(--ink-2); font-weight: 600; }
@@ -243,6 +244,8 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 .guide .fine { color: var(--ink-3); font-size: 13px; margin-top: 24px; }
 
 /* Cards. Every row of a section has the same height (set in layoutDeck), so the page knows its length before any card exists. */
+html[lang="en"]:not(.ready) [data-i18n] { visibility: hidden; }
+#grid:empty { min-height: 100vh; }
 #grid { padding-top: 6px; padding-bottom: 56px; overflow-anchor: none; }
 .cards { display: grid; gap: 14px; }
 .sec-h { padding: 22px 0 12px; }
@@ -350,7 +353,7 @@ mark { background: color-mix(in srgb, var(--star) 32%, transparent); color: var(
 
 /* Footer */
 .foot p { text-shadow: 0 0 4px var(--bg), 0 0 10px var(--bg), 0 0 18px var(--bg); }
-.foot { color: var(--ink-3); font-size: 13px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); }
+.foot { content-visibility: auto; contain-intrinsic-size: auto 170px; color: var(--ink-3); font-size: 13px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); }
 .foot p { margin: 0; max-width: 90ch; }
 
 /* Detail dialog */
@@ -455,6 +458,8 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 </style>
 </head>
 <body>
+<script>/* Asked while the page is still empty, when it costs nothing; an English visitor doesn't see the Mongolian labels first */
+var VIEW = { w: innerWidth, h: innerHeight }; if (matchMedia("(pointer: coarse)").matches && !("queryLocalFonts" in window)) document.documentElement.classList.add("phone"); try { if (JSON.parse(localStorage["mnff:lang"]) === "en") document.documentElement.lang = "en"; } catch (e) {}</script>
 <div class="skyline" aria-hidden="true"><svg viewBox="0 0 2000 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="1262" cy="118" r="26" style="fill:color-mix(in srgb,var(--star) 30%,var(--bg))"/><path d="M0 300V226C120 222 220 206 330 200S520 182 640 170S800 146 900 142S1080 132 1180 128S1340 132 1440 140S1640 152 1760 162S1920 176 2000 182V300Z" style="fill:color-mix(in srgb,var(--ink) 5%,var(--bg))"/><path d="M0 300V258C90 252 180 244 280 246S470 262 600 274L640 300ZM680 300C730 288 772 256 806 230C826 215 846 209 870 209S914 215 934 230C968 256 1010 288 1060 300ZM1440 300C1520 270 1620 236 1760 228S1940 236 2000 240V300Z" style="fill:color-mix(in srgb,var(--ink) 7.5%,var(--bg))"/><path d="M844 214L794 284" fill="none" style="stroke:var(--bg)" stroke-width="2.4" stroke-dasharray="2 1.6" opacity=".8"/><path d="M432 254h38v46h-38ZM474 244h32v56h-32ZM510 258h42v42h-42ZM1176 238h34v62h-34ZM1214 228h28v72h-28ZM1500 244h36v56h-36ZM1540 254h30v46h-30ZM928 300C946 286 953 256 953 206V95Q953 89 959 89H982V77Q982 72 987 72H995Q1000 72 1000 77V272Q1001 288 1006 300Z" style="fill:color-mix(in srgb,var(--ink) 10%,var(--bg))"/><path d="M967 92V236M982.5 90V236" fill="none" style="stroke:var(--bg)" stroke-width="1.4" opacity=".4"/><path d="M614 300L618.5 238H721.5L726 300ZM614 232h112v6h-112ZM625 222h90v10h-90ZM614 219Q625 221.2 634 213H706Q715 221.2 726 219L719 224H621ZM639 201h62v13h-62ZM626 198Q640.3 200.2 652 192H688Q699.7 200.2 714 198L707 203H633ZM668.5 193V184h3V193ZM666.5 181a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0ZM839 213V200H901V213ZM835 189Q870 182 905 189L902 202Q870 207 838 202ZM1036 300V236C1036 186 1090 146 1126 114V300ZM1120 300V262H1158Q1168 262 1168 272V300ZM1268 300V258H1482V300ZM1268 258V250H1296V258ZM1454 258V250H1482V258ZM1270 250Q1282 240 1294 250ZM1456 250Q1468 240 1480 250ZM1348 258V244H1402V258ZM1356 244V238H1394V244ZM1360 238L1370 230H1380L1390 238Z" style="fill:color-mix(in srgb,var(--ink) 13%,var(--bg))"/><path d="M0 300V287C300 283 600 290 1000 289S1700 283 2000 286V300ZM292 300V275.9H336V300ZM290.5 276.4Q296.4 266.8 309.2 264.5H318.8Q331.6 266.8 337.5 276.4ZM344 300V278.5H380V300ZM342.5 279Q347.6 271 358 269.1H366Q376.4 271 381.5 279ZM1572 300V275.9H1616V300ZM1570.5 276.4Q1576.4 266.8 1589.2 264.5H1598.8Q1611.6 266.8 1617.5 276.4ZM1624 300V277.8H1662V300ZM1622.5 278.3Q1627.8 269.9 1638.8 268H1647.2Q1658.2 269.9 1663.5 278.3ZM1670 300V275.9H1714V300ZM1668.5 276.4Q1674.4 266.8 1687.2 264.5H1696.8Q1709.6 266.8 1715.5 276.4ZM1722 300V279.1H1756V300ZM1720.5 279.6Q1725.4 272 1735.3 270.3H1742.7Q1752.6 272 1757.5 279.6ZM1599.3 260.3h2v9h-2ZM1697.3 260.3h2v9h-2Z" style="fill:color-mix(in srgb,var(--ink) 16%,var(--bg))"/><path d="M1304 262h3v24h-3ZM1316 262h3v24h-3ZM1328 262h3v24h-3ZM1408 262h3v24h-3ZM1420 262h3v24h-3ZM1432 262h3v24h-3ZM1444 262h3v24h-3ZM1355 248h3v38h-3ZM1367 248h3v38h-3ZM1380 248h3v38h-3ZM1392 248h3v38h-3ZM840 190Q870 184.6 900 190Q870 195.2 840 190Z" style="fill:var(--bg)" fill-opacity=".55"/><path d="M856 207L858.5 124L869 131L871 207Z" style="fill:color-mix(in srgb,var(--ink) 13%,var(--bg))"/><path d="M310.5 279.4h7v10.6h-7ZM359.1 281.4h5.8v8.6h-5.8ZM1590.5 279.4h7v10.6h-7ZM1640 280.9h6.1v9.1h-6.1ZM1688.5 279.4h7v10.6h-7ZM1736.3 281.8h5.4v8.2h-5.4Z" style="fill:var(--bg)"/><path d="M1304 98q5-5 10 0q5-5 10 0M1328 112q4-4 8 0q4-4 8 0M1298 122q4-4 8 0q4-4 8 0" fill="none" style="stroke:color-mix(in srgb,var(--ink) 28%,var(--bg))" stroke-width="2" stroke-linecap="round"/></svg></div>
 <div id="bar" class="bar" hidden><span></span></div>
 
@@ -462,21 +467,21 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 <header class="nav wrap">
   <div class="brand">
     <a class="mark" href="/" aria-label="MonFont"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="currentColor"/><path d="M33 24H68V36H45V45H60V57H45V76H33Z" style="fill:var(--bg)"/></svg><span class="wm">Mon<span class="dot">Font</span></span></a>
-    <h1 class="sr" data-i18n="brand"></h1>
+    <h1 class="sr" data-i18n="brand">MonFont · Монгол фонт</h1>
   </div>
   <nav class="tabs" id="tabs" role="tablist">
-    <button class="tab" role="tab" type="button" data-tab="lib"><span data-i18n="tabLib"></span><b id="cLib"></b></button>
-    <button class="tab" role="tab" type="button" data-tab="mine"><span data-i18n="tabMine"></span><b id="cMine"></b></button>
-    <button class="tab" role="tab" type="button" data-tab="short"><span class="star-ic" aria-hidden="true">★</span><span data-i18n="tabShort"></span><b id="cShort"></b></button>
-    <button class="tab" role="tab" type="button" data-tab="shared" hidden><span data-i18n="tabShared"></span><b id="cShared"></b></button>
-    <button class="tab" role="tab" type="button" data-tab="mogul" data-i18n="libMogul" data-i18n-title="navMogul"></button>
+    <button class="tab" role="tab" type="button" data-tab="lib"><span data-i18n="tabLib">Фонтын сан</span><b id="cLib"></b></button>
+    <button class="tab" role="tab" type="button" data-tab="mine"><span data-i18n="tabMine">Миний фонтууд</span><b id="cMine"></b></button>
+    <button class="tab" role="tab" type="button" data-tab="short"><span class="star-ic" aria-hidden="true">★</span><span data-i18n="tabShort">Жагсаалт</span><b id="cShort"></b></button>
+    <button class="tab" role="tab" type="button" data-tab="shared" hidden><span data-i18n="tabShared">Ирсэн жагсаалт</span><b id="cShared"></b></button>
+    <button class="tab" role="tab" type="button" data-tab="mogul" data-i18n="libMogul" data-i18n-title="navMogul">Mogul</button>
   </nav>
   <div class="top-actions">
     <div class="lang" id="langSw" role="group" aria-label="Language / Хэл">
       <button type="button" data-lang="mn" aria-pressed="true">МН</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <label class="btn" for="fileInput" tabindex="0" id="fileBtn" data-views="mine shared" data-i18n="checkFiles"></label>
+    <label class="btn" for="fileInput" tabindex="0" id="fileBtn" data-views="mine shared" data-i18n="checkFiles" hidden>Фонт файл шалгах</label>
     <input id="fileInput" type="file" multiple accept=".ttf,.otf,.ttc" hidden>
     <button id="scanBtn" class="btn" type="button"></button>
   </div>
@@ -497,71 +502,71 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   </div>
   <div class="tools" id="tools">
     <div class="presets" role="group">
-      <button type="button" data-preset="full" data-i18n="presetFull" data-i18n-title="presetFullT"></button>
+      <button type="button" data-preset="full" data-i18n="presetFull" data-i18n-title="presetFullT">Бүтэн</button>
       <button type="button" data-preset="num">0–9 ₮</button>
       <button type="button" data-preset="pangram" id="pangramBtn" data-i18n-title="presetPangramT"><span data-l="mn">МН</span> / <span data-l="en">EN</span></button>
     </div>
-    <label class="range"><span data-i18n="size"></span> <input id="size" type="range" min="16" max="140" step="2" data-i18n-aria="size"></label>
+    <label class="range"><span data-i18n="size">Хэмжээ</span> <input id="size" type="range" min="16" max="140" step="2" data-i18n-aria="size"></label>
   </div>
 </div></div>
 
 <div class="controls wrap" id="controls">
 <div class="filters" id="filters">
   <div class="tb-row" id="filterRow">
-    <div class="seg" id="seg" role="group" data-views="mine">
-      <button type="button" data-f="mn" data-i18n-title="segMnT"><span data-i18n="segMn"></span><b></b></button>
-      <button type="button" data-f="ru" data-i18n-title="segRuT"><span data-i18n="segRu"></span><b></b></button>
-      <button type="button" data-f="none" data-i18n-title="segNoneT"><span data-i18n="segNone"></span><b></b></button>
-      <button type="button" data-f="all"><span data-i18n="segAll"></span><b></b></button>
+    <div class="seg" id="seg" role="group" data-views="mine" hidden>
+      <button type="button" data-f="mn" data-i18n-title="segMnT"><span data-i18n="segMn">Монгол үсэгтэй</span><b></b></button>
+      <button type="button" data-f="ru" data-i18n-title="segRuT"><span data-i18n="segRu">Үсэг дутуу</span><b></b></button>
+      <button type="button" data-f="none" data-i18n-title="segNoneT"><span data-i18n="segNone">Кирилл үсэггүй</span><b></b></button>
+      <button type="button" data-f="all"><span data-i18n="segAll">Бүгд</span><b></b></button>
     </div>
-    <div class="seg" id="licSeg" role="group" data-views="mine">
-      <button type="button" data-l="all"><span data-i18n="licSegAll"></span><b></b></button>
-      <button type="button" data-l="ads" data-i18n-title="licSegAdsT"><span data-i18n="licSegAds"></span><b></b></button>
-      <button type="button" data-l="rights"><span data-i18n="licSegRights"></span><b></b></button>
-      <button type="button" data-l="personal"><span data-i18n="licSegPersonal"></span><b></b></button>
-      <button type="button" data-l="unknown"><span data-i18n="licSegUnknown"></span><b></b></button>
+    <div class="seg" id="licSeg" role="group" data-views="mine" hidden>
+      <button type="button" data-l="all"><span data-i18n="licSegAll">Бүх лиценз</span><b></b></button>
+      <button type="button" data-l="ads" data-i18n-title="licSegAdsT"><span data-i18n="licSegAds">Зар сурталчилгаанд болно</span><b></b></button>
+      <button type="button" data-l="rights"><span data-i18n="licSegRights">Лиценз хэрэгтэй</span><b></b></button>
+      <button type="button" data-l="personal"><span data-i18n="licSegPersonal">Зөвхөн хувийн</span><b></b></button>
+      <button type="button" data-l="unknown"><span data-i18n="licSegUnknown">Тодорхойгүй</span><b></b></button>
     </div>
-    <button type="button" class="info-btn" data-go="guide" data-views="mine" data-i18n-title="tabGuide" data-i18n-aria="tabGuide">i</button>
+    <button type="button" class="info-btn" data-go="guide" data-views="mine" data-i18n-title="tabGuide" data-i18n-aria="tabGuide" hidden>i</button>
     <div class="seg" id="kindSeg" role="group" data-views="lib" data-i18n-aria="kindAria">
-      <button type="button" data-k="all"><span data-i18n="libAll"></span><b></b></button>
-      <button type="button" data-k="free"><span data-i18n="libFree"></span><b></b></button>
-      <button type="button" data-k="mn"><span data-i18n="libMn"></span><b></b></button>
-      <button type="button" data-k="windows"><span data-i18n="libWin"></span><b></b></button>
-      <button type="button" data-k="paid"><span data-i18n="libPaid"></span></button>
+      <button type="button" data-k="all"><span data-i18n="libAll">Бүх фонт</span><b></b></button>
+      <button type="button" data-k="free"><span data-i18n="libFree">Үнэгүй</span><b></b></button>
+      <button type="button" data-k="mn"><span data-i18n="libMn">Монгол хувилбар</span><b></b></button>
+      <button type="button" data-k="windows"><span data-i18n="libWin">Windows-тэй ирдэг</span><b></b></button>
+      <button type="button" data-k="paid"><span data-i18n="libPaid">Төлбөртэй</span></button>
     </div>
     <div class="chks">
-      <label class="chk" data-views="mine lib"><input id="fTug" type="checkbox"> <span data-i18n="hasTug"></span></label>
-      <label class="chk" data-views="mine lib"><input id="fVar" type="checkbox"> <span data-i18n="variable"></span></label>
-      <label class="chk" id="hideInstLabel" data-views="lib"><input id="fHide" type="checkbox"> <span data-i18n="hideInstalled"></span></label>
+      <label class="chk" data-views="mine lib"><input id="fTug" type="checkbox"> <span data-i18n="hasTug">₮ тэмдэгтэй</span></label>
+      <label class="chk" data-views="mine lib"><input id="fVar" type="checkbox"> <span data-i18n="variable">Variable</span></label>
+      <label class="chk" id="hideInstLabel" data-views="lib"><input id="fHide" type="checkbox"> <span data-i18n="hideInstalled">Суулгасныг нуух</span></label>
     </div>
   </div>
   <div class="seg" id="catSeg" role="group" data-views="lib" data-i18n-aria="catAria">
-    <button type="button" data-c="all"><span data-i18n="catAll"></span><b></b></button>
-    <button type="button" data-c="S"><span data-i18n="catS"></span><b></b></button>
-    <button type="button" data-c="R"><span data-i18n="catR"></span><b></b></button>
-    <button type="button" data-c="D"><span data-i18n="catD"></span><b></b></button>
-    <button type="button" data-c="H"><span data-i18n="catH"></span><b></b></button>
-    <button type="button" data-c="M"><span data-i18n="catM"></span><b></b></button>
+    <button type="button" data-c="all"><span data-i18n="catAll">Бүгд</span><b></b></button>
+    <button type="button" data-c="S"><span data-i18n="catS">Sans serif</span><b></b></button>
+    <button type="button" data-c="R"><span data-i18n="catR">Serif</span><b></b></button>
+    <button type="button" data-c="D"><span data-i18n="catD">Чимэглэлтэй</span><b></b></button>
+    <button type="button" data-c="H"><span data-i18n="catH">Гар бичмэл</span><b></b></button>
+    <button type="button" data-c="M"><span data-i18n="catM">Monospace</span><b></b></button>
   </div>
   <div class="seg" id="collSeg" role="group" data-i18n-aria="collAria" data-views="lib"></div>
 </div>
 <div class="listhead" id="listHead">
   <p class="lh-text"><span id="status" aria-live="polite"></span> <span id="status2"></span></p>
-  <details class="licnote" id="licNote" data-views="lib"><summary data-i18n="licInfo"></summary><p id="licNoteText"></p></details>
+  <details class="licnote" id="licNote" data-views="lib"><summary data-i18n="licInfo">Лиценз</summary><p id="licNoteText"></p></details>
   <span class="spacer"></span>
   <a id="packLink" class="link pack" href="downloads/monfont-starter-pack.zip" download hidden></a>
-  <a id="getAll" class="link" href="#" role="button" data-views="short"></a>
-  <button id="copyNames" class="link" type="button" data-views="short" data-i18n="copyNames"></button>
-  <button id="copyLink" class="link" type="button" data-views="short" data-i18n="copyLink"></button>
-  <label class="sort" data-views="lib"><span class="sr" data-i18n="sortAria"></span><select id="sort">
-    <option value="best" data-i18n="sortBest"></option>
-    <option value="new" data-i18n="sortNew"></option>
-    <option value="az" data-i18n="sortAz"></option>
+  <a id="getAll" class="link" href="#" role="button" data-views="short" hidden></a>
+  <button id="copyNames" class="link" type="button" data-views="short" data-i18n="copyNames" hidden>Нэрсийг хуулах</button>
+  <button id="copyLink" class="link" type="button" data-views="short" data-i18n="copyLink" hidden>Холбоос хуулах</button>
+  <label class="sort" data-views="lib"><span class="sr" data-i18n="sortAria">Эрэмбэ</span><select id="sort">
+    <option value="best" data-i18n="sortBest">Санал болгосон</option>
+    <option value="new" data-i18n="sortNew">Шинэ нь эхэнд</option>
+    <option value="az" data-i18n="sortAz">Нэрээр (A–Z)</option>
   </select></label>
 </div>
 </div>
 
-<section id="sharedBanner" class="wrap" data-views="shared">
+<section id="sharedBanner" class="wrap" data-views="shared" hidden>
   <div class="banner">
     <div>
       <h2 id="shTitle"></h2>
@@ -575,7 +580,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   </div>
 </section>
 
-<section id="intro" class="intro wrap">
+<section id="intro" class="intro wrap" hidden>
   <div class="intro-card">
     <div>
       <p class="intro-big" aria-hidden="true">Ө Ү ө ү</p>
@@ -643,7 +648,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
     <button id="gClose" class="icon-btn g-close" type="button" data-i18n-aria="close">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
-    <div id="guide" class="guide" data-i18n-html="guideHtml"></div>
+    <div id="guide" class="guide"></div>
   </div>
 </dialog>
 
@@ -1904,14 +1909,12 @@ const I18N = {
     mfOy: "Эх фонтод Ө Ү", mfAlt: "Үнэгүй орлох фонт", mfReplaces: "Орлох Mogul фонтууд",
     mLic: { c: "Төлбөртэй", w: "Windows-тэй ирдэг", u: "Тодорхойгүй", fc: "Үнэгүй, зар сурталчилгаанд ч болно", fp: "Зөвхөн хувийн хэрэглээнд", o: "Нээлттэй лиценз" },
     mOy: { y: "Бий", n: "Байхгүй" },
-    mogulMeta: "Mogul фонт", mogulInstead: "Орлох фонт:",
-    mogulCard: (o, m) => `Жинхэнэ нь ${o}${m ? " · " + m : ""}.`, mogulCardNone: "Эх фонт нь олдоогүй.",
     libMogul: "Mogul",
     libMogulNote: "Mogul бол Монголд түгээмэл фонтын багц. Эдгээр нь бусдын фонтуудын нэрийг сольсон хуулбар тул бид файлыг нь тараахгүй. Таны компьютерт суулгасан бол жишээ нь харагдана. Карт бүр жинхэнэ нэр, эх фонтын лиценз, үнэгүй орлох фонтыг харуулна.",
     libMogulCount: (n, k) => `${n} Mogul фонт` + (k ? ` · ${k} нь энэ компьютерт суулгасан` : ""),
     mogulNoPreview: "Энэ компьютерт суулгаагүй тул жишээ харагдахгүй.",
     mogulLicNote: "Эх фонтыг бид судалж тогтоосон. Хуулийн зөвлөгөө биш.",
-    mogulAltText: "Үнэгүй орлох фонт:", mogulCount: (n, all) => `${n} Mogul фонт` + (all > n ? ` (нийт ${all}; нэрийг нь бүтэн бичиж хайгаарай)` : ""),
+    mogulAltText: "Үнэгүй орлох фонт:",
     vPersonal: "Файлд «хувийн хэрэглээнд», «demo» эсвэл «trial» гэж бичсэн байна. Зар сурталчилгаа, захиалгат ажилд ашиглаж болохгүй.",
     vUnknown: "Файлд лицензийн мэдээлэл алга. Фонтыг хаанаас татсанаа шалгаарай.",
     licNote: "Фонтын файлд бичигдсэн мэдээлэлд үндэслэсэн. Хуулийн зөвлөгөө биш.",
@@ -2058,14 +2061,12 @@ const I18N = {
     mfOy: "Ө Ү in the original", mfAlt: "Free look-alike", mfReplaces: "Can replace Mogul fonts",
     mLic: { c: "Paid", w: "Comes with Windows", u: "Unknown", fc: "Free, commercial use OK", fp: "Personal use only", o: "Open license" },
     mOy: { y: "Yes", n: "No" },
-    mogulMeta: "Mogul font", mogulInstead: "Replaces:",
-    mogulCard: (o, m) => `Really ${o}${m ? " · " + m : ""}.`, mogulCardNone: "Original not found yet.",
     libMogul: "Mogul",
     libMogulNote: "Mogul is a font pack common in Mongolia: other people's fonts, renamed with Ө and Ү added. We don't host the files; if one is installed on your computer, you'll see its preview. Each card shows the real name, the original's license and a free look-alike.",
     libMogulCount: (n, k) => `${n} Mogul font${n === 1 ? "" : "s"}` + (k ? ` · ${k} installed on this computer` : ""),
     mogulNoPreview: "Not installed on this computer, so no preview.",
     mogulLicNote: "Original identified by our research. Not legal advice.",
-    mogulAltText: "Free look-alike:", mogulCount: (n, all) => `${n} Mogul font${n === 1 ? "" : "s"}` + (all > n ? ` (of ${all}; type more of the name)` : ""),
+    mogulAltText: "Free look-alike:",
     vPersonal: "The file says personal use, demo or trial. Don't use it in ads or client work.",
     vUnknown: "The file has no license info. Check where you downloaded it.",
     licNote: "Based on what the font file says. Not legal advice.",
@@ -2198,10 +2199,14 @@ const ORDER = (() => {
   }
   for (const pile of piles.values()) pile.forEach((e, i) => { e.at = first.has(e.family) ? first.get(e.family) - 1000 : LAST.has(e.family) ? 9 : (i + .5) / pile.length; });
   const age = e => e.from === "google" ? -e.born : (e.born + 1) / born[e.from];
-  const byName = new Intl.Collator("en", { numeric: true }).compare;
   const best = [...all].sort((a, b) => a.at - b.at);
   best.concat(rest).forEach((e, i) => { e.rank = e.q ? i / 1000 : 1 + i; });   // in a search, well-known Google families go first
-  return { best: best.concat(rest), new: [...all].sort((a, b) => age(b) - age(a)).concat(rest), az: [...all].sort((a, b) => byName(a.family, b.family)).concat(rest) };
+  const made = { best: best.concat(rest) };   // the other two are sorted when somebody first asks for them
+  return {
+    best: made.best,
+    get new() { return made.new || (made.new = [...all].sort((a, b) => age(b) - age(a)).concat(rest)); },
+    get az() { const by = new Intl.Collator("en", { numeric: true }).compare; return made.az || (made.az = [...all].sort((a, b) => by(a.family, b.family)).concat(rest)); },
+  };
 })();
 // Phones can't list installed fonts, so they start on the library and check font files instead.
 const PHONE = matchMedia("(pointer: coarse)").matches && !("queryLocalFonts" in window);
@@ -2916,7 +2921,7 @@ function buildLibCard(e) {
   const el = cardShell(e.family, t(CAT_KEY[e.cat]), true, true);
   const spec = $(".spec", el);
   spec.classList.add("click");
-  spec.textContent = sampleText();   // the font comes with drawCard()
+  // no text yet: drawCard() brings it together with the font, so it isn't laid out twice
   spec.classList.add("pending");
   fillLibBadges($(".badges", el), e);
   $(".meta", el).after(licDot(e.kind === "windows" ? { kind: "windows" } : { kind: "free", name: e.lic }));
@@ -3354,17 +3359,16 @@ function localVisible(f, ignore) {
 // Only the cards near the screen exist. All rows of a section have the same height, so the section's CSS grid is laid out
 // at its full length at once and a card is simply placed in its row: nothing moves, and the scrollbar is right from the start.
 const GAP = 14, CARD_W = 340, AHEAD = 1000;   // AHEAD: how far above and below the screen cards are kept, in px
-const deck = { secs: [], w: 0, top: 0, y: 0, vh: innerHeight, raf: 0, began: false, quick: false, fits: true };
-const ruler = document.createElement("canvas").getContext("2d");
-// Lines the sample text takes in a typical font at this size. 4 = too long for a card.
+// The first width is worked out, so the very first cards don't wait for a layout; the ResizeObserver corrects it if needed.
+const deck = { secs: [], w: Math.min(1480, VIEW.w - (PHONE ? 0 : 15)) - (VIEW.w <= 640 ? 32 : 48), top: 270, y: 0, vh: VIEW.h, raf: 0, began: false, quick: false, fits: true };
+// Lines the sample text takes in an average font, from average letter widths, so nothing has to be measured. 4 = too long for a card.
+const letterW = ch => /[ .,:;!|'iljіІIftr]/.test(ch) ? .3 : /[жмшщюфыМШЩЖЮФЫmwMW@%№—]/.test(ch) ? .82 : /\d/.test(ch) ? .56 : ch !== ch.toLowerCase() ? .7 : .555;
 function specLines(inner) {
-  ruler.font = '100px "Segoe UI", system-ui, sans-serif';
-  const k = state.size / 100 * 1.04, space = ruler.measureText(" ").width * k;
+  const em = w => { let n = 0; for (const ch of w) n += letterW(ch); return n * state.size; };
   let lines = 1, x = 0;
   for (const word of sampleText().split(/\s+/)) {
-    const w = ruler.measureText(word).width * k;
-    if (x && x + space + w > inner) { lines++; x = 0; }
-    x += (x ? space : 0) + w;
+    const w = em(word), gap = x ? .28 * state.size : 0;
+    if (x && x + gap + w > inner) { lines++; x = w; } else x += gap + w;
     while (x > inner && lines < 4) { lines++; x -= inner; }
     if (lines > 3) return 4;
   }
@@ -3423,7 +3427,6 @@ function clearSection(s) {
 }
 // Columns, row height and length of every section
 function layoutDeck() {
-  if (!deck.w) { const cs = getComputedStyle($("#grid")); deck.w = $("#grid").clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); }
   for (const s of deck.secs) {
     s.cols = s.one ? 1 : Math.max(1, Math.floor((deck.w + GAP) / (Math.min(CARD_W, deck.w) + GAP)));
     const auto = s.h === "auto", inner = (deck.w - (s.cols - 1) * GAP) / s.cols - 34;
@@ -3597,12 +3600,12 @@ function libView() {
   else if (q) out.status = t("foundCount", list.length) + (active && all > list.length ? " · " + t("foundMore", all) : "");
   else {
     const have = S.scanned && kind !== "windows" ? list.filter(e => S.installed.has(e.family.toLowerCase())).length : 0;
-    out.status = (active ? t("libCount", list.length) : t(deck.w && deck.w < 620 ? "libAllShort" : "libAllStatus", list.length)) + (have ? " · " + t("libHave", have) : "");
+    out.status = (active ? t("libCount", list.length) : t(deck.w < 620 ? "libAllShort" : "libAllStatus", list.length)) + (have ? " · " + t("libHave", have) : "");
   }
   // Mogul names only show up in a search, in their own short group under the fonts you can really get
   if (q && found.mogul.length) {
     const more = document.createElement("button");
-    const few = found.mogul.slice(0, deck.w && deck.w < 720 ? 3 : 6);
+    const few = found.mogul.slice(0, deck.w < 720 ? 3 : 6);
     more.type = "button"; more.className = "link"; more.dataset.mogulq = q; more.textContent = t("mogulAll", few.length < found.mogul.length ? found.mogul.length : 0);
     secs.push({ key: "mogul", h: "auto", items: few, head: head(t("mogulGroup"), "", more), make: (r, old) => old || buildMogulMini(r) });
   }
@@ -3987,10 +3990,12 @@ function openDetail(f) {
 // ---------- language ----------
 function applyLang() {
   document.documentElement.lang = state.lang;
+  document.documentElement.classList.add("ready");
   document.title = t("docTitle");
   $('meta[name="description"]').content = t("docDesc", ALL_COUNT);
   for (const el of $$("[data-i18n]")) el.textContent = t(el.dataset.i18n);
-  for (const el of $$("[data-i18n-html]")) el.innerHTML = t(el.dataset.i18nHtml, ALL_COUNT);
+  for (const el of $$("[data-i18n-html]")) if (el.id !== "guide") el.innerHTML = t(el.dataset.i18nHtml, ALL_COUNT);
+  if (guideDlg.open) fillGuide();
   for (const el of $$("[data-i18n-title]")) el.title = t(el.dataset.i18nTitle);
   for (const el of $$("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
   for (const b of $$("#langSw button")) b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
@@ -4022,7 +4027,8 @@ $("#tabs").addEventListener("click", e => {
   if (b) setView(b.dataset.tab);
 });
 const guideDlg = $("#guideDlg");
-function openGuide() { if (!guideDlg.open) guideDlg.showModal(); guideDlg.scrollTop = 0; }
+function fillGuide() { const g = $("#guide"); if (g.lang !== state.lang) { g.lang = state.lang; g.innerHTML = t("guideHtml"); } }   // long, so only when it is opened
+function openGuide() { fillGuide(); if (!guideDlg.open) guideDlg.showModal(); guideDlg.scrollTop = 0; }
 $("#gClose").addEventListener("click", () => guideDlg.close());
 guideDlg.addEventListener("click", e => { if (e.target === guideDlg) guideDlg.close(); });
 document.addEventListener("click", e => {
