@@ -17,6 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141416">
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/font/*","/collection/*","/guide/*","/mogul/*"]},"eagerness":"moderate"}]}</script>
+<!-- previews-head -->
+<link rel="preload" href="/previews/p/97368473e5.bin" as="fetch" crossorigin>
+<!-- /previews-head -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 100 100%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23141416%22/%3E%3Cpath d=%22M33 24H68V36H45V45H60V57H45V76H33Z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
 <style>
 :root {
@@ -242,14 +245,15 @@ button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-size: var(--spec-size); line-height: 1.18; margin: 10px 0 14px; flex: 1;
   overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
-.spec { transition: color .25s ease; position: relative; }
+.spec { transition: color .12s ease; position: relative; }
 /* While the real font downloads: two soft bars where the text will be, instead of a flash of the default font */
 .spec.pending { color: transparent !important; }
-.spec.pending::before, .spec.pending::after { content: ""; position: absolute; left: 0; height: .62em; border-radius: 999px; background: var(--muted-bg); animation: specPulse 1.1s ease-in-out infinite alternate; }
+.spec.pending::before, .spec.pending::after { content: ""; position: absolute; left: 0; height: .62em; border-radius: 999px; background: var(--muted-bg); opacity: 0; animation: specPulse 1.1s .15s ease-in-out infinite alternate; }
 .spec.pending::before { top: .12em; right: 18%; }
-.spec.pending::after { top: 1.3em; right: 42%; animation-delay: .25s; }
+.spec.pending::after { top: 1.3em; right: 42%; animation-delay: .4s; }
 @keyframes specPulse { from { opacity: .45; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .spec.pending::before, .spec.pending::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spec.pending::before, .spec.pending::after { animation: none; opacity: 1; } }
+#dAbc.wait { color: transparent; }
 .spec.click { cursor: pointer; }
 .grid.list .spec { -webkit-line-clamp: 2; }
 .spec.na, .ghost .spec, .spec.text { font-size: 15px; line-height: 1.5; color: var(--ink-3); -webkit-line-clamp: unset; }
@@ -586,7 +590,66 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="/assets/get.js" defer></script>
-<script>if("serviceWorker"in navigator&&location.hostname==="monfont.space")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
+<script>
+// sw.js shows the copy of this page kept on the device and looks for a newer one behind it. If there is one and nobody has
+// touched the page yet, show it now; otherwise it comes with the next visit.
+if ("serviceWorker" in navigator && location.hostname === "monfont.space") {
+  let touched = false;
+  for (const ev of ["pointerdown", "keydown", "wheel", "touchstart", "scroll"]) addEventListener(ev, () => { touched = true; }, { once: true, capture: true, passive: true });
+  addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  navigator.serviceWorker.addEventListener("message", e => {
+    if (e.data !== "new-version" || touched || performance.now() > 10000) return;
+    try {
+      if (Date.now() - sessionStorage.getItem("mnff:reload") < 60000) return;
+      sessionStorage.setItem("mnff:reload", Date.now());
+    } catch { return; }
+    location.reload();
+  });
+}
+</script>
+<!-- previews -->
+<script>
+// Built by tools/make_small_previews.py. packs: file in previews/p/, then its fonts as slug.version of previews/m/slug.woff2,
+// or slug!version when the font's own previews/NAME.woff2 serves for that too.
+const PREVIEWS = { letters: " !\"#$%&'()*+,-./0123456789:;=?@ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz«»ЁАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюяёҮүӨө–—’“”„…€₮№", packs: [
+  ["97368473e5", "roboto.LYeS google-sans.n1Tk open-sans.NI6r inter.yfKO montserrat.W1H_ arimo.sncE roboto-condensed.qccX roboto-mono.vbAW oswald.lFrd noto-sans.60Xx nunito.DYvX raleway.prqv nunito-sans.Hhr6 manrope.edv8 roboto-slab.WXUj rubik.kjSr merriweather.8yXk jetbrains-mono.mMGG ubuntu.80gW lora.FCeJ ibm-plex-sans.sJbN mulish.sg9F pt-sans.PiXd cormorant-garamond.onLK source-sans-3.Q-7X ibm-plex-mono.eSWv pt-serif.0K0q fira-sans.C0XP inter-tight.yTSt geist.cF9_ noto-serif.YE0k eb-garamond.Bkrz roboto-flex.MlVW libre-franklin.415m caveat.Ngaf source-serif-4.NxdN source-code-pro.5rDx bitter.tDVB geist-mono.SMBj m-plus-rounded-1c.inz_ onest.QqMD exo-2.C-77 pacifico.AjEX overpass.NbuE lobster.ajkO pt-sans-narrow.W_Ap m-plus-1p.uvj2 comfortaa.wtsi cormorant._R7g geologica.YeLJ spectral.sWgO play._mTZ ibm-plex-serif.pb_6 alegreya-sans.yE1b literata.brhb playfair.O2fr montserrat-alternates.TRIg news-cycle.8aJo roboto-serif.YY0r vollkorn.Lk4W"],
+  ["dc53af184a", "fira-code.EiWi prata.ZVpk press-start-2p.RLQl fira-sans-condensed.A8Zc noto-sans-mono.8wSb golos-text._xIJ alegreya.sRTu gothic-a1.OL7w tinos.aR4T noto-sans-display.WrCB tiktok-sans.-kPc commissioner.JorN cormorant-infant.cl-- old-standard-tt.ho5x philosopher.XX8H advent-pro.rlKH pt-mono.QXmA didact-gothic.LQkq pt-sans-caption.5aG0 forum.-H0D istok-web.02Oi ubuntu-condensed.OHct noto-serif-display.8-eT yeseva-one.9KnN arsenal.pfmb ubuntu-mono.yJV8 carlito.PMqj cousine.wIVN fira-mono.ZJa4 fira-sans-extra-condensed.AoPK tektur.PqjH andika.8aZN balsamiq-sans.u7F_ alice.rePf bad-script.z9YY pangolin.itgX overpass-mono.6smi cuprum.B9aP alegreya-sans-sc.1Em3 science-gothic.ZCsz cormorant-sc.Atsx shantell-sans.ps4R charis-sil.KU2E brygada-1918.HjMz playpen-sans.vJPL ubuntu-sans.T0c6 alegreya-sc.G8KY pt-serif-caption.AXz5 cormorant-unicase.Abep ysabeau-office.ccRK chiron-goround-tc.Cm1d podkova.MKUM lxgw-wenkai-tc.v438 rubik-doodle-shadow.kNRz marmelad.HE3s libertinus-serif.kC_E finlandica-text.lZvz scada.12sR gabriela.0tdH piazzolla.pSPN spectral-sc.5VYW flow-circular.XcSa tiny5.s_zH orelega-one.1tpf vollkorn-sc.TJgl kurale.7jrJ rubik-glitch.DFwx rubik-dirt.POs5 viaoda-libre.OI_F libertinus-sans.WGX9 ysabeau-sc.ljh4 nata-sans.Zb-1 gentium-book-plus.WFiG victor-mono.zmi9 rubik-bubbles.Kqv0 handjet.4zlY kablammo.Q5z7 gentium-plus.XB4E"],
+  ["47dd6622de", "rubik-wet-paint.NyqN cascadia-code.69bH climate-crisis.DyyT rubik-spray-paint.p0X1 sn-pro.NVZZ ysabeau.wV9U moderustic.Q_k0 pliant.kNAN rubik-moonrocks.rkGd montserrat-underline.zVIS akt.JYAf chiron-hei-hk.g4ZI iosevka-charon.Liw4 arsenal-sc.el_w ysabeau-infant.iq62 lxgw-wenkai-mono-tc.zpxv oi.iu88 ubuntu-sans-mono.nULW chiron-sung-hk.PR2N cascadia-mono.VdZi lunasima.JF29 rubik-distressed.12dF tuffy.-diu iosevka-charon-mono.JfI6 rubik-iso.4CAZ rubik-storm.DJQB rubik-gemstones.QgT_ ponomar.Lduc flow-block.gEhj rubik-burned.8CjE lxgw-marker-gothic.3tqk lilex.B0fF rubik-scribble.3ccC rubik-vinyl.iGkd rubik-puddles.pkXE rubik-80s-fade.LwDM rubik-pixels.ExrW rubik-microbe.sa0P"],
+  ["473af8ad87", "rubik-glitch-pop.-DEe rubik-broken-fax.Ry4z libertinus-serif-display.n_4M rubik-beastly.mSoX flow-rounded.qfGa xmind.46Ky rubik-lines.WZn8 rubik-marker-hatch.Of0T finlandica-headline.1nCY rubik-maze.uNS4 rubik-maps.O86o rubik-doodle-triangles.wSBs tiny5-duo.smdY dejavu-sans.Gen5 dejavu-serif.Yvcs dejavu-sans-mono.z6Y2 dm-sans-mn.RSLb adwaita-sans.lj7o argentum-sans.6G1c firago.c5ge hauora-sans.37uw open-runde.ULu5"],
+  ["8350765704", "opendyslexic.P5ZS ia-writer-quattro.7tjX dinish.tri3 libra-sans.XY19 libra-sans-modern.UoQ2 cmu-sans-serif.X6Ry cmu-bright.HYt3 pfennig.LuJO xolonium.Pn-w cmu-serif.voNO cmu-concrete.JqEL libra-serif-modern.AmmB veleka.FqeF coelacanth.Zq8R doulos-sil.fZKW iosevka.1b33 adwaita-mono.geYY ia-writer-mono.tSbq ia-writer-duo.SXfR pitagon-sans-mono.61aN maple-mono.UzpI fantasque-sans-mono._9k8 hack.ufK9 ibm-3270.uPnu cmu-typewriter.sSvP fungal.JDxf miama-nueva.KLeM pecita.1xN8 blaec.Hmyw delta-block.f2DC first-time-writing.dXZE gridtile.zAUL home-video.HHm9 jupiteroid.CKwm liber-struct.OrKZ novem.MT26 operation-napalm.HXBB pixelzone.Q5eH public-pixel.H5DW unsightly.bIYp vyaz-pixel.n63P y224.tEL6 agave.X7tu ahmi-pixel!-r0N ahmicode!tqpl ahmiprint!xp2a aldot!OsgQ arboryx.iZZQ"],
+  ["07e6bdf8c9", "arboryx-mono!GWec bubble-sans.i7qX cmu-classical-serif.mqyr cmu-sans-serif-demi-condensed.Bx7S cmu-serif-upright-italic.cCer cmu-typewriter-text-variable-width.dxgI d2coding.GQCd departure-mono.WBVC dindot!YUbC dinish-condensed!cEww dinish-expanded!cjo1 dinsical!mDCh dotmatrix-code.72KG dotmatrix-mono.-7AX dotmatrix-sans.S1O4 easytype-focus.fADd easytype-sans.X3pN easytype-steady.T4ne garamontio.TH9G goeist!RKZb goeist-mono.dPEw hasklig.VJLT heuristica.rPMU ioskeley-mono.5Bz6 juliamono.vRNz katagami-mono.NJ8x katagami-round.Q35V katagami-sans.PCq3 katagami-serif.JytU katagami-text.YYqm kibernetyk-mono!shLG landui-pro._bWL lavasciuga.JmxG leraw!Ru9E medeo-mono.u4r2 medeo-sans.Abic medeo-serif.Cq2O miracode!Vz6j monocraft.3zVS nini-mono!_2k8 nini-sans!Fw28 obvia!a-CY obvia-mono!LMDh planetaire-mono-text.Ojg4 pocketgull.swZG pocketgull-inline.aKhJ"],
+  ["cff4b49fac", "pocketgull-mono.e3Fd pocketgull-slab.hTbk pretendard-std.ShbD remedy-sans!z1MS remedy-sans-ui!OFX7 solvik.DxkK traveller-screen.ic77 unageo!xw6J vigil-serif.t5aG xiaolai.sgZt xiaolai-mono.SgZ8 yantar.d4XJ clickuper.k67D crosterian.9Ad0 hussar-bold.YiqV liora-chip-10x12._jBR mahone-sans.gjHy alco-sans.wViI fairfax.LCk8 local-mono.oPpF horta.W7-Q natural-mono.r2R3 dehuti.d1-L draughtsman-a.IYNk consola-mono.anjq monaspace-argon.mQsy monaspace-neon.M2uc monaspace-xenon.BciR monaspace-radon.syvd monaspace-krypton.m7ee iosevka-aile.lHFA iosevka-etoile.a4Kr cozette.ra4n ark-pixel.yrvm fusion-pixel.X47U m0-ink.CWRW m0-ink-punkt.W-gn monixend.h-Lz common-serif.w2s9 fasila-sans.js0K fasila-serif.PlDj fasila-round.Ey6d fasila-mono.hDjR fixel-display.RwhQ fixel-text.Va5X pico-8.21Wd tic-80.vVYA stykhiia-text.wic9 arpic-sans.M2Zm bitig-monument.1O7k bitig-orkhon.vG1Q bitig-ui.cTLq"],
+  ["77728dc98e", "acari-sans.6BH4 terminus-pixel.NN1l tiny5-mono.D1NM qazaq-grotesk.-sJn overused-grotesk!_cg0 phlatt-grotesk!qPZ_ maoken-assorted-sans-lite.6Ajr howling-eqhi-sans-lite!sIXQ tekitoupoem.wRN5 lentariso.knTs yftoowhy.hhAt kytoon-one.c5_K haunted-bevel.-cUo bloxwap-sans.Nh7G samaano.V6c3 thickmarker.H7Rw ultlf.z2FC russolo!RMvC isamiri-display!RbVX overdoze-sans.h1g_ geist-pixel!o8o7 scripbook.5OHM edwin.4mR0 walleye!0RsY outpost-mono.tJrx nevermind.Yl7m nevermind-slab.NgbU savraska.pHRL chilldin!jx2- amstelvar!etgV hovr-datum.AVm2 hovr-folio.PI63 hovr-relay.qdnr rekha!ucVQ ritsa!giV_ kitblock!9gC4 hovr-novelette.VJlb hovr-toos.Jm1Y hovr-togloom.rYwx hovr-ayan.2nPI hovr-khev.rQQZ cakra.06Q7"],
+  ["217dc5e44d", "consettro.pKYB ffwd-sans.-EaS ffwd-mono!3adK io-termina.Y605 level.rdp2 munson.sZ6c nmilana-de.2I7T rundum!nyIU s-tricky._LYx smack-dab.7q7s starlight-hearts-v2.L-tR talha-mono.etC3 tequila.A5IC very-peri-serif!8mVU yon-mono-fude.SNwr yon-mono-mincho.NG3g zelles-serif.6-OA science-gothic-mono.qb27 garamontio-sans.GhL_ lesca!8r1Y ueberschriften!XWLr torchlette-sans.2MUN codescopix!F9Hi fifteen.GJt2 sevenish.5dSC myanmar-pauklay!ramE boecklins-universe!olhG cat-linz.VOoe eirik-raude!p-OB fette-bauersche-antiqua-unz-pro.rI5P isar-cat.Uo8M proletarsk!37sh tgl12096-01.Plxv zyxali!Sf1j chunkfive-ex.OBWL cooldown-sans.rldM rosalind-serif.wotc trulle-mono-slab.A6hl primavera.dAWG wladi-sans.qNIL ukij-elipbe!Xxnu ukij-elipbe-bold!61gj ukij-elipbe-chekitlik!FfHX ukij-elipbe-chekitlik-bold!NkAT lato.Q28G nebula-sans!ivgW zhuque-fangsong.lTkl kawkab-mono!AT5Z monoid!f7KT myna.47lV fairfax-hd.KjI_ greybeard.hpn1 eldur.J3MG b2-hana.dD6Q"],
+  ["74868950ce", "octal-titan.e1nI arcticons-sans!jha3 myia-didot!oDQM voto-serif-gx-extended.yQL2 voto-serif-gx-condensed.ctdj buena-mono.Lt8C groef-sans.AaFQ hussar-print.nQdo hussar-szturm.WgGN sztylet.qY03 babelstone-modern.wFfV vegesignes.Wa8b kaligrafica.L25c achieve.YYaZ batumi-sans.flPe batumi-sans-rounded.Gkdk bukvotron.UPFj cactus-classical-serif.VktW chocolate-classical-sans.brAk dense-display.Crh1 giphurs.V4od giphurs-extrablack.Vo-6 guidy.97hQ hovr-selvedge.ioV3 lytkin.F7w0 medeo-pixel.HaDJ octahedron.IWOr piaro-serif.UtQ3 picks-display.6_xJ playfair-display.ABnp playfair-display-sc.Fz04 ruda.Lv1z spritulo.hIV8 talyn-brush.ZMvN tethera-mono.OOAe"],
+  ["8fa5f67e1a", "unbounded-mn.XWKc sofia-sans-mn.veY1 sofia-sans-semi-condensed-mn.4W-- sofia-sans-condensed-mn.V-mz sofia-sans-extra-condensed-mn.TAFN yanone-kaffeesatz-mn.5Daj jura-mn.LJv_ alumni-sans-mn.9QHB alumni-sans-sc-mn.UGCo alumni-sans-pinstripe-mn!I6xw wix-madefor-text-mn.m5Sy wix-madefor-display-mn.zTPY murecho-mn.l6wn martian-mono-mn.hosp bona-nova-mn.kwns bona-nova-sc-mn.XL7p orangerie-mn!B28Q jost-mn.Um70 tuul-one-mn!PgIH alto-sans-mn!TPJm dela-gothic-one-mn.R4Nx gidole-mn!dVJC el-messiri-mn.mnyh plain-one-mn!L8EL selenge-sans-mn!A9yg khuree-one-mn!jfZq train-one-mn.IYT8 reggae-one-mn.PSxy bogd-display-mn!XZGy rubik-mono-one-mn!V1Jz seymour-one-mn!EJ70 udur-one-mn!3cT- pixelify-sans-mn!mlm3 dotgothic16-mn.hjwR poiret-one-mn!M6f3 stick-mn.1wl2 hachi-maru-pop-mn!gOrU yuji-boku-mn.gzpY comforter-brush-mn.rhto bichig-script-mn!51At pattaya-mn!PTIq dogshin-mn!rWKg amatic-sc-mn!m2TP kherlen-slab-mn!1tto bellota-mn.lGce kaisei-decol-mn.JKF7 ulaan-one-mn!3BoU khojim-mn.aag1 kharankhui-mn.qWlf mogoi-mn!oTaU shivnee-mn.NAVR"],
+  ["8e819126a3", "sinistre-mn.iBIA ava-mn!VNJ_ shugam-mn!XriF yomogi-mn.Fdox khurts-mn!ui8M baatar-mn!jENa triod-postnaja-mn.GvmG nariin-mn!9T_t cramaten-mn!i2oh erdene-mn!hMBk wdxl-lubrifont-mn!x0cJ salkhi-mn!m_T3 ineemseg-sans-mn.G6g2 galmuri11-mn.e2Tf galmuri9-mn!ryHg yuji-mai-mn.j7IO yuji-syuku-mn.p8iO zen-antique-mn!zTRp zen-antique-soft-mn!i8YM zen-kurenaido-mn.OWZN klee-one-mn.ECIz neucha-mn!U0xV kiwi-maru-mn.bJiT comforter-mn.TdLM kjv1611-mn.l9RS lisa-la-grande-mn!ZIQ_ crosspath-hand-mn!KleK temdeglel-mn!8ZTj zakhia-mn!mvT0 great-vibes-mn.FSJ_ comic-relief-mn!JPLQ iansui-mn.G9WU bichmel-mn.FSdM zurag-mn!nS4Z tsegen-mn!Q-d- pix-cyrillic-mn!m0qv"],
+  ["bcf7234f04", "selyodka-mn.Kday talst-mn!01kM gran-mn!33pv tovch-mn!cC3q coddy-round-mn!1LiJ shalymenov-block-mn!9SUf banana-brick-mn!My53 boxfont-round-mn!zmLf melotype-mn!TYUp nambli-mn!4tsN barilga-mn!fDlA zen-maru-gothic-mn.UiTV rocknroll-one-mn.lFXs khosgar-mn!byo5 shafarik-mn.NFtV nimgen-mn.HdnM khaan-mn!Sw0v lapidar-ewallee-mn.ouQ7 bedstead-mn.-LVP synthax-mn!IhSR fsd-pixel-mn!btrL bone-pixel-mn!EAVj mondealy-mn!n43n putnik-mn!InYV indiction-mn!9te9 triodion-mn._hmz pochaevsk-mn.YV0k monomakh-mn.ttMA khatan-mn!Lg0P splav-mn!2HQs devter-mn!bx0a kaisei-tokumin-mn.JKF7 hina-mincho-mn!Cdp1 huninn-mn.wphG ur-sans-mn!k8Bz emine-mn!o9b0 allo-mn.mkc5 rampart-one-mn.JTTS alumni-collegiate-mn.OZfY bebas-neue-mn!mfsg"],
+  ["6a350920b7", "mashinka-bambino-mn.NPN5 mashinka-blick-mn.fF-Y mashinka-gs-mn.ZJ83 mashinka-moskva-mn.z3Jc tamga-mn!258- vertograd-mn.MgLd oglavie-mn._XAY cathisma-mn.lKEf fedorovsk-mn.WOHC menaion-mn.V3gV zen-old-mincho-mn!zKIq zen-kaku-gothic-mn.Fvf- kosugi-maru-mn.LqlH biz-udpmincho-mn.s--t uoqmunthenkhung-mn.nAPM sawarabi-gothic-mn!lWsk"],
+  ["cf725d6952", "zuulun-mn.7yEH maruminya-mn!P9VU cubic-11-mn!d7tI catseye-mn!bGvd urgun-mn!uGnv bellota-text-mn.UpAe liter-mn!AZKW nerguii-mn!ZAqN grana-padano-mn!QpOw toirog-mn!kWcC shine-mn!Sr00 nom-mn!cTwu gerel-mn!RrzC oin-mn!LIq8 sudo-mn.SFkr lcd-14-mn!K3ot acathist-mn.Xhae boutique-bitmap-9x9-mn.c3iG boutique-bitmap-7x7-mn.a0EA selyodka-mini-mn!n2xT khuren-mn.430d manan-mn!XCcn clear-sans-mn!Qu0T roundo-mn!oTqm ezarion-mn!VFjw tanugo-mn.8DgG utas-mn.U8Qw go-mn!yuD2 go-mono-mn!tkDj inconsolata-lgc-mn!K4E_ tushaal-mn!tVzw uildver-mn!7k2r permanent-marker-mn!8cG- davalgaa-mn!d9VS poppins-mn!dD6u child-fun-sans-mn.d0Kp libre-caslon-condensed-mn!-4UX newsreader-display-mn!sSOh 512x16-serif-mn!SWT8 libre-caslon-text-mn!cj6H tomyo-mn.7Ntq work-sans-mn.2881 ficus-mn!QHxr involve-mn.J5w2 kobza-mono-mn!KQaT biz-udpgothic-mn.3hM7 kosugi-mn.NIOC besley-mn.qFYt nariin-bichmel-mn.-Wj8 vilnius-mn.0jue voskresensky-mn.Uibk shanweizhouhei-16-mn!IuND elastre-mn!SHFF howl-shattered-grotesque-mn!_AVa pixel-code-mn.4rhh fliege-mono-mn!DDfT domog-mn!TUIK epistle-mn!65KJ kn-maiyuan-mn!TqGK kn-bobohei-mn!vl5W kn-yuanmo-mn!owmL shakhuu-mn!MXaC televiz-mn!TZFE lanze-pike-mn!Q6fN lanze-halberd-mn!r3Kb anticva-mn!gORB nyanblock-mn!oNj_ temdeg-mn!aLt3 sangha-mn!bqnc risha-neo-mn!R02J peace-sans-mn!BEFm architun-mn.Z2tF tsetsgen-mn!W-GS nt-somic-mn!jsaS nooga-mono-mn!A0zH kubet-mono-mn!jA-c photonico-code-mn.RAwK garamonto-code-mn.ffhr funever-sans-display-mn!UQmw"],
+  ["91241a1e88", "k8x12plus-mn!Qw2A pixel-ultima-mn!xL0J flosser-mn!fGZO uvul-mn!_c6K tihana-mn!01lA virilica-mn!6Lbw ring-link-mn!0C7l zen-kaku-stencil-mn.lAJi chancery-cursive-mn!yeOc propensity-mn!VtXb kharail-mn!2A8m yesdugeer-mn!IkPi sansar-mn!Wn3B uzegch-mn!7du_ eight-mile-sans-mn!ob_K patty-console-mn.YgAL lexis-mn!Khjx toli-bichig-mn!0hrL shil-mn.0Acp gan-mn!hjPB shuvuu-mn!Onid khar-shuvuu-mn.HWFn khulan-mn!CjOo namar-mn.TSdt ugalz-mn.ygP- khoyor-utas-mn.HdnM bukh-mn!V5Ce chuluu-mn.0eOx eurofurence-mn!LqAq eurofurence-classic-mn!nGGZ unifur-mn!yAM9 monofur-mn!k7ty ferrite-core-mn!AC-Z cupola-mn!Uu6d kiloji-mn!VKDn spleen-mn!rV9a motoya-maru-mn!zzGk glass-tty-vt220-mn!bFqR 10mal12-lampen-mn!jPwQ 5by7-mn!DeiU baavgai-mn!oS7j fehmarn-belt-mn!XWdx zagvar-mn!FAhP goyol-mn!-9oN khavtan-mn!mU25 surguuli-mn!Wpbn shine-tsag-mn!yXrA khemnel-mn!8wwe lantuu-mn!92nm suuri-mn!9ryo khund-suuri-mn!Qk-I shoo-mn!0lu7 gudamj-mn!UrKX tumur-zam-mn!wYyn guur-mn!6WJE tsever-mn!LkPL uudam-mn!Jd07 subd-mn!0jEX tuulai-mn!k3cN shuudan-mn!kxAG khurd-mn!jCEq nisleg-mn!awOs zavod-mn!RH32 delgets-mn!ded8 zokhiomj-mn!gn6- taivan-mn!6Qw3 elsen-mn!PKkp khuus-mn!KC_O dolgio-mn!tbo_ tenger-mn!xEp_"],
+  ["0890e494b2", "shuurga-mn!2NN8 khavtan-urvuu-mn!Tqvm suuder-mn!jGRV davkhar-mn!9A11 zuzaan-mn!wu44 dugtui-mn!AHcX khairtsag-mn!ZSyv zaag-mn!bPgv khashaa-mn!XF9_ 24-led-mn!htjP 5mal6-lampen-mn!jIOP khos-shugam-mn!vXdq gurvan-shugam-mn!IxvP zuzaan-baruun-mn!XEMN suuri-suuder-mn!L53R odtoi-mn!_7Qe guur-suuder-mn!pe1z guur-khuree-mn!Ge1d khurd-gerel-mn!HMo3 shugaman-mn.IHp2 khashaa-gerel-mn!2JtH khashaa-khuree-mn!wTMR tsagirag-mn!vwg9 bichgiin-mashin-mn!ySdE old-timey-mono-mn.df4w shorlog-mn!97v- kvantuma1451-mn!sHLM lygon-mn!cIqP sansryn-buudal-mn!6OKr elektron-delgets-mn!2aSM jad-mn.Pyeo shud-mn.HyBG yas-mn.QxJv bagvaakhai-mn.W87t zusem-mn.trEe"],
+  ["95d8ec13a1", "ever-mn._dmJ shudnii-oo-mn.t0RB chikher-mn.Yzqm bumbulug-mn.lFHC elegdsen-mn.Kl9G buduun-gar-mn.643K bombon-mn!J4AI cochineal-mn.rwCa zurgan-nom-mn!kNaA ontsog-mn!meFH temtsel-mn!jkxI tulaan-mn!Z_a1 khurim-mn!9yic common-sans-mn!8joJ common-sans-expanded-black-mn!nljY common-sans-condensed-black-mn!8Jgj coval-light-mn.Z7NY coval-black-mn.3kXS ezerovo-mn.ysy2 ezerovo-bold-mn.oz8Z laav-mn!tScN sans-normalcy-mn!pMtP styx-timeless-hairline-mn.Vl1J styx-timeless-round-bold-mn.HpIz impactful-bits-mn.QxLu hibana-mn.CDzR tenuulch-mn!_7Th construction-bold-mn!hjSG construction-light-mn!Fxqq khot-mn!EMrd injener-mn!jbku qalam-badi-mn.eEr1"],
+], first: {
+  "roboto": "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",
+  "google-sans": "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",
+  "open-sans": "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",
+  "inter": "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",
+  "montserrat": "d09GMgABAAAAAAacAA8AAAAAC8wAAAZDAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbg1ocMAZgP1NUQVRIAIEEEQgKiWiIBAE2AiQDVAssAAQgBYJwByAbuwmzERFsHADJ9l6K/yohGzKhmu9J21SN2KYfhXZm/XnCCJ74zj68efYF4xvc3aDSeM9YseMq8ZC/35Nn5t1PtASoCMlBWddYlhtfMqK2qfDNyk2fHz+3aWgbEH9E9Bo0oiXPkzeT233kB3b57zrXGoyOQw11u6lu5IfI8AXkvjtA/wOUUMyAFcCrNbUBdAQOJSodYWLkPeAGubUA6DoxqkJ2KnwdIElAYVBVWBa2WriJ25NywWVYekcF+oCUipbQMRECs4x1pVU2iRePuDFIOXj4+jDowZ8rg54wSoNeBtIYpKMtzBNq0so0nIlV4fHrs3sZwOdoCin9rxDTIk1XT+KvPm9yYY98iQ/e+FiCpI973pe/8AZyPyztb0/Yl4yyat77ncbyR3Vf43vA/Qhz7yq3nfkWJzxyk9RdKqfd8qqGeCf33KlqcbtE60UJr4ea7oHrbKEvEcI0vS6k6iDEjruYZpqBUEw0hbYOIDV0FKmSoEVDo4KrNGiLzYeuppYiQEdgqKsPqkMVezA5zqqJ9uSF/6cu+VVM0SC/z0qGE/r4cRtFqiTwOxmuwKWTR+WvFi1aUZ2pG5RLcRIBOcjfsEglhLbENIll8t2TTEzgL6ZFmX5CMU2FjElMoQPcashYQMd1JCxMC3GhLt4exgxjlaZFRV9SC1myiqWwZXN5uSi8hkWFqBRnaDaVFx+l/g/vkovOO+tY+HchsbR11RdjjcdzrDUjMB2swRziJiM+YRWWAWILoBKQXWAJ0RHkYfLAn10wbjmO+649bNzRtqa0vfvogqIp43E5z+7eOFGUDZUkbLyQVLBJRMfxPCwI2Hgpgd3CM1kBdro1KjGlZVmhjpFkQ8UmG6nxrcbKwiuwyoAqtDysFJevb4W1RFtjLQKQlnCTMEkzx5ePL1WF2C+tF6odlolxlseUHG4lUZ8CW17aVpINvYSiEQpExB3ZgF1IRflPhyUppAJHulX34hKeP1Iqc4Dqs4xb5R4ycyY23hIo2NWNoqW81vsKpuzB9QrLYlXPQWUDaEjZOJFK3ytgi6oyU4eX3Lxchmuq78UTrcFqSwOzJZXKVwNv1Kxs3DrZ0PXcnqz1M/DdmjQF14+x9OFslt79aI5ur3tMr7aFJZirCF0NRelqRNScAPd2Ff2ovR66KpiOVEav8vL0Xh1JS36vLLqPrZDu3YuuOnCZWaRqo21bf+y3uaK5qpYku1XozOZKHVEDzpSorSTA5Z8A5JpD4YYHVzbc53hn5f2Aol3vt29/DUEFj3xqU6yLVqzLi3j6VwG/Km0j9c0bjUNY1jhERypvg+oG41B2qIbUNXCZaS3COGt8U3VeXkITa20Z9izbYoiv5eifzVJTWoWxNHj6APxFVSs6K6OJKeTrKyxZTLO8NmtNq2kmOjHxNr3JsIjMiIuNzYghF8EjvAeV7vQQWiZm2z0Y5FakbROu2jTitXXjX2UPV01L19LSftsP1h2kB0uDQdsNv1bQeEwZ2NnFpm4RrNk3FLc+cfVXqmcjtH1//7pSAG59kf/Cml8jnH3kfJMSqJvOj+BzI7NTZPncgDL/JKrRaKpPS7OqGw1UEjzigDkVnSIyCwcyOX1YNqfvQMvMr8YkIyDLfiTl889CbjzL/rkzLXhqfQpk4XofGdtLzJVj+9BMbxvH9OnL5FPmCoKoJSmiRjGZzZUEUJu/8A179Wf00Fbh/t7D8627+1tPj/cAKpmBOgooqs+mcC6EEeu7CQBqU2M7AO82aPmfyn6IMxC1dNB6OiCrERy2w0MvhgxMQAt5MsK7wSHtq0YrfwEAcOcbbAAAj43TO4JVU5UXcqz6hjdBki+zWXWBJRm86cjkn5ie+aapsyFXeZDupuYEneqCfTZC3PYox+vke27+4FFu8jh1tsRNmUOj3GtBJujmVyhU+LvtOdp2genWqKxUCQkJ8y3X5YDSwUeAMw19dAzt8IdL0Pdp1IR0ifn6ARbc/ss6oNX5Y7lURihbbLLZZotclAHllFZDDICxgObO6m1bBYhgbh8tuKwixwYNVnWaE13Q92CjjZ7Iuc9YC6090KptHKdVciACT5XAZuDczHkN0kYorMyD4AtqgEbSAd41RBjvCtbTa0q9YclwGpik4TapNws0bKBeYIsE",
+  "arimo": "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",
+  "roboto-condensed": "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",
+  "roboto-mono": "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",
+  "oswald": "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",
+  "noto-sans": "d09GMgABAAAAAAawAA8AAAAADCAAAAZYAAID1wAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbhAwcQgZgP1NUQVReAHwRCAqJQIdZATYCJANUCywABCAFgxgHIBsKClHU50kqIsXPhExlg2h5Mkd1tFVfrErHf6a8EJNPy3/gb/Xn3vdqekjLGgENGQbLWli1n9QwfNhZNef+RJmoEkmUyPrhQngpuGpZnn9/Y+f+0QiFSCRQIp2NdQp/c067oRuzpdqa8/U+AH35i7WV0MXiQaIfF7GYKWUxlaz2tbs2n+6hE19C7D/9zQvRy1eUVo9fRJplETHM6IsCAVQAADAm0iNmcxACRDOQkXLc/ZIxf1CRYE67LXY3jK9vEWHc6TVSykz5rLeCQoyfkhOMSXSYRTyAABZANIAwwMMOy0NE259wkolAa4oxvR0ar2/JChQQfp5edf5O3DejHEsSufiRzuj3hr8Vs8MYtP1UgcpoHOZoPCid1pDj23U89ElGufHHddNgfPdOwsxmoYtFcZFZgHw9DR2tCBIAUKgE/KuFwGyrHPoSkwgaAkIALQ0RrGySBjJV9w9ADVqQCS1o1Vt00P9iYYDYKnM2DfC7uQB0iuvTiVFsAI8aFjUis3gQBwD+kNb9uMTfPKeKOf93ELvwAQgAntqrIJ4WIToCYA4BkI1frscCwI7OniDQnWUk6jCteRIJAMY5G/gDIIRTywMQME49AIAAAEOFlYRQtPK285gItOJjsVisEmtEm9gsdot3iV/Fp4bDgAmFUC+6U/zytwh/ZNrrXvOKlzzN/U/WB1/CAjhIqmKEuazM9SxAB0BfkA5IDg0QEEarMuEqAoGgqhOekyqZJUk7R45RraYonSlSnCXpjNJ+UuehxxTfIzj4sOx9dMWo4mJZGFEUjcEMpCeb8MKR8vtlh9oaokNBWSZiTjDH8eZd6iGznZTb7gvFXXbVdaEkPSuQSYVTL8gXX321xe9v9t44jy64QfFtobirQkC7JMqCfPnUXG2KRoGeFPHNDnuEYlcue+q16v38ftn76pOR8iXXAKO+Gd7N6/cDBwOBJd4gHQqF3OKUoRtfvBM/DgYUXygN1/sVQSY9ZFZGMaLYi52Ki4ZlhzJkJ3EqPRDQfy6X7HgoVFZykB5bXjSlgWAwPRTw+ITAqYYCi7y2YEiPN3UTp3ayXESSeg1zlBjSX/vfu0SmhcrwFQGrclkoblQZay1JqbFGdqck90Za6xC5+pGFS767f+6I+buHl8JuCbmXN9nyhkfEUG1DSVZW86L0ngOt21sa0rOzbZmtW1tXN/+Slnqkejfslq6OX8eTfMHyNW+YO2rNyclCX/Tq8f6g/fQ1pxsC6tEXDVWlFk179Ao4jOc/1/UsSZZfk+oSxQahU7OEbWssrvGXcoROoaEqW1pR54Td4vpA/cBlcf2g/oChH3RtSpv4+wvLcu885Rst3bu0tjHjt2evNRXNfvfi3PzPYseqx5rXdZTa0mP668y2qFFbHnKlncd9x4Zr9m1u7E/rNk5ENn03lthvX73MY3c7YxuUbzq8rSoeH7+j476Ou8YhvVlom0j1XP315FXfuCdSbW8Vem7+vXfr73hcyuoxXt4e065PdDjdy5c5VvZF1+tft7bE9BlTtp448+SRE+cE/2rLa8MEDWYcH1iyu6h/aE9x/+K0E4PrW687d3TjmnNGOq5vO7vLXV28WeibEfqKN3uquxo63RUlazWd07pN6w8iVR2u3ruhvrt1fX3d3uFjx87a0r6+vnb3H6lFtrTEnvSK9KQeW1rBxR3tfdqe8qbkloYkZPzg+n7KOrYh5YsoV5vGZXX+uT5lbMoKpIIBpIFJCyACzArAWggrGG9vAsAuoC38M09gFwBwKb+KmvDvPMkBlPFjpnEiCAALod2On+sXGat/0wnClwDw3m/mCwD4RD9dDYRNwXZACwYA1j2LbcJ8AODJMYrPNZddWEgiQCrauBTgYtjpQdh5EWTuBHg57LwYdvoO+TQFI4VJ9D0yhPloEwyo4QUo41JyoB+o6yHAXBkEyQQEuhHRWS57BgnAg8AUM3hQYlDqeSkCVH9TBDlaqpYaE6uOG22ud94+XaNU5qvgc3mYrVC+QoXiDelMUtIjxVJznx+pGiD63L9BhXlShZItPWk/limN5cmzgu9D9+ZKj1sq1rc+93kcqQQr9a0lMV+ia4UCIaEud0tzRMo+rWkAWavYxkUtEitzJgXaqFavlkivcdP1RF+OCkqr6Wo9eDpjUmSNhSbDemnPkl4LVIUvVwg=",
+  "nunito": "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",
+  "raleway": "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",
+  "nunito-sans": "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",
+  "manrope": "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",
+  "roboto-slab": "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",
+  "rubik": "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",
+} };
+</script>
+<!-- /previews -->
 <script>
 "use strict";
 
@@ -2157,7 +2220,6 @@ async function copyText(text, msg) {
 // Same slug rule as tools/build_pages.mjs, so /font/<slug>/, /mogul/<slug>/ and ?font=<slug> agree.
 const slugOf = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 // previews/s/ (tools/make_small_previews.py): ~2 KB per font, only the letters of PRESETS.sentence
-for (const e of LIB) e.sm = e.preview === "gf" ? `previews/s/g/${slugOf(e.family)}.woff2` : e.pv ? e.pv.replace("previews/", "previews/s/") : null;
 // Change one ?param in the address bar without reloading; the other params and the hash stay.
 function setParam(name, value) {
   const u = new URL(location.href);
@@ -2654,109 +2716,194 @@ function buildLocalCard(f) {
   return el;
 }
 
-// Library cards draw their text only when they come near the screen, so opening the library costs a few
-// tiny files instead of every font on the page.
-const near = new Set();
+// ---------- previews ----------
+// Every library font comes in three sizes (tools/make_small_previews.py):
+//   tiny  only the letters of the default sentence. The first cards' are written into this page, the rest sit in ~20 packs
+//         fetched in the background, so a moment after the page opens every font is on the device.
+//   mid   the whole Mongolian alphabet, Latin, digits and everyday signs, one file per font: for your own text and the
+//         details view. Fetched ahead for the cards on screen, so typing doesn't wait for anything.
+//   full  rare letters and every weight: previews/NAME.woff2 or Google Fonts' own files, only when something needs them.
+// Fonts are registered from bytes that are already here, so a text never shows in a fallback font first.
+const near = new Set();   // cards on or close to the screen
 const io = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
     if (isIntersecting) { near.add(target); drawCard(target); } else near.delete(target);
   }
+  lookAhead();
+  clearTimeout(restT);
+  restT = setTimeout(warmScreen, 600);
 }, { rootMargin: "700px 0px" });
+let restT = 0;
+// Data saver or a very slow line: nothing is fetched before it is needed
+const lean = () => { const c = navigator.connection; return !!c && (c.saveData || /2g/.test(c.effectiveType || "")); };
 
-// Google Fonts previews: one stylesheet request per 8 families, and only the letters the sample text
-// needs (text=...), which is ~9 KB per family instead of ~80 KB. New letters are added later, per family.
-const gfChars = new Set();   // letters the previews cover so far
-const gfLoaded = [];         // families that already asked for fonts
-const gfQueue = [];
-let gfTimer = 0;
-const gfCssPromise = e => e.cssP || (e.cssP = new Promise(res => { e.cssRes = res; }));
-function gfSingle(e) {      // fallback: the whole family, if the subset request fails
-  const l = document.createElement("link");
-  l.rel = "stylesheet";
-  l.href = "https://fonts.googleapis.com/css2?family=" + e.q + "&display=swap";
-  l.onload = l.onerror = () => e.cssRes();
-  document.head.append(l);
-}
-function gfRequest(entries, text, first) {
-  const per = text.length > 60 ? 4 : 8;
-  for (let i = 0; i < entries.length; i += per) {
-    const batch = entries.slice(i, i + per);
-    const l = document.createElement("link");
-    l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?" + batch.map(e => "family=" + e.q).join("&") + "&text=" + encodeURIComponent(text) + "&display=swap";
-    l.onload = () => batch.forEach(e => e.cssRes());
-    l.onerror = () => { if (first) batch.forEach(gfSingle); };   // one bad family shouldn't sink the batch
-    document.head.append(l);
+const TINY = new Set(PRESETS.sentence), MID = new Set(PREVIEWS.letters);
+const inside = (set, text) => { for (const ch of text) if (!set.has(ch) && ch.trim()) return false; return true; };
+const levelOf = text => inside(TINY, text) ? 0 : inside(MID, text) ? 1 : 2;
+const packs = PREVIEWS.packs.map(([id]) => ({ url: `/previews/p/${id}.bin`, p: null, tries: 0 }));
+const tinyBytes = new Map(Object.entries(PREVIEWS.first));   // slug → font file (base64 for those in the page), until it is used
+{
+  const at = new Map();
+  PREVIEWS.packs.forEach(([, list], pack) => { for (const x of list.split(" ")) { const [, slug, own, v] = /^([a-z0-9-]+)([.!])(.+)$/.exec(x); at.set(slug, { pack, own: own === "!", v }); } });
+  for (const e of LIB) {
+    if (e.preview !== "gf" && e.preview !== "url") continue;
+    const slug = slugOf(e.family), a = at.get(slug) || {};
+    e.tiny = { css: "t-" + slug, slug, pack: a.pack, ok: false, p: null, bad: a.pack === undefined };
+    e.mid = { css: "m-" + slug, url: (a.own ? "/" + e.pv : `/previews/m/${slug}.woff2`) + "?v=" + a.v, ok: false, p: null, bad: a.pack === undefined };
   }
 }
-function gfNeed(text) {   // make sure the previews can draw these letters
-  const fresh = [...new Set(text + " ")].filter(ch => !gfChars.has(ch) && !/[\u0000-\u001f]/.test(ch));
-  if (!fresh.length) return;
-  for (const ch of fresh) gfChars.add(ch);
-  if (gfLoaded.length) gfRequest(gfLoaded.slice(), fresh.join(""), false);
+// The version is part of the name, so a copy the browser has is never asked about again
+const fileBytes = (url, soon) => fetch(url, { cache: "force-cache", priority: soon ? "high" : "low" })
+  .then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status + " " + url)));
+// Give the bytes a font name. Chrome and Safari read them on the spot (→ null), others say when they are done.
+function register(r, bytes) {
+  const f = new FontFace(r.css, bytes);
+  document.fonts.add(f);
+  if (f.status === "loaded") { r.ok = true; return null; }
+  return f.loaded.then(() => { r.ok = true; });
 }
-const GF_LETTERS = PRESETS.full + "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";   // asked for at once, so typing doesn't
-function flushGf() {                                                                          // send a request per new letter
-  gfTimer = 0;
-  const entries = gfQueue.splice(0);
-  gfLoaded.push(...entries);
-  gfRequest(entries, [...gfChars].join(""), true);
+const failed = r => () => { r.p = null; r.bad = true; setTimeout(() => { r.bad = false; }, 15000); };   // then it may be tried again
+function fetchPack(i, soon) {
+  const k = packs[i];
+  return k.p || (k.tries++, k.p = fileBytes(k.url, soon).then(buf => {
+    const n = new DataView(buf).getUint32(4, true);
+    let at = 8 + n;
+    for (const [slug, size] of JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, n)))) { tinyBytes.set(slug, new Uint8Array(buf, at, size)); at += size; }
+  }).catch(err => { k.p = null; throw err; }));
 }
-function loadLibFont(e) {
-  if (e.loaded) return;
-  e.loaded = true;
-  if (e.preview !== "gf") return;
-  gfCssPromise(e);
-  gfNeed(GF_LETTERS + sampleText());
-  gfQueue.push(e);
-  if (!gfTimer) gfTimer = setTimeout(flushGf, 30);
+// r.ok: can be drawn now. r.p: a promise that ends when it can, or when it turned out r.bad.
+function tiny(e, soon) {
+  const r = e.tiny;
+  if (r.ok || r.p || r.bad) return r;
+  const use = () => {
+    let b = tinyBytes.get(r.slug);
+    if (!b) throw new Error("not in its pack: " + r.slug);
+    tinyBytes.delete(r.slug);
+    if (typeof b === "string") b = Uint8Array.from(atob(b), c => c.charCodeAt(0));
+    return register(r, b);
+  };
+  r.p = tinyBytes.has(r.slug) ? use() : fetchPack(r.pack, soon).then(use);
+  if (r.p) r.p = r.p.catch(failed(r));
+  return r;
+}
+function mid(e, soon) {
+  const r = e.mid;
+  if (!r.ok && !r.p && !r.bad) r.p = fileBytes(r.url, soon).then(b => register(r, b)).catch(failed(r));
+  return r;
 }
 
-const SMALL = new Set(PRESETS.sentence);
-const isSmall = text => { for (const ch of text) if (!SMALL.has(ch)) return false; return true; };
-const smallCss = e => e.smallCss || (e.smallCss = addFace(`url(${cssStr(e.sm)}) format("woff2")`));
+// Rare letters of a Google font (or all of them, if our own file didn't come): one stylesheet per 8 families with only
+// the letters needed (text=...)
+const gfChars = new Set(), gfFamilies = [], gfQueue = [];
+let gfTimer = 0, gfMore = Promise.resolve();
+function gfRequest(entries, chars) {
+  const all = [];
+  for (let i = 0; i < entries.length; i += 8) {
+    const batch = entries.slice(i, i + 8), l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?" + batch.map(e => "family=" + e.q).join("&") + "&text=" + encodeURIComponent([...chars].join("")) + "&display=swap";
+    all.push(new Promise(res => { l.onload = l.onerror = () => { batch.forEach(e => e.cssRes()); res(); }; }));
+    document.head.append(l);
+  }
+  return Promise.all(all);
+}
+function gfNeed(e, text) {   // → a promise: the stylesheet with these letters is here
+  const fresh = [...new Set(text)].filter(ch => !gfChars.has(ch) && !MID.has(ch) && ch.trim());
+  for (const ch of fresh) gfChars.add(ch);
+  if (fresh.length && gfFamilies.length) gfMore = gfRequest(gfFamilies.slice(), fresh);   // families that came before need the new letters too
+  if (e.cssP) return e.cssP.then(() => gfMore);
+  gfQueue.push(e);
+  if (!gfTimer) gfTimer = setTimeout(() => {
+    gfTimer = 0;
+    const all = gfQueue.splice(0);
+    gfFamilies.push(...all);
+    gfRequest(all, all.every(x => x.mid.ok) ? gfChars : new Set([...MID, ...gfChars]));
+  }, 30);
+  return e.cssP = new Promise(res => { e.cssRes = res; });
+}
 function fullCss(e) {
   if (e.preview === "gf") return cssStr(e.family);
   if (!e.alias) {
     const w = e.axes.find(a => a.tag === "wght");
-    e.alias = addFace(e.pv ? `url(${cssStr(e.pv)}) format("woff2")` : `url(${cssStr(e.ttf)}) format("truetype")`, "font-display:swap;" + (w ? `font-weight:${w.min} ${w.max}` : ""));
+    e.alias = addFace(`url(${cssStr("/" + e.pv)}) format("woff2")`, "font-display:swap;" + (w ? `font-weight:${w.min} ${w.max}` : ""));
   }
   return e.alias;
 }
-// { css, has } for a library font: the tiny file when it covers the text, the full preview otherwise.
-// Without a text (the details view): the full one, with the tiny one showing until it has arrived.
-function libSpec(e, text) {
+// → null when the full preview can draw this text, else a promise that also ends on failure or after a few seconds,
+// so the text is never hidden for good
+function full(e, text) {
+  if (e.fullFor === text) return null;
+  const css = fullCss(e), p = (e.preview === "gf" ? gfNeed(e, text) : Promise.resolve()).then(() => document.fonts.load(`48px ${css}`, text));
+  return Promise.race([p.catch(() => {}), new Promise(r => setTimeout(r, 6000))]).then(() => { e.fullFor = text; });
+}
+// What a library font needs to show this text: { css, has, p }. p: null when it can be drawn now, else "ask again after this".
+function specFont(e, text, soon = true) {
   const has = cp => cp !== 0x20AE || e.tug;
-  if (e.preview === "local") return hasLocalFont(e.family) ? { css: cssStr(e.family), has } : { css: null, naText: t("notInstalledPreview") };
-  if (!e.preview) return { css: null };
-  if (text === undefined) return { css: e.sm ? `${fullCss(e)}, ${smallCss(e)}` : fullCss(e), has };
-  return { css: e.sm && isSmall(text) ? smallCss(e) : fullCss(e), has };
+  if (e.preview === "local") return hasLocalFont(e.family) ? { css: cssStr(e.family), has, p: null } : { css: null, naText: t("notInstalledPreview"), p: null };
+  if (!e.preview) return { css: null, p: null };
+  const level = levelOf(text), r = level ? mid(e, soon) : tiny(e, soon);
+  if (r.p && !r.ok) return { p: r.p };
+  if (r.ok && level < 2) return { css: r.css, has, p: null };
+  return { css: (r.ok ? r.css + ", " : "") + fullCss(e), has, p: full(e, text) };
 }
-// Downloads the font a card needs for this text. Null when it is here already; otherwise a promise that also
-// ends on failure or after a few seconds, so the text is never hidden for good.
-function cardFont(e, text) {
-  if (e.preview !== "gf" && e.preview !== "url") return null;
-  const key = e.sm && isSmall(text) ? "smallP" : "fullP";
-  if (e[key] === true) { if (key === "fullP" && e.preview === "gf") gfNeed(text); return null; }
-  if (!e[key]) {
-    let p;
-    if (key === "fullP" && e.preview === "gf") {
-      loadLibFont(e);
-      p = gfCssPromise(e).then(() => document.fonts.load(`48px ${fullCss(e)}`, text));
-    } else p = document.fonts.load(`48px ${key === "smallP" ? smallCss(e) : fullCss(e)}`, text);
-    e[key] = Promise.race([p.catch(() => {}), new Promise(r => setTimeout(r, 6000))]).then(() => { e[key] = true; });
-  }
-  return e[key];
-}
+// Draws a card's text as soon as its font is here. A card that already shows something keeps it until then (up to 250 ms);
+// a new one stays empty, with two soft bars if it takes longer.
 function drawCard(el) {
   const { kind, e } = cardRef.get(el) || {}, text = sampleText();
   if (kind !== "lib" || el.drawn === text) return;
   el.drawn = text;
-  const spec = $(".spec", el), p = cardFont(e, text);
-  fillSpec(spec, libSpec(e, text), text);
-  spec.classList.toggle("pending", !!p);
-  if (p) p.then(() => { if (el.drawn === text) spec.classList.remove("pending"); });
+  const spec = $(".spec", el), go = () => {
+    if (el.drawn !== text) return true;
+    const f = specFont(e, text);
+    if (f.p) { f.p.then(go); return false; }
+    fillSpec(spec, f, text);
+    spec.classList.remove("pending");
+    el.shown = true;
+    return true;
+  };
+  if (go()) return;
+  const wait = () => { if (el.drawn === text && !(el.shown && spec.textContent === text)) spec.classList.add("pending"); };
+  if (el.shown) setTimeout(wait, 250); else wait();
 }
+
+// ----- ahead of time -----
+let order = [], orderAt = null, lastAt = -1, started = false, onWay = 0;
+// Called by render() with the library entries in the order now shown
+function warmFonts(list) {
+  if (list === order) return;
+  order = list; orderAt = null; lastAt = -1;
+  if (started) background();
+}
+// Every pack, a few at a time so a click never queues behind them, those of the list on screen first
+function background() {
+  if (lean()) return;
+  while (onWay < 4) {
+    const open = i => i !== undefined && !packs[i].p && packs[i].tries < 3, e = order.find(x => x.tiny && open(x.tiny.pack));
+    const i = e ? e.tiny.pack : packs.findIndex((k, n) => open(n));
+    if (i < 0) break;
+    onWay++;
+    fetchPack(i).catch(() => {}).then(() => { onWay--; background(); });
+  }
+  if (!onWay && packs.every(k => k.p)) navigator.serviceWorker?.controller?.postMessage("keep-packs");   // for the next visit
+}
+const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+const warmCard = (el, soon) => { const r = cardRef.get(el); if (r && r.kind === "lib" && r.e.mid) mid(r.e, soon); };
+// The reader has stopped here: get the cards on screen ready for typing and for a click
+function warmScreen() { if (started && !lean()) for (const el of near) if (onScreen(el)) warmCard(el, false); }
+function warmNear() { for (const el of near) warmCard(el, true); }   // somebody reaches for the text box
+// With your own text on the cards, the next screens' fonts are fetched before they scroll in
+function lookAhead() {
+  if (!started || !order.length || lean() || !levelOf(sampleText())) return;
+  orderAt ||= new Map(order.map((e, i) => [e, i]));
+  let lo = Infinity, hi = -1;
+  for (const el of near) { const i = orderAt.get((cardRef.get(el) || {}).e); if (i !== undefined) { lo = Math.min(lo, i); hi = Math.max(hi, i); } }
+  if (hi < 0) return;
+  const step = hi >= lastAt ? 1 : -1, from = step > 0 ? hi : lo;
+  lastAt = hi;
+  for (let k = 1; k <= 40; k++) { const e = order[from + k * step]; if (e && e.mid) mid(e, false); }
+}
+// The background work starts after the first cards are on screen
+requestAnimationFrame(() => setTimeout(() => { started = true; background(); restT = setTimeout(warmScreen, 150); }, 0));
 
 function buildLibCard(e) {
   if (e.kind === "paid") {
@@ -3025,6 +3172,7 @@ function refreshSpecs() {
   const text = sampleText();
   for (const f of state.families) if (f.el) fillSpec($(".spec", f.el), f, text);
   for (const el of near) drawCard(el);   // the other cards follow when they come near the screen
+  lookAhead();
   if (MOGUL.rows) for (const r of MOGUL.rows) if (r.el && r.local) fillSpec($(".spec", r.el), { css: cssStr("Mogul " + r[0]) }, text);
   if ($("#detail").open && cur) {
     fillSpec($("#dSpec"), cur, text);
@@ -3087,7 +3235,7 @@ function gfDetailQuery(e) {
 function detailFontCss(e) {
   if (e.detailCss) return e.detailCss;
   const alias = "mnffd" + (++aliasN);
-  e.detailCss = `${alias}, ${cssStr(e.family)}, ${smallCss(e)}`;   // the tiny file shows until the family has arrived
+  e.detailCss = `${alias}, ${e.mid.css}, ${e.tiny.css}`;   // our own files show until the family has arrived
   fetch("https://fonts.googleapis.com/css2?family=" + gfDetailQuery(e) + "&display=swap")
     .then(r => r.ok ? r.text() : Promise.reject(new Error("HTTP " + r.status)))
     .then(css => {
@@ -3096,9 +3244,30 @@ function detailFontCss(e) {
       s.textContent = css.replace(/font-family:\s*'[^']*'/g, `font-family: '${alias}'`);
       document.head.append(s);
     })
-    .catch(() => loadLibFont(e));
+    .catch(() => { e.detailCss = null; });   // no connection to Google: our files stay, and the next opening tries again
   return e.detailCss;
 }
+
+// The details view has letters the card didn't: keep them unseen for the moment our file needs, instead of showing another font
+function detailFonts(e) {
+  tiny(e, true);
+  const m = mid(e, true), box = $("#dAbc");
+  if (m.ok || !m.p) return;
+  const show = () => box.classList.remove("wait");
+  box.classList.add("wait");
+  m.p.then(show);
+  setTimeout(show, 1500);
+}
+// A pointer resting on a card is about to open it
+let aimT = 0;
+const aim = (ev, wait) => {
+  const el = ev.target.closest(".card"), c = el && cardRef.get(el);
+  clearTimeout(aimT);
+  if (!c || c.kind !== "lib" || !c.e.mid || c.e.kind === "paid") return;
+  aimT = setTimeout(() => { mid(c.e, true); if (lean()) return; if (c.e.preview === "gf") detailFontCss(c.e); else if (c.e.axes.length) full(c.e, sampleText()); }, wait);
+};
+$("#grid").addEventListener("pointerover", ev => { if (ev.pointerType === "mouse") aim(ev, 90); });
+$("#grid").addEventListener("pointerdown", ev => aim(ev, 0));
 
 function openLibDetail(e) {
   // Fonts we can only preview from this computer: show the real installed copy if we have it.
@@ -3111,11 +3280,13 @@ function openLibDetail(e) {
     css = detailFontCss(e);
     styles = e.styles.map(s => [+s.replace("i", ""), s.endsWith("i")]);
   } else {
-    css = libSpec(e).css;
+    // every weight comes from the full preview; a font with one style only needs that for rare letters
+    css = e.preview === "local" ? specFont(e, "").css : (e.axes.length ? [fullCss(e), e.mid.css, e.tiny.css] : [e.mid.css, e.tiny.css, fullCss(e)]).join(", ");
     const w = e.axes.find(a => a.tag === "wght");
     styles = w ? [100, 200, 300, 400, 500, 600, 700, 800, 900].filter(x => x >= w.min && x <= w.max).map(x => [x, false])
       : e.preview === "url" ? [[400, false]] : [[400, false], [400, true], [700, false], [700, true]];
   }
+  if (e.mid) detailFonts(e);
   openDetail({
     name: e.family, source: "lib", status: "mn", missing: [], has, css, tugrik: e.tug, bichig: false,
     axes: e.axes.filter(a => a.max > a.min),
@@ -3363,13 +3534,12 @@ const sampleIn = $("#sample");
 sampleIn.value = state.sample;
 markPangram();
 let sampleT = 0;
-sampleIn.addEventListener("focus", () => { for (const el of near) { const r = cardRef.get(el); if (r?.kind === "lib") cardFont(r.e, GF_LETTERS); } });
+for (const el of [sampleIn, $(".presets")]) for (const ev of ["pointerenter", "pointerdown", "focusin"]) el.addEventListener(ev, warmNear);
 sampleIn.addEventListener("input", () => {
   state.sample = sampleIn.value;
   markPangram();
   store.set("sample", state.sample);
-  clearTimeout(sampleT);
-  sampleT = setTimeout(refreshSpecs, 90);
+  if (!sampleT) sampleT = requestAnimationFrame(() => { sampleT = 0; refreshSpecs(); });   // the fonts are here already: show every key press
 });
 // ?t=<text>: a link that opens MonFont with your own sample text
 const cleanSample = s => [...String(s).replace(/[\u0000-\u001f\u007f-\u009f]/g, "").trim()].slice(0, 200).join("");
