@@ -125,8 +125,8 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 .tab b { font-weight: 500; margin-left: 6px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
 .tab .star-ic { color: var(--star); margin-right: 4px; }
-.stick { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 97%, transparent); border-block: 1px solid transparent; border-top-color: var(--line); transition: border-color .15s; }
-.stick.stuck { border-top-color: transparent; border-bottom-color: var(--line-2); }
+.stick { position: sticky; top: 0; z-index: 5; border-block: 1px solid transparent; border-top-color: var(--line); transition: border-color .15s; }
+.stick.stuck { background: var(--bg); border-top-color: transparent; border-bottom-color: var(--line-2); }
 .stick-row { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr) auto; gap: 10px 12px; align-items: center; padding-block: 10px; }
 .tb-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .search-box { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -407,15 +407,19 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60; max-width: calc(100vw - 32px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+@media (max-width: 920px) {
+  .nav { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
+  .top-actions { order: 2; }
+  .tabs { order: 3; flex: 1 1 100%; margin-inline: -14px; }
+  .tab { height: 46px; }
+}
 @media (max-width: 1180px) {
   .stick-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tools { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .wrap { padding-inline: 16px; }
-  .nav { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
-  .top-actions { order: 2; }
-  .tabs { order: 3; flex: 1 1 calc(100% + 32px); margin-inline: -16px; padding-inline: 8px; border-bottom: 1px solid var(--line); }
+  .tabs { flex: 1 1 calc(100% + 32px); margin-inline: -16px; padding-inline: 8px; border-bottom: 1px solid var(--line); }
   .tab { height: 44px; margin-bottom: 0; }
   /* Only the search box sticks: the wrappers step aside, so it belongs to the page itself */
   .stick, .stick-row { display: contents; }
@@ -3319,7 +3323,9 @@ function setQuery(text) {
 }
 // Results start at the top of the list, also when the search or a filter is used from far down the page
 function toListTop() {
-  const y = $("#controls").offsetTop;
+  if (deck.y < 60) return;
+  const bar = innerWidth > 640 ? stick.offsetHeight : $(".search-box").offsetHeight;
+  const y = (innerWidth > 640 ? $("#controls") : $(".lh-text")).getBoundingClientRect().top + scrollY - bar - (innerWidth > 640 ? 6 : 14);   // on phones the count comes first, the filters are a small pull away
   if (scrollY > y) { window.scrollTo(0, y); deck.y = y; }
 }
 // Back, Forward or a hand-edited address
@@ -3360,7 +3366,7 @@ function localVisible(f, ignore) {
 // at its full length at once and a card is simply placed in its row: nothing moves, and the scrollbar is right from the start.
 const GAP = 14, CARD_W = 340, AHEAD = 1000;   // AHEAD: how far above and below the screen cards are kept, in px
 // The first width is worked out, so the very first cards don't wait for a layout; the ResizeObserver corrects it if needed.
-const deck = { secs: [], w: Math.min(1480, VIEW.w - (PHONE ? 0 : 15)) - (VIEW.w <= 640 ? 32 : 48), top: 270, y: 0, vh: VIEW.h, raf: 0, began: false, quick: false, fits: true };
+const deck = { secs: [], w: Math.min(1480, VIEW.w - (PHONE ? 0 : 15)) - (VIEW.w <= 640 ? 32 : 48), top: 270, y: 0, vh: VIEW.h, raf: 0, began: false, quick: false, fits: true, lines: 2 };
 // Lines the sample text takes in an average font, from average letter widths, so nothing has to be measured. 4 = too long for a card.
 const letterW = ch => /[ .,:;!|'iljіІIftr]/.test(ch) ? .3 : /[жмшщюфыМШЩЖЮФЫmwMW@%№—]/.test(ch) ? .82 : /\d/.test(ch) ? .56 : ch !== ch.toLowerCase() ? .7 : .555;
 function specLines(inner) {
@@ -3376,9 +3382,14 @@ function specLines(inner) {
 }
 // A wide font that would lose the end of a text the others show in full is drawn a little smaller. This runs
 // right before the browser paints, so the text never visibly changes size.
-const FIT = [1, .88, .77, .67], fitting = new Set();
+const FIT = [1, .88, .75, .66], fitting = new Set();
 let fitT = 0;
-const setFit = (el, i) => { if ((el.fit || 0) !== i) { el.fit = i; el.style.fontSize = i ? `calc(var(--spec-size) * ${FIT[i]})` : ""; } };
+function setFit(el, i) {
+  if ((el.fit || 0) === i) return;
+  el.fit = i;
+  el.style.fontSize = i ? `calc(var(--spec-size) * ${FIT[i]})` : "";
+  el.style.webkitLineClamp = i ? Math.floor(deck.lines / FIT[i] + .02) : "";   // smaller text has room for another line
+}
 function fitSpecs() {
   fitT = 0;
   let list = [...fitting].filter(el => el.isConnected && !el.classList.contains("pending") && !el.classList.contains("na") && !el.classList.contains("text"));
@@ -3386,7 +3397,7 @@ function fitSpecs() {
   for (const el of list) setFit(el, 0);
   if (!deck.fits) return;
   for (let i = 1; i < FIT.length && list.length; i++) {
-    list = list.filter(el => el.scrollHeight > el.clientHeight + state.size * .6);
+    list = list.filter(el => el.scrollHeight > el.clientHeight + state.size * FIT[i - 1] * .3);
     for (const el of list) setFit(el, i);
   }
 }
@@ -3434,6 +3445,7 @@ function layoutDeck() {
     if (s.h === "spec") {
       const need = specLines(inner), lines = Math.max(s.one || state.size > 80 ? 1 : 2, Math.min(3, need));
       deck.fits = need < 4;
+      deck.lines = lines;
       rowH = 118 + Math.ceil(lines * state.size * 1.18);
       if (s.box.lines !== lines) s.box.style.setProperty("--lines", s.box.lines = lines);
     }
@@ -4091,15 +4103,14 @@ sizeIn.addEventListener("input", () => {
 });
 sizeIn.addEventListener("change", () => store.set("size", state.size));
 
-// Another sample text can need more or fewer lines. Runs after refreshSpecs, which waits 90 ms while you type.
+// Another sample text can need more or fewer lines: at the next frame, and once more after refreshSpecs, which may wait a moment
 let linesT = 0;
-const newText = () => {
-  clearTimeout(linesT);
-  linesT = setTimeout(() => {
-    for (const s of deck.secs) for (const el of s.live.values()) if (el.drawn !== undefined && (cardRef.get(el) || {}).kind !== "lib") el.drawn = sampleText();
-    relayoutDeck();
-  }, 100);
+const newLines = () => {
+  const text = sampleText();
+  for (const s of deck.secs) for (const el of s.live.values()) if (el.drawn !== undefined && cardRef.get(el)?.kind !== "lib" && $(".spec", el)?.textContent === text) el.drawn = text;
+  relayoutDeck();
 };
+const newText = () => { requestAnimationFrame(newLines); clearTimeout(linesT); linesT = setTimeout(newLines, 100); };
 sampleIn.addEventListener("input", newText);
 $(".presets").addEventListener("click", newText);
 new ResizeObserver(([r]) => { const w = r.contentRect.width; if (Math.abs(w - deck.w) > .5 && w) { deck.w = w; relayoutDeck(); } }).observe(grid);
