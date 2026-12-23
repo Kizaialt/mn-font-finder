@@ -6353,8 +6353,8 @@
    "styles": null,
    "q": null,
    "url": "https://github.com/liberationfonts/liberation-fonts",
-   "pv": null,
-   "preview": "local",
+   "pv": "previews/LiberationSans.woff2",
+   "preview": "url",
    "basedOn": null,
    "zip": null,
    "ttf": null
@@ -6371,8 +6371,8 @@
    "styles": null,
    "q": null,
    "url": "https://github.com/liberationfonts/liberation-fonts",
-   "pv": null,
-   "preview": "local",
+   "pv": "previews/LiberationSerif.woff2",
+   "preview": "url",
    "basedOn": null,
    "zip": null,
    "ttf": null
@@ -6389,8 +6389,8 @@
    "styles": null,
    "q": null,
    "url": "https://github.com/liberationfonts/liberation-fonts",
-   "pv": null,
-   "preview": "local",
+   "pv": "previews/LiberationMono.woff2",
+   "preview": "url",
    "basedOn": null,
    "zip": null,
    "ttf": null
