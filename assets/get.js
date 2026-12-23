@@ -16,19 +16,36 @@
   const phone = matchMedia("(pointer: coarse)").matches;
   const fileName = s => s.trim().replace(/[^\p{L}\p{N}.-]+/gu, "_");
 
+  // Some networks cut a connection to the file server at random. A cut download starts again, up to four times,
+  // before the link gives up. An address that does not exist is not asked for again.
+  const WAIT = [300, 800, 1800, 3500];
+  async function again(job) {
+    for (let k = 0; ; k++) {
+      try { return await job(); }
+      catch (e) {
+        if (e.final || k === WAIT.length || navigator.onLine === false) throw e;
+        await new Promise(done => setTimeout(done, WAIT[k]));
+      }
+    }
+  }
+  function must(r) {
+    if (r.ok) return r;
+    throw Object.assign(new Error("HTTP " + r.status), { final: r.status < 500 && r.status !== 429 });
+  }
+
   const cache = new Map();
   function info(slug) {
     if (!cache.has(slug)) {
-      const p = fetch(`/data/get/${slug}.json`).then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)));
+      const p = again(async () => must(await fetch(`/data/get/${slug}.json`)).json());
       p.catch(() => cache.delete(slug));
       cache.set(slug, p);
     }
     return cache.get(slug);
   }
 
-  async function read(url, tick) {
-    const r = await fetch(url, { referrerPolicy: "no-referrer" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
+  const read = (url, tick) => again(() => readOnce(url, tick));
+  async function readOnce(url, tick) {
+    const r = must(await fetch(url, { referrerPolicy: "no-referrer" }));
     const total = +r.headers.get("content-length") || 0, reader = r.body.getReader(), parts = [];
     let got = 0;
     for (;;) {
