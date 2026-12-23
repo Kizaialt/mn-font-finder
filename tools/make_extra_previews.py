@@ -279,6 +279,8 @@ SOURCES = {
     "VotoSerifGXCondensed": ("https://raw.githubusercontent.com/twardoch/varfonts-ofl/HEAD/VotoSerifGX-OFL/Sources/02-wdth-extrapol/master_ttf_interpolatable/VotoSerifGX-CondensedDisplay.ttf", None, None),
     "BuenaMono": ("https://raw.githubusercontent.com/buenagames/buena-mono/HEAD/fonts/variable/BuenaMono-VF.ttf", None, None),
     "GroefSans": ("https://raw.githubusercontent.com/jtorhoff/groef-sans/HEAD/fonts/ttf/GroefSans-Regular.ttf", None, None),
+    "Mona10x12": ("https://github.com/MonadABXY/mona-font/releases/download/2026.10.09/MonaFont-ttf.zip", "Mona/01 Main/Mona10x12.ttf", None),
+    "Mona8x12": ("https://github.com/MonadABXY/mona-font/releases/download/2026.10.09/MonaFont-ttf.zip", "Mona/01 Main/Mona8x12.ttf", None),
     "HussarPrint": ("https://fontlibrary.org/assets/downloads/hussar-print/1364bc7ab675e9d6cfc0afc73b3fec0e/hussar-print.zip", "HussarPrintA.otf", None),
     "HussarSzturm": ("https://fontlibrary.org/assets/downloads/hussar-szturm/821e82c526a0dac7c3686c461054fb14/hussar-szturm.zip", "HussarSzturm.otf", None),
     "Sztylet": ("https://fontlibrary.org/assets/downloads/sztylet/038189c773c5df0967987ddcb0fa2fc8/sztylet.zip", "SztyletBd.otf", None),

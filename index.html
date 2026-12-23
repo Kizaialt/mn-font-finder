@@ -1285,6 +1285,8 @@ const EXTRA_FREE = [
   ["Voto Serif GX Condensed", "R", 1, "OFL", "https://github.com/twardoch/varfonts-ofl", "VotoSerifGXCondensed", "Monotype, Adam Twardoch"],
   ["Buena Mono", "M", 1, "OFL", "https://github.com/buenagames/buena-mono", "BuenaMono", "Buena"],
   ["Groef Sans", "S", 0, "OFL", "https://github.com/jtorhoff/groef-sans", "GroefSans", "Koto, Dylan Young, jtorhoff"],
+  ["Mona 10x12", "D", 1, "OFL", "https://github.com/MonadABXY/mona-font", "Mona10x12", "Monad ABXY"],
+  ["Mona 8x12", "D", 1, "OFL", "https://github.com/MonadABXY/mona-font", "Mona8x12", "Monad ABXY"],
   ["Hussar Print", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-print", "HussarPrint", "Cannot Into Space Fonts"],
   ["Hussar Szturm", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-szturm", "HussarSzturm", "Cannot Into Space Fonts"],
   ["Sztylet", "D", 0, "OFL", "https://fontlibrary.org/en/font/sztylet", "Sztylet", "Cannot Into Space Fonts, PlusOne Fonts"],
@@ -1346,7 +1348,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/2185d85b007254b1ef2f8236f7d20e241c057160/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/73ed362937c795661b59efce6ddeb5bc8585e0dc/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Where support goes. Leave empty to hide the "Support" link.
 const DONATE = { bank: { mn: "Хаан банк", en: "Khan Bank" }, holder: { mn: "Оргил Амарсайхан", en: "Orgil Amarsaikhan" }, account: "", iban: "MN88 0005 00 5251817430", note: "", qr: "" };
@@ -1729,6 +1731,25 @@ const MN_LIB = [
   ["Khot MN", "Leutkirch Sans", "S", 1, "", MN_RAW + "build/KhotMN/KhotMN-Regular.ttf", "KhotMN", "probonopd, Seoul Metropolitan Government", MN_REPO + "/tree/main/build/KhotMN"],
   ["Injener MN", "GOST 2.304-81 type A", "S", 1, "", MN_RAW + "build/InjenerMN/InjenerMN-Regular.ttf", "InjenerMN", "Metrolog", MN_REPO + "/tree/main/build/InjenerMN", "Apache"],
   ["Qalam Badi MN", "Qalam Badi", "R", 1, "", MN_RAW + "build/QalamBadiMN/QalamBadiMN-Regular.ttf", "QalamBadiMN", "LaPingvino", MN_REPO + "/tree/main/build/QalamBadiMN"],
+  // Batch 20 (2026-12-23): 18 more: connected script, bamboo, very fat poster face, Korean classics and pixel serifs
+  ["Nyagt MN", "Accuratist One", "S", 1, "", MN_RAW + "build/NyagtMN/NyagtMN-Regular.ttf", "NyagtMN", "Elena Shkerdina, Jovanny Lemonad", MN_REPO + "/tree/main/build/NyagtMN"],
+  ["Tansag MN", "Ardeco One", "D", 1, "", MN_RAW + "build/TansagMN/TansagMN-Regular.ttf", "TansagMN", "Irina Chukina, Jovanny Lemonad", MN_REPO + "/tree/main/build/TansagMN"],
+  ["Amttan MN", "Ditasweet One", "D", 1, "", MN_RAW + "build/AmttanMN/AmttanMN-Regular.ttf", "AmttanMN", "Ksenia Semirova, Jovanny Lemonad", MN_REPO + "/tree/main/build/AmttanMN"],
+  ["Kofe MN", "Frenchpress One", "D", 1, "", MN_RAW + "build/KofeMN/KofeMN-Regular.ttf", "KofeMN", "Yaroslava Sadomova, Jovanny Lemonad", MN_REPO + "/tree/main/build/KofeMN"],
+  ["Zamch MN", "Hitchhike One", "H", 1, "", MN_RAW + "build/ZamchMN/ZamchMN-Regular.ttf", "ZamchMN", "Annastasia Samsonova, Jovanny Lemonad", MN_REPO + "/tree/main/build/ZamchMN"],
+  ["Undur MN", "Kazmann Sans One", "S", 1, "", MN_RAW + "build/UndurMN/UndurMN-Regular.ttf", "UndurMN", "Tatiana Biserova, Jovanny Lemonad", MN_REPO + "/tree/main/build/UndurMN"],
+  ["Naiz MN", "Matias One", "S", 1, "", MN_RAW + "build/NaizMN/NaizMN-Regular.ttf", "NaizMN", "Vitaliy Tsygankov, Jovanny Lemonad", MN_REPO + "/tree/main/build/NaizMN"],
+  ["Zambaga MN", "Magnolia Script", "H", 1, "", MN_RAW + "build/ZambagaMN/ZambagaMN-Regular.ttf", "ZambagaMN", "Tanya Cherkiz, Jovanny Lemonad", MN_REPO + "/tree/main/build/ZambagaMN"],
+  ["Bamboo Gothic MN", "Bamboo Gothic", "D", 1, "", MN_RAW + "build/BambooGothicMN/BambooGothicMN-Regular.ttf", "BambooGothicMN", "George Williams", MN_REPO + "/tree/main/build/BambooGothicMN"],
+  ["Khevlel MN", "Caslon Black", "R", 1, "", MN_RAW + "build/KhevlelMN/KhevlelMN-Regular.ttf", "KhevlelMN", "George Williams", MN_REPO + "/tree/main/build/KhevlelMN"],
+  ["Gungsuh MN", "Gungsuh", "R", 1, "", MN_RAW + "build/GungsuhMN/GungsuhMN-Regular.ttf", "GungsuhMN", "The Batang and Gungsuh Project Authors", MN_REPO + "/tree/main/build/GungsuhMN"],
+  ["Gulim MN", "Gulim", "S", 1, "", MN_RAW + "build/GulimMN/GulimMN-Regular.ttf", "GulimMN", "The Gulim and Dotum Project Authors", MN_REPO + "/tree/main/build/GulimMN"],
+  ["Dotum MN", "Dotum", "S", 1, "", MN_RAW + "build/DotumMN/DotumMN-Regular.ttf", "DotumMN", "The Gulim and Dotum Project Authors", MN_REPO + "/tree/main/build/DotumMN"],
+  ["Suhgung MN", "Suhgung16", "D", 1, "", MN_RAW + "build/SuhgungMN/SuhgungMN-Regular.ttf", "SuhgungMN", "Monad ABXY, The Batang and Gungsuh Project Authors", MN_REPO + "/tree/main/build/SuhgungMN"],
+  ["Tangba MN", "Tangba16 Bold", "D", 1, "", MN_RAW + "build/TangbaMN/TangbaMN-Regular.ttf", "TangbaMN", "Monad ABXY, The Batang and Gungsuh Project Authors", MN_REPO + "/tree/main/build/TangbaMN"],
+  ["Umdot MN", "Umdot16 Bold", "D", 1, "", MN_RAW + "build/UmdotMN/UmdotMN-Regular.ttf", "UmdotMN", "Monad ABXY, The Gulim and Dotum Project Authors", MN_REPO + "/tree/main/build/UmdotMN"],
+  ["Songodog MN", "Cafe24 Classictype", "R", 1, "", MN_RAW + "build/SongodogMN/SongodogMN-Regular.ttf", "SongodogMN", "Cafe24", MN_REPO + "/tree/main/build/SongodogMN"],
+  ["Khurma MN", "ChangwonDangamAsac", "D", 1, "", MN_RAW + "build/KhurmaMN/KhurmaMN-Regular.ttf", "KhurmaMN", "Choi Chi-young, Lee Youngbeen, Kim Jungjin, Yoon Jihee, Han Dohee, Changwon City", MN_REPO + "/tree/main/build/KhurmaMN"],
 ];
 
 const PAID_LIB = [
