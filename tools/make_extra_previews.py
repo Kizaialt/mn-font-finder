@@ -8,7 +8,7 @@ Name. Copyright and licence name records are kept. Downloads on the site point a
 Usage:
     python tools/make_extra_previews.py [preview-name ...]
 """
-import io, pathlib, sys, tempfile, urllib.request, zipfile
+import io, pathlib, sys, tarfile, tempfile, urllib.request, zipfile
 
 import ots
 from fontTools.subset import Options, Subsetter
@@ -316,11 +316,17 @@ SOURCES = {
 # Basic Latin, Latin-1 punctuation, Cyrillic, the tugrik and numero signs, general punctuation, minus
 UNICODES = [*range(0x20, 0x7F), 0xA0, 0xAB, 0xBB, *range(0x400, 0x500), *range(0x2010, 0x2028), 0x2030, 0x20AE, 0x2116, 0x2212]
 KEEP_NAMES = {0, 7, 8, 9, 11, 12, 13, 14}   # copyright, trademark, vendor, designer, URLs, licence
+# Liberation comes as one .tar.gz (added 2026-12-23; until then its cards showed nothing unless the font was installed)
+LIBERATION = "https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz"
+SOURCES |= {n: (LIBERATION, f"liberation-fonts-ttf-2.1.5/{n}-Regular.ttf", None) for n in ("LiberationSans", "LiberationSerif", "LiberationMono")}
 
 
 def fetch(url, member):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (MonFont preview builder)"})
     data = urllib.request.urlopen(req, timeout=120).read()
+    if member and url.endswith(".tar.gz"):
+        with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+            return tar.extractfile(member).read()
     if member:
         data = zipfile.ZipFile(io.BytesIO(data)).read(member)
     return data

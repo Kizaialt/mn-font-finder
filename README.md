@@ -27,7 +27,18 @@ python tools/update_gallery.py
 
 The script checks every Google Font with an extended-Cyrillic subset against the full Mongolian alphabet, looks up each family's license in the google/fonts repository, and rewrites the list in `index.html`. The non-Google free fonts, the Windows list and the paid sources are maintained by hand in `index.html` (`EXTRA_FREE`, `WINDOWS_LIB`, `PAID_LIB`). Card previews for `EXTRA_FREE` come from `previews/`; rebuild them with `python tools/make_extra_previews.py` after adding a font there.
 
-The cards first load a tiny file per font (`previews/s/`, about 2 KB, only the letters of the default sentence), and only when a card comes near the screen; the full preview follows when a visitor types other letters. After changing previews, the default sentence, `GALLERY_DATA` or a collection's sample text, run `python -X utf8 tools/make_small_previews.py` (it rebuilds what is missing or outdated, and fails if a font lacks Ө ө Ү ү), then `node tools/build_pages.mjs`. `sw.js` keeps previews on the visitor's device between visits.
+Cards never wait for a font file of their own. `tools/make_small_previews.py` cuts every font down to the letters of the default sentence and packs ~50 fonts into one file (`previews/p/<hash>.bin`, 18 files, 1.9 MB for the whole library). The first 16 cards' fonts are written into `index.html` itself; the packs follow in the background right after the first paint. For a visitor's own text and the details view there is one ~12 KB file per font with the whole Mongolian alphabet, Latin, digits and everyday signs (`previews/m/<slug>.woff2`, or the full preview when it is hardly bigger), fetched ahead for the cards on screen. Rare letters and other weights come from the full preview or Google Fonts. With data saver on, or on a 2G line, nothing is fetched ahead.
+
+After any change to the font lists, `previews/`, the default sentence or a collection's sample text, run
+
+```bash
+python -X utf8 tools/make_small_previews.py   # pip install fonttools brotli uharfbuzz opentype-sanitizer
+node tools/build_pages.mjs
+```
+
+The first one also refreshes `data/library.json`, rebuilds only what changed, writes the list of packs into `index.html` (between the `previews` marks, never edit it by hand) and stops with an error if a font lacks a file or Ө ө Ү ү. Its output has no dates in it, so a second run changes nothing.
+
+`sw.js` keeps the site on the visitor's device: the app opens from there at once, also without a connection, while the worker asks the server for a newer version. A page nobody has touched yet then shows the new version by itself; otherwise it comes with the next visit. So after a push you may see the old page for about a second.
 
 ## Static pages, guides and the starter pack
 
@@ -35,6 +46,7 @@ Besides the app, the site has plain HTML pages so search engines can find each f
 
 ```bash
 node tools/export_lib.mjs    # font lists in index.html -> data/library.json
+python -X utf8 tools/make_small_previews.py   # previews of new or changed fonts, and their list in index.html
 python tools/make_downloads.py [slug ...]   # new fonts -> data/get/<slug>.json, what the download button gets
 node tools/build_pages.mjs   # -> font/ mogul/ collection/ guide/ sitemap.xml
 node tools/check_links.mjs   # every internal link and sitemap URL must resolve
