@@ -2764,7 +2764,7 @@ function register(r, bytes) {
   if (f.status === "loaded") { r.ok = true; return null; }
   return f.loaded.then(() => { r.ok = true; });
 }
-const failed = r => () => { r.p = null; r.bad = true; setTimeout(() => { r.bad = false; }, 15000); };   // then it may be tried again
+const failed = r => () => { r.p = r.file = null; r.bad = true; setTimeout(() => { r.bad = false; }, 15000); };   // then it may be tried again
 function fetchPack(i, soon) {
   const k = packs[i];
   return k.p || (k.tries++, k.p = fileBytes(k.url, soon).then(buf => {
@@ -2789,10 +2789,19 @@ function tiny(e, soon) {
   if (r.p) r.p = r.p.catch(failed(r));
   return r;
 }
+// Fetched, but not opened as a font before something is drawn with it: every opened font makes the browser look over the page
+function ahead(e, soon) {
+  const r = e.mid;
+  if (r.ok || r.p || r.bad || r.file) return;
+  r.file = fileBytes(r.url, soon);
+  r.file.catch(failed(r));
+}
 const mids = [];   // library entries whose mid file is open, oldest first
 function mid(e, soon) {
   const r = e.mid;
-  if (!r.ok && !r.p && !r.bad) r.p = fileBytes(r.url, soon).then(b => { if (mids.push(e) > 400) closeOld(); return register(r, b); }).catch(failed(r));
+  if (r.ok || r.p || r.bad) return r;
+  ahead(e, soon);
+  r.p = r.file.then(b => { r.file = null; if (mids.push(e) > 400) closeOld(); return register(r, b); }).catch(failed(r));
   return r;
 }
 // Own text over the whole library would keep 800 open fonts in a phone's memory. The oldest ones go (the browser keeps the files).
@@ -2902,10 +2911,14 @@ function background() {
   if (!onWay && packs.every(k => k.p)) navigator.serviceWorker?.ready.then(sw => sw.active.postMessage("keep-packs"));   // for the next visit
 }
 const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-const warmCard = (el, soon) => { const r = cardRef.get(el); if (r && r.kind === "lib" && r.e.mid) mid(r.e, soon); };
+const midOf = el => { const r = cardRef.get(el); return r && r.kind === "lib" && r.e.mid ? r.e : null; };
 // The reader has stopped here: get the cards on screen ready for typing and for a click
-function warmScreen() { closeOld(); if (started && !lean()) for (const el of near) if (onScreen(el)) warmCard(el, false); }
-function warmNear() { for (const el of near) warmCard(el, true); }   // somebody reaches for the text box
+function warmScreen() {
+  closeOld();
+  if (started && !lean()) for (const el of near) if (midOf(el) && onScreen(el)) mid(midOf(el), false);
+}
+// Somebody reaches for the text box
+function warmNear() { for (const el of near) if (midOf(el)) onScreen(el) ? mid(midOf(el), true) : ahead(midOf(el), true); }
 // With your own text on the cards, the next screens' fonts are fetched before they scroll in
 function lookAhead() {
   if (!started || !order.length || lean() || !levelOf(sampleText())) return;
@@ -2915,7 +2928,7 @@ function lookAhead() {
   if (hi < 0) return;
   const step = hi >= lastAt ? 1 : -1, from = step > 0 ? hi : lo;
   lastAt = hi;
-  for (let k = 1; k <= Math.max(10, near.size * 1.5); k++) { const e = order[from + k * step]; if (e && e.mid) mid(e, false); }
+  for (let k = 1; k <= Math.max(10, near.size * 1.5); k++) { const e = order[from + k * step]; if (e && e.mid) ahead(e, false); }
 }
 // The background work starts after the first cards are on screen
 requestAnimationFrame(() => setTimeout(() => { started = true; background(); restT = setTimeout(warmScreen, 150); }, 0));
@@ -3183,11 +3196,15 @@ function render() {
 let renderT = 0;
 function scheduleRender() { if (!renderT) renderT = setTimeout(render, 350); }
 
+let restDraw = 0;
 function refreshSpecs() {
   const text = sampleText();
   for (const f of state.families) if (f.el) fillSpec($(".spec", f.el), f, text);
-  for (const el of near) drawCard(el);   // the other cards follow when they come near the screen
-  lookAhead();
+  const seen = [], rest = [];
+  for (const el of near) (onScreen(el) ? seen : rest).push(el);
+  seen.forEach(drawCard);
+  clearTimeout(restDraw);
+  restDraw = setTimeout(() => { rest.forEach(drawCard); lookAhead(); }, 50);   // those just off the screen can wait for a pause in typing
   if (MOGUL.rows) for (const r of MOGUL.rows) if (r.el && r.local) fillSpec($(".spec", r.el), { css: cssStr("Mogul " + r[0]) }, text);
   if ($("#detail").open && cur) {
     fillSpec($("#dSpec"), cur, text);
@@ -3279,7 +3296,7 @@ const aim = (ev, wait) => {
   const el = ev.target.closest(".card"), c = el && cardRef.get(el);
   clearTimeout(aimT);
   if (!c || c.kind !== "lib" || !c.e.mid || c.e.kind === "paid") return;
-  aimT = setTimeout(() => { mid(c.e, true); if (lean() || ev.pointerType !== "mouse") return; if (c.e.preview === "gf") detailFontCss(c.e); else if (c.e.axes.length) full(c.e, sampleText()); }, wait);
+  aimT = setTimeout(() => { ahead(c.e, true); if (lean() || ev.pointerType !== "mouse") return; if (c.e.preview === "gf") detailFontCss(c.e); else if (c.e.axes.length) full(c.e, sampleText()); }, wait);
 };
 $("#grid").addEventListener("pointerover", ev => { if (ev.pointerType === "mouse") aim(ev, 90); });
 $("#grid").addEventListener("pointerdown", ev => aim(ev, 0));
