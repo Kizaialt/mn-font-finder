@@ -3370,6 +3370,11 @@ const deck = { secs: [], w: Math.min(1480, VIEW.w - (PHONE ? 0 : 15)) - (VIEW.w 
 // Lines the sample text takes in an average font, from average letter widths, so nothing has to be measured. 4 = too long for a card.
 const letterW = ch => /[ .,:;!|'iljіІIftr]/.test(ch) ? .3 : /[жмшщюфыМШЩЖЮФЫmwMW@%№—]/.test(ch) ? .82 : /\d/.test(ch) ? .56 : ch !== ch.toLowerCase() ? .7 : .555;
 function specLines(inner) {
+  const key = [sampleText(), state.size, inner].join("|");
+  if (specLines.key !== key) { specLines.key = key; specLines.n = countLines(inner); }
+  return specLines.n;
+}
+function countLines(inner) {
   const em = w => { let n = 0; for (const ch of w) n += letterW(ch); return n * state.size; };
   let lines = 1, x = 0;
   for (const word of sampleText().split(/\s+/)) {
@@ -3467,7 +3472,7 @@ function layoutDeck() {
 function fillDeck() {
   deck.raf = 0;
   // While a click or key press is being answered nothing is measured (it would make the browser lay the page out twice)
-  // and only the cards on screen are made; the next frame measures, asks for their fonts and adds the rest.
+  // and only the cards on screen are made; right after the paint they get their fonts and the rest is added.
   const quick = deck.quick, until = performance.now() + 5;
   const tops = quick ? null : deck.secs.map(s => s.rowH ? s.box.getBoundingClientRect().top : 0);
   if (tops) { deck.y = scrollY; deck.vh = innerHeight; deck.top = $("#grid").getBoundingClientRect().top + deck.y; }
@@ -3478,7 +3483,7 @@ function fillDeck() {
     const top = tops ? tops[i] : y;
     y += s.rows * ((s.rowH || 90) + GAP);
     if (!s.rows) continue;
-    if (!s.rowH) { putCards(s, 0, s.rows); continue; }
+    if (!s.rowH) { if (!quick || top < vh) putCards(s, 0, s.rows); continue; }   // a short list below the screen can wait for the next pass
     const step = s.rowH + GAP, row = y => Math.max(0, Math.min(s.rows, y));
     const a = row(Math.floor((GAP - top) / step)), b = row(Math.ceil((vh - top) / step));
     const a2 = row(Math.floor((-AHEAD - top) / step)), b2 = row(Math.ceil((vh + AHEAD - top) / step));
@@ -3495,7 +3500,7 @@ function fillDeck() {
   }
   deck.quick = false;
   deck.began = true;
-  if (more && !deck.raf) deck.raf = requestAnimationFrame(fillDeck);
+  if (more && !deck.raf) deck.raf = requestAnimationFrame(quick ? () => setTimeout(fillDeck, 0) : fillDeck);   // after a quick pass: once the answer is on screen
 }
 function makeRow(s, r) { for (let i = r * s.cols; i < Math.min((r + 1) * s.cols, s.items.length); i++) if (!s.live.has(s.items[i])) s.live.set(s.items[i], s.make(s.items[i])); }
 function putCards(s, from, to) {
@@ -3524,7 +3529,6 @@ function putCards(s, from, to) {
   }
   if (held && !keep.has(held)) { if (held.pos < first) cards.unshift(held); else cards.push(held); }
   syncKids(box, cards);
-  if (held && cards[0] === held && held.pos < first) cards.shift();
   s.from = from; s.to = to; s.dirty = false;
 }
 // Change the layout (size, width, text length) without losing the reader's place
