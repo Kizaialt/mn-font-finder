@@ -277,6 +277,8 @@ button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
   overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: var(--lines, 3); -webkit-box-orient: vertical; overflow: hidden;
 }
 .spec { transition: color .12s ease; position: relative; }
+/* The whole text fits: room for tall and deep letters, which the clamp would cut (fitSpecs) */
+.card .spec[data-whole] { padding-block: .16em .26em; margin-block: calc(8px - .16em) calc(10px - .26em); }
 /* While the real font downloads: two soft bars where the text will be, instead of a flash of the default font */
 .spec.pending { color: transparent !important; }
 .spec.pending::before, .spec.pending::after { content: ""; position: absolute; left: 0; height: .62em; border-radius: 999px; background: var(--muted-bg); opacity: 0; animation: specPulse 1.1s .15s ease-in-out infinite alternate; }
@@ -3652,12 +3654,14 @@ function fitSpecs() {
   fitT = 0;
   let list = [...fitting].filter(el => el.isConnected && !el.classList.contains("pending") && !el.classList.contains("na") && !el.classList.contains("text"));
   fitting.clear();
+  const all = list, cut = el => el.scrollHeight > el.clientHeight + state.size * FIT[el.fit || 0] * .3;
   for (const el of list) setFit(el, 0);
-  if (!deck.fits) return;
-  for (let i = 1; i < FIT.length && list.length; i++) {
-    list = list.filter(el => el.scrollHeight > el.clientHeight + state.size * FIT[i - 1] * .3);
+  if (deck.fits) for (let i = 1; i < FIT.length && list.length; i++) {
+    list = list.filter(cut);
     for (const el of list) setFit(el, i);
   }
+  const whole = all.map(el => !cut(el));   // all reads first, then all writes
+  all.forEach((el, i) => el.toggleAttribute("data-whole", whole[i]));
 }
 new MutationObserver(all => {
   for (const m of all) if (m.target.classList.contains("spec")) fitting.add(m.target);
