@@ -1256,6 +1256,11 @@ const EXTRA_FREE = [
   ["TGL12096.01", "S", 0, "OFL", "https://www.peter-wiegel.de/Fonts/TGL12096_01_ttf.zip", "TGL1209601", "Peter Wiegel"],
   ["Zyxali", "S", 0, "OFL", "https://www.peter-wiegel.de/Fonts/Zyxali.zip", "Zyxali", "Peter Wiegel"],
   ["ChunkFive Ex", "R", 0, "OFL", "https://www.peter-wiegel.de/Fonts/Chunkfive%20Ex.zip", "ChunkFiveEx", "Meredith Mandel, Peter Wiegel"],
+  ["Cooldown Sans", "D", 1, "OFL", "https://github.com/Yukisando/cooldown-font", "CooldownSans", "Nathan de Castro, Johan Aakerlund"],
+  ["Rosalind Serif", "R", 0, "OFL", "https://github.com/researchgate/rosalind-serif", "RosalindSerif", "ResearchGate"],
+  ["Trulle Mono Slab", "M", 1, "OFL", "https://github.com/w1hm1/trulle-mono", "TrulleMonoSlab", "Tuomas, Belleve Invis"],
+  ["Primavera", "R", 1, "OFL", "https://github.com/speedeeps123456789/primavera", "Primavera", "The Primavera Project Authors, Christian Thalmann"],
+  ["Wladi Sans", "S", 1, "OFL", "https://github.com/cssobral2013/Wladi-Sans", "WladiSans", "The Wladi Sans Project Authors"],
   ["Hussar Print", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-print", "HussarPrint", "Cannot Into Space Fonts"],
   ["Hussar Szturm", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-szturm", "HussarSzturm", "Cannot Into Space Fonts"],
   ["Sztylet", "D", 0, "OFL", "https://fontlibrary.org/en/font/sztylet", "Sztylet", "Cannot Into Space Fonts, PlusOne Fonts"],
@@ -1317,7 +1322,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/367f611d597dad1a8a8ebab2e47890b2d962925e/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/dffe0e8c295a439cc75dfb92b8d9fd924f13b51e/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Where support goes. Leave empty to hide the "Support" link.
 const DONATE = { bank: { mn: "Хаан банк", en: "Khan Bank" }, holder: { mn: "Оргил Амарсайхан", en: "Orgil Amarsaikhan" }, account: "", iban: "MN88 0005 00 5251817430", note: "", qr: "" };
@@ -1638,6 +1643,27 @@ const MN_LIB = [
   ["Khairtsag MN", "Tokeely Brookings Schatten", "D", 1, "", MN_RAW + "build/KhairtsagMN/KhairtsagMN-Regular.ttf", "KhairtsagMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhairtsagMN"],
   ["Zaag MN", "Via-A-Vis", "D", 1, "", MN_RAW + "build/ZaagMN/ZaagMN-Regular.ttf", "ZaagMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ZaagMN"],
   ["Khashaa MN", "XAYAX", "D", 1, "", MN_RAW + "build/KhashaaMN/KhashaaMN-Regular.ttf", "KhashaaMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhashaaMN"],
+  // Batch 16 (2026-12-23): 20 more, inline, outline, lamps, typewriter, pixel
+  ["24 LED MN", "24 LED", "D", 1, "", MN_RAW + "build/24LEDMN/24LEDMN-Regular.ttf", "24LEDMN", "Peter Wiegel", MN_REPO + "/tree/main/build/24LEDMN"],
+  ["5mal6 Lampen MN", "5mal6Lampen", "D", 1, "", MN_RAW + "build/5mal6LampenMN/5mal6LampenMN-Regular.ttf", "5mal6LampenMN", "Peter Wiegel", MN_REPO + "/tree/main/build/5mal6LampenMN"],
+  ["Khos Shugam MN", "Aurach Bi", "D", 1, "", MN_RAW + "build/KhosShugamMN/KhosShugamMN-Regular.ttf", "KhosShugamMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhosShugamMN"],
+  ["Gurvan Shugam MN", "Aurach Tri", "D", 1, "", MN_RAW + "build/GurvanShugamMN/GurvanShugamMN-Regular.ttf", "GurvanShugamMN", "Peter Wiegel", MN_REPO + "/tree/main/build/GurvanShugamMN"],
+  ["Zuzaan Baruun MN", "DoergonBackshift", "D", 1, "", MN_RAW + "build/ZuzaanBaruunMN/ZuzaanBaruunMN-Regular.ttf", "ZuzaanBaruunMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ZuzaanBaruunMN"],
+  ["Suuri Suuder MN", "Fundamental 3D Brigade", "D", 1, "", MN_RAW + "build/SuuriSuuderMN/SuuriSuuderMN-Regular.ttf", "SuuriSuuderMN", "Peter Wiegel", MN_REPO + "/tree/main/build/SuuriSuuderMN"],
+  ["Odtoi MN", "Ketwurst", "D", 1, "", MN_RAW + "build/OdtoiMN/OdtoiMN-Regular.ttf", "OdtoiMN", "Peter Wiegel", MN_REPO + "/tree/main/build/OdtoiMN"],
+  ["Guur Suuder MN", "Luxembourg 1910 Ombre", "D", 1, "", MN_RAW + "build/GuurSuuderMN/GuurSuuderMN-Regular.ttf", "GuurSuuderMN", "Peter Wiegel", MN_REPO + "/tree/main/build/GuurSuuderMN"],
+  ["Guur Khuree MN", "Luxembourg 1910 Contur", "D", 1, "", MN_RAW + "build/GuurKhureeMN/GuurKhureeMN-Regular.ttf", "GuurKhureeMN", "Peter Wiegel", MN_REPO + "/tree/main/build/GuurKhureeMN"],
+  ["Khurd Gerel MN", "Rueck Licht", "D", 1, "", MN_RAW + "build/KhurdGerelMN/KhurdGerelMN-Regular.ttf", "KhurdGerelMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhurdGerelMN"],
+  ["Shugaman MN", "TafelwerkOT", "D", 1, "", MN_RAW + "build/ShugamanMN/ShugamanMN-Regular.ttf", "ShugamanMN", "Peter Wiegel", MN_REPO + "/tree/main/build/ShugamanMN"],
+  ["Khashaa Gerel MN", "Lichte XAYAX", "D", 1, "", MN_RAW + "build/KhashaaGerelMN/KhashaaGerelMN-Regular.ttf", "KhashaaGerelMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhashaaGerelMN"],
+  ["Khashaa Khuree MN", "Contour XAYAX", "D", 1, "", MN_RAW + "build/KhashaaKhureeMN/KhashaaKhureeMN-Regular.ttf", "KhashaaKhureeMN", "Peter Wiegel", MN_REPO + "/tree/main/build/KhashaaKhureeMN"],
+  ["Tsagirag MN", "Zschusch", "D", 1, "", MN_RAW + "build/TsagiragMN/TsagiragMN-Regular.ttf", "TsagiragMN", "Peter Wiegel", MN_REPO + "/tree/main/build/TsagiragMN"],
+  ["Bichgiin Mashin MN", "DSE Typewriter", "M", 1, "", MN_RAW + "build/BichgiinMashinMN/BichgiinMashinMN-Regular.ttf", "BichgiinMashinMN", "Darren Embry", MN_REPO + "/tree/main/build/BichgiinMashinMN"],
+  ["Old Timey Mono MN", "Old Timey Mono", "M", 1, "", MN_RAW + "build/OldTimeyMonoMN/OldTimeyMonoMN-Regular.ttf", "OldTimeyMonoMN", "Darren Embry", MN_REPO + "/tree/main/build/OldTimeyMonoMN"],
+  ["Shorlog MN", "ENA BBQ Cyr", "D", 1, "", MN_RAW + "build/ShorlogMN/ShorlogMN-Regular.ttf", "ShorlogMN", "Fox Novak", MN_REPO + "/tree/main/build/ShorlogMN"],
+  ["KVANTUMA1451 MN", "KVANTUMA1451", "S", 1, "", MN_RAW + "build/KVANTUMA1451MN/KVANTUMA1451MN-Regular.ttf", "KVANTUMA1451MN", "Xast Games", MN_REPO + "/tree/main/build/KVANTUMA1451MN", "CC0"],
+  ["Lygon MN", "Lygon", "S", 1, "", MN_RAW + "build/LygonMN/LygonMN-Regular.ttf", "LygonMN", "The Lygon Project Authors, Bernd Montag", MN_REPO + "/tree/main/build/LygonMN"],
+  ["Sansryn Buudal MN", "Space Station", "D", 1, "", MN_RAW + "build/SansrynBuudalMN/SansrynBuudalMN-Regular.ttf", "SansrynBuudalMN", "Reese Rivers", MN_REPO + "/tree/main/build/SansrynBuudalMN"],
 ];
 
 const PAID_LIB = [
