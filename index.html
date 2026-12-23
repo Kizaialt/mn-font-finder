@@ -1281,7 +1281,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/0bf0e139d4bbc452ee6ac1b98b361c963e3f5fcf/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/0eec985efd029b69602dcd31747912d636f43867/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Where support goes. Leave empty to hide the "Support" link.
 const DONATE = { bank: { mn: "Хаан банк", en: "Khan Bank" }, holder: { mn: "Оргил Амарсайхан", en: "Orgil Amarsaikhan" }, account: "", iban: "MN88 0005 00 5251817430", note: "", qr: "" };
@@ -1514,6 +1514,14 @@ const MN_LIB = [
   ["Architun MN", "Architun", "H", 1, "", MN_RAW + "build/ArchitunMN/ArchitunMN-Regular.ttf", "ArchitunMN", "Sayhone", MN_REPO + "/tree/main/build/ArchitunMN"],
   ["Tsetsgen MN", "Loranthus", "H", 1, "", MN_RAW + "build/TsetsgenMN/TsetsgenMN-Regular.ttf", "TsetsgenMN", "MKLabs", MN_REPO + "/tree/main/build/TsetsgenMN"],
   ["NT Somic MN", "NT Somic", "S", 1, "", MN_RAW + "build/NTSomicMN/NTSomicMN-Regular.ttf", "NTSomicMN", "NT Somic Project", MN_REPO + "/tree/main/build/NTSomicMN"],
+  // Batch 12 (2026-12-23): 7 more, code faces and pixels
+  ["Nooga Mono MN", "Nooga Mono", "M", 1, "", MN_RAW + "build/NoogaMonoMN/NoogaMonoMN-Regular.ttf", "NoogaMonoMN", "Marcin Gasperowicz", MN_REPO + "/tree/main/build/NoogaMonoMN"],
+  ["Kubet Mono MN", "Kubet Mono", "M", 1, "", MN_RAW + "build/KubetMonoMN/KubetMonoMN-Regular.ttf", "KubetMonoMN", "Vukasin Kubet", MN_REPO + "/tree/main/build/KubetMonoMN"],
+  ["Photonico Code MN", "Photonico Code", "M", 1, "", MN_RAW + "build/PhotonicoCodeMN/PhotonicoCodeMN-Regular.ttf", "PhotonicoCodeMN", "Lu Niu", MN_REPO + "/tree/main/build/PhotonicoCodeMN"],
+  ["Garamonto Code MN", "Garamonto Code", "M", 1, "", MN_RAW + "build/GaramontoCodeMN/GaramontoCodeMN-Regular.ttf", "GaramontoCodeMN", "Ricky Zese, EB Garamond Project", MN_REPO + "/tree/main/build/GaramontoCodeMN"],
+  ["Funever Sans Display MN", "Funever Sans Display", "S", 1, "", MN_RAW + "build/FuneverSansDisplayMN/FuneverSansDisplayMN-Regular.ttf", "FuneverSansDisplayMN", "AlloyDome", MN_REPO + "/tree/main/build/FuneverSansDisplayMN"],
+  ["k8x12plus MN", "k8x12+", "D", 1, "", MN_RAW + "build/k8x12plusMN/k8x12plusMN-Regular.ttf", "k8x12plusMN", "Num Kadoma, ItMarki", MN_REPO + "/tree/main/build/k8x12plusMN"],
+  ["Pixel Ultima MN", "Pixel Ultima", "D", 1, "", MN_RAW + "build/PixelUltimaMN/PixelUltimaMN-Regular.ttf", "PixelUltimaMN", "Douglas Leão", MN_REPO + "/tree/main/build/PixelUltimaMN"],
 ];
 
 const PAID_LIB = [

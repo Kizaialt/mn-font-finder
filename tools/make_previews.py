@@ -233,6 +233,13 @@ FILES = {
     "ArchitunMN": "ArchitunMN-Regular.ttf",
     "TsetsgenMN": "TsetsgenMN-Regular.ttf",
     "NTSomicMN": "NTSomicMN-Regular.ttf",
+    "NoogaMonoMN": "NoogaMonoMN-Regular.ttf",
+    "KubetMonoMN": "KubetMonoMN-Regular.ttf",
+    "PhotonicoCodeMN": "PhotonicoCodeMN-Regular.ttf",
+    "GaramontoCodeMN": "GaramontoCodeMN-Regular.ttf",
+    "FuneverSansDisplayMN": "FuneverSansDisplayMN-Regular.ttf",
+    "k8x12plusMN": "k8x12plusMN-Regular.ttf",
+    "PixelUltimaMN": "PixelUltimaMN-Regular.ttf",
 }
 # Basic Latin, Latin-1 punctuation, Cyrillic, the tugrik and numero signs, general punctuation, minus
 UNICODES = "U+0020-007E,U+00A0,U+00AB,U+00BB,U+0400-04FF,U+2010-2027,U+2030,U+20AE,U+2116,U+2212"
