@@ -116,10 +116,8 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 .btn.small { height: 34px; padding: 0 14px; font-size: 13px; }
 .btn:disabled { opacity: .55; cursor: progress; }
 
-/* Toolbar */
-.toolbar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-@media (max-height: 760px), (max-width: 640px) { .toolbar { position: static; } }
-.nav { display: flex; align-items: center; gap: 0 28px; border-bottom: 1px solid var(--line); }
+/* Header, then the search bar that stays on screen */
+.nav { display: flex; align-items: center; gap: 0 28px; }
 .tabs { display: flex; gap: 2px; align-self: stretch; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab { border: 0; background: none; height: 58px; padding: 0 14px; font-weight: 600; font-size: 14px; color: var(--ink-3); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
@@ -127,8 +125,37 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 .tab b { font-weight: 500; margin-left: 6px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
 .tab .star-ic { color: var(--star); margin-right: 4px; }
-.tb { padding-top: 12px; padding-bottom: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.stick { position: sticky; top: 0; z-index: 5; border-block: 1px solid transparent; border-top-color: var(--line); transition: border-color .15s; }
+.stick.stuck { background: var(--bg); border-top-color: transparent; border-bottom-color: var(--line-2); }
+.stick-row { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr) auto; gap: 10px 12px; align-items: center; padding-block: 10px; }
 .tb-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.search-box { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.search-box .mag { position: absolute; left: 15px; color: var(--ink-3); pointer-events: none; }
+.search { flex: 1; min-width: 0; width: 100%; height: 46px; padding: 0 42px 0 42px; font-size: 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); }
+.search::placeholder { color: var(--ink-3); opacity: 1; }
+.search:focus-visible, .sample:focus-visible { outline-offset: -1px; }
+.search-box:focus-within .mag { color: var(--ink); }
+.slash { position: absolute; right: 12px; min-width: 24px; height: 24px; line-height: 22px; text-align: center; border: 1px solid var(--line-2); border-radius: 6px; font: 600 12px/22px inherit; color: var(--ink-3); pointer-events: none; }
+.search:focus ~ .slash, .search:not(:placeholder-shown) ~ .slash, .phone .slash { display: none; }
+.search-x { position: absolute; right: 6px; width: 34px; height: 34px; border: 0; border-radius: 9px; background: none; color: var(--ink-2); display: grid; place-items: center; padding: 0; }
+.search-x:hover { background: var(--muted-bg); color: var(--ink); }
+.more-btn { display: none; }
+.tools { display: flex; align-items: center; gap: 10px; }
+/* Filters and the line above the cards flow together: type and category, collections, then the count with the small options */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-top: 4px; padding-bottom: 4px; }
+.filters, #filterRow, .listhead { display: contents; }
+#catSeg { order: 2; }
+#collSeg { order: 3; }
+.controls::before { content: ""; order: 4; flex-basis: 100%; margin-top: -10px; }   /* the count starts a new line */
+.listhead > *, .listhead > .link { order: 5; font-size: 13px; }
+.chks { order: 7; display: flex; gap: 6px 14px; flex-wrap: wrap; }
+.listhead .pack { order: 6; color: var(--ink-2); }
+.listhead .sort { order: 8; }
+.listhead .spacer { flex: 1; }
+.listhead .lh-text { margin: 0; color: var(--ink-3); max-width: 84ch; min-height: 20px; }
+.lh-text b { color: var(--ink-2); font-weight: 600; }
+.sort select { appearance: none; height: 34px; padding: 0 30px 0 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--ink); font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; }
+.sort select:hover { border-color: var(--ink-3); }
 .sample { flex: 1 1 360px; min-width: 0; height: 46px; padding: 0 16px; font-size: 19px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); }
 .presets { display: flex; gap: 6px; flex-wrap: wrap; }
 .presets button { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; font-size: 13px; font-weight: 500; }
@@ -137,19 +164,17 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 .presets button:hover { background: var(--surface); border-color: var(--ink-3); }
 .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 18px; background: var(--muted-bg); }
 .seg button { border: 0; background: transparent; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
-.seg button b { font-weight: 600; margin-left: 5px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.seg button.none { opacity: .45; }
+.seg button b { display: inline-block; text-align: left; font-weight: 600; margin-left: 5px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .1); }
 .seg button[aria-pressed="true"] b { color: inherit; }
-.search { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); width: 170px; font-size: 14px; margin-left: auto; }
-#catSeg b, #kindSeg b { display: none; }
 .chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; user-select: none; }
 .chk input { accent-color: var(--ink); width: 16px; height: 16px; margin: 0; }
 .range { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
 .range input { accent-color: var(--ink); width: 120px; }
-.tb-status { display: flex; gap: 4px 16px; align-items: flex-start; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); min-height: 20px; }
-.tb-status .spacer { flex: 1; }
 .licnote { font-size: 13px; }
 .licnote a, .lic-box .link { cursor: pointer; }
+.licnote[open] { flex-basis: 100%; }
 .licnote summary { cursor: pointer; list-style: none; color: var(--ink-2); font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
 .licnote summary::-webkit-details-marker { display: none; }
 .licnote summary::before { content: "i"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 10px; font-weight: 700; font-style: italic; font-family: Georgia, serif; }
@@ -166,14 +191,12 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 .sample-box .sample { flex: 1 1 auto; width: 100%; padding-right: 52px; }
 .sample-link { position: absolute; top: 50%; right: 5px; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 9px; background: none; color: var(--ink-3); display: grid; place-items: center; padding: 0; }
 .sample-link:hover { color: var(--ink); background: var(--muted-bg); }
-/* Collections row above the library cards, and the starter-pack download */
-.coll-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-top: 16px; }
-.coll-row:not([hidden]) + .grid { padding-top: 14px; }
-#collSeg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+/* Collections: one row that scrolls sideways. Its height is kept free until the list has arrived. */
+#collSeg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; min-height: 38px; scrollbar-width: none; }
+#collSeg:empty { background: none; flex-basis: 100%; }
 #collSeg::-webkit-scrollbar { display: none; }
 #collSeg button { flex: none; white-space: nowrap; }
-.pack { margin-left: auto; }
-.pack::after { content: "\2193"; color: var(--ink-3); }
+.pack::after { content: " \2193"; color: var(--ink-3); }
 .foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; }
 .foot .foot-nav .link { color: var(--ink-2); font-weight: 600; margin: 0; }
 .foot .foot-nav .link:hover { color: var(--ink); }
@@ -220,14 +243,24 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 .guide .legend small { color: var(--ink-3); font-size: 13px; }
 .guide .fine { color: var(--ink-3); font-size: 13px; margin-top: 24px; }
 
-/* Grid + cards */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; padding-top: 20px; padding-bottom: 56px; }
-.grid.list { grid-template-columns: 1fr; }
+/* Cards. Every row of a section has the same height (set in layoutDeck), so the page knows its length before any card exists. */
+html[lang="en"]:not(.ready) [data-i18n] { visibility: hidden; }
+#grid:empty { min-height: 100vh; }
+#grid { padding-top: 6px; padding-bottom: 56px; overflow-anchor: none; }
+.cards { display: grid; gap: 14px; }
+.sec-h { padding: 22px 0 12px; }
+.sec-h:first-child { padding-top: 4px; }
+.sec-h h2 { display: inline; margin: 0 14px 0 0; font-size: 15px; letter-spacing: -0.005em; }
+.sec-h p { margin: 4px 0 0; font-size: 13px; color: var(--ink-3); max-width: 84ch; }
+.sec-h .link { font-size: 13px; }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-  padding: 12px 14px 12px 18px; display: flex; flex-direction: column; min-width: 0;
-  content-visibility: auto; contain-intrinsic-size: auto 220px; transition: border-color .15s;
+  padding: 11px 14px 11px 18px; display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  contain: layout paint style; transition: border-color .15s;
 }
+.cards:not(.auto) .badges { flex-wrap: nowrap; }
+.auto .alias:empty { display: none; }
+.card.mini .card-f { flex: 1; min-height: 20px; }
 .card:hover { border-color: var(--line-2); }
 .card-h { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .name { border: 0; background: none; padding: 0; font-weight: 600; font-size: 14px; text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -239,8 +272,8 @@ button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .star[aria-pressed="true"], .star[aria-pressed="true"]:hover { color: var(--star); }
 .star[aria-pressed="true"] path { fill: currentColor; }
 .spec {
-  font-size: var(--spec-size); line-height: 1.18; margin: 10px 0 14px; flex: 1;
-  overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: var(--spec-size); line-height: 1.18; margin: 8px 0 10px; flex: 1; min-height: 0;
+  overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: var(--lines, 3); -webkit-box-orient: vertical; overflow: hidden;
 }
 .spec { transition: color .25s ease; position: relative; }
 /* While the real font downloads: two soft bars where the text will be, instead of a flash of the default font */
@@ -251,7 +284,6 @@ button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 @keyframes specPulse { from { opacity: .45; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .spec.pending::before, .spec.pending::after { animation: none; } }
 .spec.click { cursor: pointer; }
-.grid.list .spec { -webkit-line-clamp: 2; }
 .spec.na, .ghost .spec, .spec.text { font-size: 15px; line-height: 1.5; color: var(--ink-3); -webkit-line-clamp: unset; }
 .spec.text { color: var(--ink-2); }
 .miss { color: var(--bad); text-decoration: underline wavy var(--bad); text-decoration-skip-ink: none; text-underline-offset: .15em; text-decoration-thickness: 2px; }
@@ -264,7 +296,7 @@ button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .lic-dot.ring { background: transparent; box-shadow: inset 0 0 0 2px var(--ok); }
 .lic-dot.warn { background: var(--warn); }
 .lic-dot.bad { background: var(--bad); }
-.grid[data-view="lib"] .lic-dot { display: none; }
+#grid[data-view="lib"] .lic-dot { display: none; }
 .card-h .lic-dot { margin-left: 2px; }
 .badge { display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; background: var(--muted-bg); color: var(--ink-2); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .badge.ok { background: var(--ok-bg); color: var(--ok); }
@@ -277,15 +309,20 @@ button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .copy:hover, .get:hover { color: var(--ink); background: var(--muted-bg); }
 .get { color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line-2); padding: 4px 9px; }
 /* Mogul fonts: the real name under the Mogul name, and the "what is it" box in the detail view */
-.alias { margin: 1px 0 0; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alias { margin: 0; flex: none; height: 18px; font-size: 12px; line-height: 18px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .alias b { color: var(--ink-2); font-weight: 600; }
-.alias:empty { display: none; }
-.spec.text .alt, .mogul-box .alt { border: 0; background: none; padding: 0; font: inherit; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+mark { background: color-mix(in srgb, var(--star) 32%, transparent); color: var(--ink); border-radius: 3px; padding: 0 1px; margin: 0 -1px; }
+.spec.text .alt, .mini .alt, .mogul-box .alt { border: 0; background: none; padding: 0; font: inherit; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .mogul-box { margin: 18px 0 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--muted-bg); }
 .mogul-box h3 { margin: 0 0 6px; }
 .mogul-box .dl-note { margin-bottom: 10px; }
 .mogul-box .lic-fields a { overflow-wrap: anywhere; }
 .empty { color: var(--ink-3); padding-top: 40px; padding-bottom: 72px; text-align: center; }
+.empty strong { display: block; color: var(--ink); font-size: 17px; overflow-wrap: anywhere; }
+.empty p { margin: 6px 0 16px; }
+.empty .picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.to-top { position: fixed; right: max(20px, calc(50vw - 716px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 6; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); display: grid; place-items: center; padding: 0; box-shadow: 0 4px 16px rgb(0 0 0 / .14); }
+.to-top:hover { border-color: var(--ink-3); }
 
 /* Phone mode: no installed-font scan on phones, so lead with the library */
 #introFile { display: none; }
@@ -316,7 +353,7 @@ button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Footer */
 .foot p { text-shadow: 0 0 4px var(--bg), 0 0 10px var(--bg), 0 0 18px var(--bg); }
-.foot { color: var(--ink-3); font-size: 13px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); }
+.foot { content-visibility: auto; contain-intrinsic-size: auto 170px; color: var(--ink-3); font-size: 13px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--line); }
 .foot p { margin: 0; max-width: 90ch; }
 
 /* Detail dialog */
@@ -370,19 +407,52 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60; max-width: calc(100vw - 32px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+@media (max-width: 920px) {
+  .nav { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
+  .top-actions { order: 2; }
+  .tabs { order: 3; flex: 1 1 100%; margin-inline: -14px; }
+  .tab { height: 46px; }
+}
+@media (max-width: 1180px) {
+  .stick-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tools { grid-column: 1 / -1; }
+}
 @media (max-width: 640px) {
   .wrap { padding-inline: 16px; }
-  .nav { flex-wrap: wrap; gap: 10px 12px; padding-top: 12px; }
-  .top-actions { order: 2; }
-  .tabs { order: 3; flex: 1 1 100%; margin-inline: -4px; }
-  .tab { height: 44px; }
+  .tabs { flex: 1 1 calc(100% + 32px); margin-inline: -16px; padding-inline: 8px; border-bottom: 1px solid var(--line); }
+  .tab { height: 44px; margin-bottom: 0; }
+  /* Only the search box sticks: the wrappers step aside, so it belongs to the page itself */
+  .stick, .stick-row { display: contents; }
+  .search-box { position: sticky; top: 0; z-index: 5; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid transparent; }
+  .stick.stuck .search-box { border-bottom-color: var(--line-2); }
+  .search-box .mag { left: 31px; }
+  .search-x { right: 74px; }
+  .search { height: 44px; }
+  .more-btn { position: relative; flex: none; display: grid; place-items: center; width: 46px; height: 44px; padding: 0; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); }
+  .more-btn[aria-expanded="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .more-btn b { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 11px; line-height: 18px; box-shadow: 0 0 0 2px var(--bg); }
+  .sample-box { margin: 0 16px 10px; }
+  .tools, .filters #filterRow { display: none; }
+  .more .tools { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 0 16px 10px; }
+  .more .range { flex: 1 1 100%; }
+  .more .range input { flex: 1; }
+  .more .filters #filterRow { display: flex; flex-direction: column; align-items: flex-start; order: 0; width: 100%; }
+  .controls { gap: 8px; padding-top: 0; }
+  .controls::before { display: none; }
+  .filters { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; }
+  .chks { order: 0; }
+  .filters .seg, #collSeg { margin-right: -16px; max-width: calc(100% + 16px); border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .listhead { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; width: 100%; }
+  .listhead .lh-text { flex: 1 1 0; }
+  .listhead .spacer { display: none; }
+  .pack, .chks .sr, #cLib { display: none; }
+  .licnote:not([open]) summary { font-size: 0; gap: 0; }
+  .licnote summary::before { width: 20px; height: 20px; font-size: 11px; }
   .seg, .presets { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
   .seg::-webkit-scrollbar, .presets::-webkit-scrollbar { display: none; }
   .seg button, .presets button { flex: none; }
-  .search { flex: 1 1 100%; width: auto; margin-left: 0; }
-  .pack { margin-left: 0; white-space: normal; height: auto; min-height: 34px; padding-block: 6px; text-align: left; }
   .range input { width: 100px; }
-  .tab { padding: 0 10px; font-size: 13px; }
+  .tab { padding: 0 9px; font-size: 13px; }
   .styles li { grid-template-columns: 1fr auto; }
   .st-spec { grid-column: 1 / -1; }
   .d-head { flex-direction: column; }
@@ -392,95 +462,115 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 </style>
 </head>
 <body>
+<script>/* Asked while the page is still empty, when it costs nothing; an English visitor doesn't see the Mongolian labels first */
+var VIEW = { w: innerWidth, h: innerHeight }; if (matchMedia("(pointer: coarse)").matches && !("queryLocalFonts" in window)) document.documentElement.classList.add("phone"); try { if (JSON.parse(localStorage["mnff:lang"]) === "en") document.documentElement.lang = "en"; } catch (e) {}</script>
 <div class="skyline" aria-hidden="true"><svg viewBox="0 0 2000 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="1262" cy="118" r="26" style="fill:color-mix(in srgb,var(--star) 30%,var(--bg))"/><path d="M0 300V226C120 222 220 206 330 200S520 182 640 170S800 146 900 142S1080 132 1180 128S1340 132 1440 140S1640 152 1760 162S1920 176 2000 182V300Z" style="fill:color-mix(in srgb,var(--ink) 5%,var(--bg))"/><path d="M0 300V258C90 252 180 244 280 246S470 262 600 274L640 300ZM680 300C730 288 772 256 806 230C826 215 846 209 870 209S914 215 934 230C968 256 1010 288 1060 300ZM1440 300C1520 270 1620 236 1760 228S1940 236 2000 240V300Z" style="fill:color-mix(in srgb,var(--ink) 7.5%,var(--bg))"/><path d="M844 214L794 284" fill="none" style="stroke:var(--bg)" stroke-width="2.4" stroke-dasharray="2 1.6" opacity=".8"/><path d="M432 254h38v46h-38ZM474 244h32v56h-32ZM510 258h42v42h-42ZM1176 238h34v62h-34ZM1214 228h28v72h-28ZM1500 244h36v56h-36ZM1540 254h30v46h-30ZM928 300C946 286 953 256 953 206V95Q953 89 959 89H982V77Q982 72 987 72H995Q1000 72 1000 77V272Q1001 288 1006 300Z" style="fill:color-mix(in srgb,var(--ink) 10%,var(--bg))"/><path d="M967 92V236M982.5 90V236" fill="none" style="stroke:var(--bg)" stroke-width="1.4" opacity=".4"/><path d="M614 300L618.5 238H721.5L726 300ZM614 232h112v6h-112ZM625 222h90v10h-90ZM614 219Q625 221.2 634 213H706Q715 221.2 726 219L719 224H621ZM639 201h62v13h-62ZM626 198Q640.3 200.2 652 192H688Q699.7 200.2 714 198L707 203H633ZM668.5 193V184h3V193ZM666.5 181a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0ZM839 213V200H901V213ZM835 189Q870 182 905 189L902 202Q870 207 838 202ZM1036 300V236C1036 186 1090 146 1126 114V300ZM1120 300V262H1158Q1168 262 1168 272V300ZM1268 300V258H1482V300ZM1268 258V250H1296V258ZM1454 258V250H1482V258ZM1270 250Q1282 240 1294 250ZM1456 250Q1468 240 1480 250ZM1348 258V244H1402V258ZM1356 244V238H1394V244ZM1360 238L1370 230H1380L1390 238Z" style="fill:color-mix(in srgb,var(--ink) 13%,var(--bg))"/><path d="M0 300V287C300 283 600 290 1000 289S1700 283 2000 286V300ZM292 300V275.9H336V300ZM290.5 276.4Q296.4 266.8 309.2 264.5H318.8Q331.6 266.8 337.5 276.4ZM344 300V278.5H380V300ZM342.5 279Q347.6 271 358 269.1H366Q376.4 271 381.5 279ZM1572 300V275.9H1616V300ZM1570.5 276.4Q1576.4 266.8 1589.2 264.5H1598.8Q1611.6 266.8 1617.5 276.4ZM1624 300V277.8H1662V300ZM1622.5 278.3Q1627.8 269.9 1638.8 268H1647.2Q1658.2 269.9 1663.5 278.3ZM1670 300V275.9H1714V300ZM1668.5 276.4Q1674.4 266.8 1687.2 264.5H1696.8Q1709.6 266.8 1715.5 276.4ZM1722 300V279.1H1756V300ZM1720.5 279.6Q1725.4 272 1735.3 270.3H1742.7Q1752.6 272 1757.5 279.6ZM1599.3 260.3h2v9h-2ZM1697.3 260.3h2v9h-2Z" style="fill:color-mix(in srgb,var(--ink) 16%,var(--bg))"/><path d="M1304 262h3v24h-3ZM1316 262h3v24h-3ZM1328 262h3v24h-3ZM1408 262h3v24h-3ZM1420 262h3v24h-3ZM1432 262h3v24h-3ZM1444 262h3v24h-3ZM1355 248h3v38h-3ZM1367 248h3v38h-3ZM1380 248h3v38h-3ZM1392 248h3v38h-3ZM840 190Q870 184.6 900 190Q870 195.2 840 190Z" style="fill:var(--bg)" fill-opacity=".55"/><path d="M856 207L858.5 124L869 131L871 207Z" style="fill:color-mix(in srgb,var(--ink) 13%,var(--bg))"/><path d="M310.5 279.4h7v10.6h-7ZM359.1 281.4h5.8v8.6h-5.8ZM1590.5 279.4h7v10.6h-7ZM1640 280.9h6.1v9.1h-6.1ZM1688.5 279.4h7v10.6h-7ZM1736.3 281.8h5.4v8.2h-5.4Z" style="fill:var(--bg)"/><path d="M1304 98q5-5 10 0q5-5 10 0M1328 112q4-4 8 0q4-4 8 0M1298 122q4-4 8 0q4-4 8 0" fill="none" style="stroke:color-mix(in srgb,var(--ink) 28%,var(--bg))" stroke-width="2" stroke-linecap="round"/></svg></div>
 <div id="bar" class="bar" hidden><span></span></div>
 
 
-<div id="toolbar" class="toolbar">
-  <div class="wrap">
-    <div class="nav">
-    <div class="brand">
-      <a class="mark" href="/" aria-label="MonFont"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="currentColor"/><path d="M33 24H68V36H45V45H60V57H45V76H33Z" style="fill:var(--bg)"/></svg><span class="wm">Mon<span class="dot">Font</span></span></a>
-      <h1 class="sr" data-i18n="brand"></h1>
+<header class="nav wrap">
+  <div class="brand">
+    <a class="mark" href="/" aria-label="MonFont"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="currentColor"/><path d="M33 24H68V36H45V45H60V57H45V76H33Z" style="fill:var(--bg)"/></svg><span class="wm">Mon<span class="dot">Font</span></span></a>
+    <h1 class="sr" data-i18n="brand">MonFont · Монгол фонт</h1>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist">
+    <button class="tab" role="tab" type="button" data-tab="lib"><span data-i18n="tabLib">Фонтын сан</span><b id="cLib"></b></button>
+    <button class="tab" role="tab" type="button" data-tab="mine"><span data-i18n="tabMine">Миний фонтууд</span><b id="cMine"></b></button>
+    <button class="tab" role="tab" type="button" data-tab="short"><span class="star-ic" aria-hidden="true">★</span><span data-i18n="tabShort">Жагсаалт</span><b id="cShort"></b></button>
+    <button class="tab" role="tab" type="button" data-tab="shared" hidden><span data-i18n="tabShared">Ирсэн жагсаалт</span><b id="cShared"></b></button>
+    <button class="tab" role="tab" type="button" data-tab="mogul" data-i18n="libMogul" data-i18n-title="navMogul">Mogul</button>
+  </nav>
+  <div class="top-actions">
+    <div class="lang" id="langSw" role="group" aria-label="Language / Хэл">
+      <button type="button" data-lang="mn" aria-pressed="true">МН</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <nav class="tabs" id="tabs" role="tablist">
-      <button class="tab" role="tab" type="button" data-tab="mine"><span data-i18n="tabMine"></span><b id="cMine"></b></button>
-      <button class="tab" role="tab" type="button" data-tab="lib"><span data-i18n="tabLib"></span><b id="cLib"></b></button>
-      <button class="tab" role="tab" type="button" data-tab="short"><span class="star-ic" aria-hidden="true">★</span><span data-i18n="tabShort"></span><b id="cShort"></b></button>
-      <button class="tab" role="tab" type="button" data-tab="shared" hidden><span data-i18n="tabShared"></span><b id="cShared"></b></button>
-    </nav>
-    <div class="top-actions">
-      <div class="lang" id="langSw" role="group" aria-label="Language / Хэл">
-        <button type="button" data-lang="mn" aria-pressed="true">МН</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-      <label class="btn" for="fileInput" tabindex="0" id="fileBtn" data-i18n="checkFiles"></label>
-      <input id="fileInput" type="file" multiple accept=".ttf,.otf,.ttc" hidden>
-      <button id="scanBtn" class="btn primary" type="button"></button>
+    <label class="btn" for="fileInput" tabindex="0" id="fileBtn" data-views="mine shared" data-i18n="checkFiles" hidden>Фонт файл шалгах</label>
+    <input id="fileInput" type="file" multiple accept=".ttf,.otf,.ttc" hidden>
+    <button id="scanBtn" class="btn" type="button"></button>
+  </div>
+</header>
+
+<!-- Search stays on screen while you scroll; on wide screens the sample text and size stay with it -->
+<div class="stick" id="stick"><div class="wrap stick-row">
+  <div class="search-box" role="search">
+    <svg class="mag" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="search" class="search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-controls="grid">
+    <kbd class="slash" aria-hidden="true">/</kbd>
+    <button id="searchClear" class="search-x" type="button" data-i18n-aria="clearSearch" data-i18n-title="clearSearch" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button id="moreBtn" class="more-btn" type="button" aria-expanded="false" aria-controls="filterRow tools" data-i18n-aria="filtersBtn" data-i18n-title="filtersBtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><b id="moreN" hidden></b></button>
+  </div>
+  <div class="sample-box">
+    <input id="sample" class="sample" type="text" spellcheck="false" data-i18n-aria="sampleAria">
+    <button id="sampleLink" class="sample-link" type="button" data-i18n-aria="copyTextLink" data-i18n-title="copyTextLink"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7.3l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10.5a4 4 0 0 0-5.7-.3l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="tools" id="tools">
+    <div class="presets" role="group">
+      <button type="button" data-preset="full" data-i18n="presetFull" data-i18n-title="presetFullT">Бүтэн</button>
+      <button type="button" data-preset="num">0–9 ₮</button>
+      <button type="button" data-preset="pangram" id="pangramBtn" data-i18n-title="presetPangramT"><span data-l="mn">МН</span> / <span data-l="en">EN</span></button>
     </div>
+    <label class="range"><span data-i18n="size">Хэмжээ</span> <input id="size" type="range" min="16" max="140" step="2" data-i18n-aria="size"></label>
+  </div>
+</div></div>
+
+<div class="controls wrap" id="controls">
+<div class="filters" id="filters">
+  <div class="tb-row" id="filterRow">
+    <div class="seg" id="seg" role="group" data-views="mine" hidden>
+      <button type="button" data-f="mn" data-i18n-title="segMnT"><span data-i18n="segMn">Монгол үсэгтэй</span><b></b></button>
+      <button type="button" data-f="ru" data-i18n-title="segRuT"><span data-i18n="segRu">Үсэг дутуу</span><b></b></button>
+      <button type="button" data-f="none" data-i18n-title="segNoneT"><span data-i18n="segNone">Кирилл үсэггүй</span><b></b></button>
+      <button type="button" data-f="all"><span data-i18n="segAll">Бүгд</span><b></b></button>
     </div>
-    <div class="tb" data-views="mine lib short shared">
-      <div class="tb-row">
-        <div class="sample-box">
-          <input id="sample" class="sample" type="text" spellcheck="false" data-i18n-aria="sampleAria">
-          <button id="sampleLink" class="sample-link" type="button" data-i18n-aria="copyTextLink" data-i18n-title="copyTextLink"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7.3l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10.5a4 4 0 0 0-5.7-.3l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-        <div class="presets" role="group">
-          <button type="button" data-preset="full" data-i18n="presetFull" data-i18n-title="presetFullT"></button>
-          <button type="button" data-preset="num">0–9 ₮</button>
-          <button type="button" data-preset="pangram" id="pangramBtn" data-i18n-title="presetPangramT"><span data-l="mn">МН</span> / <span data-l="en">EN</span></button>
-        </div>
-        <label class="range"><span data-i18n="size"></span> <input id="size" type="range" min="16" max="140" step="2" data-i18n-aria="size"></label>
-      </div>
-      <div class="tb-row" id="filterRow">
-        <div class="seg" id="seg" role="group" data-views="mine">
-          <button type="button" data-f="mn" data-i18n-title="segMnT"><span data-i18n="segMn"></span><b></b></button>
-          <button type="button" data-f="ru" data-i18n-title="segRuT"><span data-i18n="segRu"></span><b></b></button>
-          <button type="button" data-f="none" data-i18n-title="segNoneT"><span data-i18n="segNone"></span><b></b></button>
-          <button type="button" data-f="all"><span data-i18n="segAll"></span><b></b></button>
-        </div>
-        <div class="seg" id="licSeg" role="group" data-views="mine">
-          <button type="button" data-l="all"><span data-i18n="licSegAll"></span><b></b></button>
-          <button type="button" data-l="ads" data-i18n-title="licSegAdsT"><span data-i18n="licSegAds"></span><b></b></button>
-          <button type="button" data-l="rights"><span data-i18n="licSegRights"></span><b></b></button>
-          <button type="button" data-l="personal"><span data-i18n="licSegPersonal"></span><b></b></button>
-          <button type="button" data-l="unknown"><span data-i18n="licSegUnknown"></span><b></b></button>
-        </div>
-        <button type="button" class="info-btn" data-go="guide" data-views="mine" data-i18n-title="tabGuide" data-i18n-aria="tabGuide">i</button>
-        <div class="seg" id="kindSeg" role="group" data-views="lib">
-          <button type="button" data-k="free"><span data-i18n="libFree"></span><b></b></button>
-          <button type="button" data-k="mn"><span data-i18n="libMn"></span><b></b></button>
-          <button type="button" data-k="windows"><span data-i18n="libWin"></span><b></b></button>
-          <button type="button" data-k="paid"><span data-i18n="libPaid"></span></button>
-          <button type="button" data-k="mogul"><span data-i18n="libMogul"></span><b></b></button>
-        </div>
-        <div class="seg" id="catSeg" role="group" data-views="lib">
-          <button type="button" data-c="all"><span data-i18n="catAll"></span><b></b></button>
-          <button type="button" data-c="S"><span data-i18n="catS"></span><b></b></button>
-          <button type="button" data-c="R"><span data-i18n="catR"></span><b></b></button>
-          <button type="button" data-c="D"><span data-i18n="catD"></span><b></b></button>
-          <button type="button" data-c="H"><span data-i18n="catH"></span><b></b></button>
-          <button type="button" data-c="M"><span data-i18n="catM"></span><b></b></button>
-        </div>
-        <input id="search" class="search" type="search" data-i18n-ph="searchPh" data-i18n-aria="searchPh">
-        <label class="chk" data-views="mine lib"><input id="fTug" type="checkbox"> <span data-i18n="hasTug"></span></label>
-        <label class="chk" data-views="mine lib"><input id="fVar" type="checkbox"> <span data-i18n="variable"></span></label>
-        <label class="chk" id="hideInstLabel" data-views="lib"><input id="fHide" type="checkbox"> <span data-i18n="hideInstalled"></span></label>
-      </div>
-      <div class="tb-status">
-        <span id="status" aria-live="polite"></span>
-        <span id="status2"></span>
-        <details class="licnote" id="licNote" data-views="lib"><summary data-i18n="licInfo"></summary><p id="licNoteText"></p></details>
-        <span class="spacer"></span>
-        <a id="getAll" class="link" href="#" role="button" data-views="short"></a>
-        <button id="copyNames" class="link" type="button" data-views="short" data-i18n="copyNames"></button>
-        <button id="copyLink" class="link" type="button" data-views="short" data-i18n="copyLink"></button>
-      </div>
+    <div class="seg" id="licSeg" role="group" data-views="mine" hidden>
+      <button type="button" data-l="all"><span data-i18n="licSegAll">Бүх лиценз</span><b></b></button>
+      <button type="button" data-l="ads" data-i18n-title="licSegAdsT"><span data-i18n="licSegAds">Зар сурталчилгаанд болно</span><b></b></button>
+      <button type="button" data-l="rights"><span data-i18n="licSegRights">Лиценз хэрэгтэй</span><b></b></button>
+      <button type="button" data-l="personal"><span data-i18n="licSegPersonal">Зөвхөн хувийн</span><b></b></button>
+      <button type="button" data-l="unknown"><span data-i18n="licSegUnknown">Тодорхойгүй</span><b></b></button>
+    </div>
+    <button type="button" class="info-btn" data-go="guide" data-views="mine" data-i18n-title="tabGuide" data-i18n-aria="tabGuide" hidden>i</button>
+    <div class="seg" id="kindSeg" role="group" data-views="lib" data-i18n-aria="kindAria">
+      <button type="button" data-k="all"><span data-i18n="libAll">Бүх фонт</span><b></b></button>
+      <button type="button" data-k="free"><span data-i18n="libFree">Үнэгүй</span><b></b></button>
+      <button type="button" data-k="mn"><span data-i18n="libMn">Монгол хувилбар</span><b></b></button>
+      <button type="button" data-k="windows"><span data-i18n="libWin">Windows-тэй ирдэг</span><b></b></button>
+      <button type="button" data-k="paid"><span data-i18n="libPaid">Төлбөртэй</span></button>
+    </div>
+    <div class="chks">
+      <label class="chk" data-views="mine lib"><input id="fTug" type="checkbox"> <span data-i18n="hasTug">₮ тэмдэгтэй</span></label>
+      <label class="chk" data-views="mine lib"><input id="fVar" type="checkbox"> <span data-i18n="variable">Variable</span></label>
+      <label class="chk" id="hideInstLabel" data-views="lib"><input id="fHide" type="checkbox"> <span data-i18n="hideInstalled">Суулгасныг нуух</span></label>
     </div>
   </div>
+  <div class="seg" id="catSeg" role="group" data-views="lib" data-i18n-aria="catAria">
+    <button type="button" data-c="all"><span data-i18n="catAll">Бүгд</span><b></b></button>
+    <button type="button" data-c="S"><span data-i18n="catS">Sans serif</span><b></b></button>
+    <button type="button" data-c="R"><span data-i18n="catR">Serif</span><b></b></button>
+    <button type="button" data-c="D"><span data-i18n="catD">Чимэглэлтэй</span><b></b></button>
+    <button type="button" data-c="H"><span data-i18n="catH">Гар бичмэл</span><b></b></button>
+    <button type="button" data-c="M"><span data-i18n="catM">Monospace</span><b></b></button>
+  </div>
+  <div class="seg" id="collSeg" role="group" data-i18n-aria="collAria" data-views="lib"></div>
+</div>
+<div class="listhead" id="listHead">
+  <p class="lh-text"><span id="status" aria-live="polite"></span> <span id="status2"></span></p>
+  <details class="licnote" id="licNote" data-views="lib"><summary data-i18n="licInfo">Лиценз</summary><p id="licNoteText"></p></details>
+  <span class="spacer"></span>
+  <a id="packLink" class="link pack" href="downloads/monfont-starter-pack.zip" download hidden></a>
+  <a id="getAll" class="link" href="#" role="button" data-views="short" hidden></a>
+  <button id="copyNames" class="link" type="button" data-views="short" data-i18n="copyNames" hidden>Нэрсийг хуулах</button>
+  <button id="copyLink" class="link" type="button" data-views="short" data-i18n="copyLink" hidden>Холбоос хуулах</button>
+  <label class="sort" data-views="lib"><span class="sr" data-i18n="sortAria">Эрэмбэ</span><select id="sort">
+    <option value="best" data-i18n="sortBest">Санал болгосон</option>
+    <option value="new" data-i18n="sortNew">Шинэ нь эхэнд</option>
+    <option value="az" data-i18n="sortAz">Нэрээр (A–Z)</option>
+  </select></label>
+</div>
 </div>
 
-<section id="sharedBanner" class="wrap" data-views="shared">
+<section id="sharedBanner" class="wrap" data-views="shared" hidden>
   <div class="banner">
     <div>
       <h2 id="shTitle"></h2>
@@ -494,7 +584,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   </div>
 </section>
 
-<section id="intro" class="intro wrap">
+<section id="intro" class="intro wrap" hidden>
   <div class="intro-card">
     <div>
       <p class="intro-big" aria-hidden="true">Ө Ү ө ү</p>
@@ -513,12 +603,9 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 </section>
 
 
-<div id="collRow" class="coll-row wrap" data-views="lib" hidden>
-  <div class="seg" id="collSeg" role="group" data-i18n-aria="collAria" hidden></div>
-  <a id="packLink" class="btn small pack" href="downloads/monfont-starter-pack.zip" download hidden></a>
-</div>
-<main id="grid" class="grid wrap"></main>
-<p id="empty" class="empty wrap" hidden></p>
+<div id="empty" class="empty wrap" hidden></div>
+<main id="grid" class="wrap"></main>
+<button id="toTop" class="to-top" type="button" data-i18n-aria="toTop" data-i18n-title="toTop" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <footer class="foot wrap"><div class="foot-row"><p data-i18n-html="footer"></p><button id="supportLink" class="donate-btn" type="button" hidden><span aria-hidden="true">♥</span><span data-i18n="supportLink"></span></button></div>
 <nav class="foot-nav" data-i18n-aria="footNavAria"><a class="link" href="/font/" data-i18n="navFonts"></a><a class="link" href="/collection/" data-i18n="navColl"></a><a class="link" href="/guide/" data-i18n="navGuides"></a><a class="link" href="/mogul/" data-i18n="navMogul"></a></nav></footer>
@@ -565,7 +652,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
     <button id="gClose" class="icon-btn g-close" type="button" data-i18n-aria="close">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
-    <div id="guide" class="guide" data-i18n-html="guideHtml"></div>
+    <div id="guide" class="guide"></div>
   </div>
 </dialog>
 
@@ -1841,7 +1928,7 @@ const I18N = {
     segNoneT: "Кирилл үсэг огт байхгүй",
     licSegAll: "Бүх лиценз", licSegAds: "Зар сурталчилгаанд болно", licSegAdsT: "Нээлттэй лицензтэй эсвэл Windows-тэй хамт ирдэг фонт",
     licSegRights: "Лиценз хэрэгтэй", licSegPersonal: "Зөвхөн хувийн", licSegUnknown: "Тодорхойгүй",
-    libFree: "Үнэгүй", libMn: "Монгол хувилбар", libWin: "Windows-тэй ирдэг", libPaid: "Төлбөртэй",
+    libAll: "Бүх фонт", libFree: "Үнэгүй", libMn: "Монгол хувилбар", libWin: "Windows-тэй ирдэг", libPaid: "Төлбөртэй",
     filesH: "Зузаан бүрээр нь татах (.ttf)",
     filesNote: "Утас болон видео засварлах апп-д зузаан бүрийг тусад нь .ttf файлаар оруулах нь хамгийн амар. Татсан файлаа апп-ынхаа фонт сонгох хэсгээс нэмнэ (апп бүрт арай өөр байж болно).",
     introPhone: "Утсан дээр суулгасан фонтыг шалгах боломжгүй. <strong>Фонтын сангаас</strong> фонтоо сонгож татна уу, эсвэл .ttf файлаа сонгож Монгол үсэг бүрэн эсэхийг шалгаарай.",
@@ -1853,7 +1940,7 @@ const I18N = {
     libMnStatus: n => `Ө ө Ү ү, ₮ үсэггүй байсан ${n} нээлттэй фонтод бид эдгээр үсгийг нэмсэн. Зар сурталчилгаанд ч үнэгүй ашиглаж болно (OFL).`,
     mnBadge: "Монгол хувилбар", mnBadgeT: (b, d) => `${b} (${d}) фонтод Ө ө Ү ү ₮ нэмсэн`, mnAdditions: "Монгол үсгийг нэмсэн: MonFont",
     catAll: "Бүгд", catS: "Sans serif", catR: "Serif", catD: "Чимэглэлтэй", catH: "Гар бичмэл", catM: "Monospace",
-    searchPh: "Фонт, Mogul хайх", hasTug: "₮ тэмдэгтэй", variable: "Variable", hideInstalled: "Суулгасныг нуух",
+    hasTug: "₮ тэмдэгтэй", variable: "Variable", hideInstalled: "Суулгасныг нуух",
     copyNames: "Нэрсийг хуулах", copyLink: "Холбоос хуулах", addAll: "Миний жагсаалтад нэмэх", closeShared: "Хаах",
     alphabet: "Монгол цагаан толгой", stylesH: "Хэв маяг", licenseH: "Лиценз", copyName: "Нэр хуулах", copyCss: "CSS хуулах", close: "Хаах",
     drop: "Фонт файлаа (.ttf, .otf, .ttc) энд тавина уу",
@@ -1902,14 +1989,12 @@ const I18N = {
     mfOy: "Эх фонтод Ө Ү", mfAlt: "Үнэгүй орлох фонт", mfReplaces: "Орлох Mogul фонтууд",
     mLic: { c: "Төлбөртэй", w: "Windows-тэй ирдэг", u: "Тодорхойгүй", fc: "Үнэгүй, зар сурталчилгаанд ч болно", fp: "Зөвхөн хувийн хэрэглээнд", o: "Нээлттэй лиценз" },
     mOy: { y: "Бий", n: "Байхгүй" },
-    mogulMeta: "Mogul фонт", mogulInstead: "Орлох фонт:",
-    mogulCard: (o, m) => `Жинхэнэ нь ${o}${m ? " · " + m : ""}.`, mogulCardNone: "Эх фонт нь олдоогүй.",
     libMogul: "Mogul",
     libMogulNote: "Mogul бол Монголд түгээмэл фонтын багц. Эдгээр нь бусдын фонтуудын нэрийг сольсон хуулбар тул бид файлыг нь тараахгүй. Таны компьютерт суулгасан бол жишээ нь харагдана. Карт бүр жинхэнэ нэр, эх фонтын лиценз, үнэгүй орлох фонтыг харуулна.",
     libMogulCount: (n, k) => `${n} Mogul фонт` + (k ? ` · ${k} нь энэ компьютерт суулгасан` : ""),
     mogulNoPreview: "Энэ компьютерт суулгаагүй тул жишээ харагдахгүй.",
     mogulLicNote: "Эх фонтыг бид судалж тогтоосон. Хуулийн зөвлөгөө биш.",
-    mogulAltText: "Үнэгүй орлох фонт:", mogulCount: (n, all) => `${n} Mogul фонт` + (all > n ? ` (нийт ${all}; нэрийг нь бүтэн бичиж хайгаарай)` : ""),
+    mogulAltText: "Үнэгүй орлох фонт:",
     vPersonal: "Файлд «хувийн хэрэглээнд», «demo» эсвэл «trial» гэж бичсэн байна. Зар сурталчилгаа, захиалгат ажилд ашиглаж болохгүй.",
     vUnknown: "Файлд лицензийн мэдээлэл алга. Фонтыг хаанаас татсанаа шалгаарай.",
     licNote: "Фонтын файлд бичигдсэн мэдээлэлд үндэслэсэн. Хуулийн зөвлөгөө биш.",
@@ -1926,7 +2011,19 @@ const I18N = {
     linkCopied: "Холбоос хуулагдлаа. Хүссэн хүндээ илгээгээрэй.",
     copyTextLink: "Энэ текстээр холбоос хуулах",
     fontNotFound: "Ийм фонт олдсонгүй. Фонтын сангаас хайж үзээрэй.",
-    collAria: "Цуглуулга", collAll: "Бүгд",
+    collAria: "Цуглуулга", collAll: "Бүгд", kindAria: "Фонтын төрөл", catAria: "Ангилал",
+    searchPh: { lib: "Фонт хайх: гар бичмэл, лого…", mine: "Миний фонтоос хайх", short: "Жагсаалтаас хайх", shared: "Жагсаалтаас хайх", mogul: "Mogul фонт хайх" },
+    clearSearch: "Хайлтыг арилгах", filtersBtn: "Шүүлтүүр", toTop: "Дээш буцах",
+    sortAria: "Эрэмбэ", sortBest: "Санал болгосон", sortNew: "Шинэ нь эхэнд", sortAz: "Нэрээр (A–Z)",
+    libAllStatus: n => `Монгол үсэг бүрэн ${n} фонт. Бүгд үнэгүй, зар сурталчилгаанд ч ашиглаж болно.`,
+    libAllShort: n => `${n} фонт, бүгд үнэгүй`,
+    foundCount: n => `${n} фонт олдлоо`, foundMore: n => `Шүүлтүүргүй бол ${n}`,
+    whyBase: b => [b, " дээр суурилсан"], whyColl: c => ["«" + c + "»", " цуглуулгад бий"], whyAlt: n => [n, " фонтыг орлоно"],
+    nothing: q => `«${q}» гэсэн фонт олдсонгүй`, nothingHint: "Нэрийг нь англиар ч, кириллээр ч бичиж болно. Эсвэл эндээс сонгоод үзээрэй:",
+    nothingHere: n => `Сонгосон шүүлтүүрт таарахгүй байна. Шүүлтүүргүй бол ${n} фонт бий.`, clearFilters: "Шүүлтүүрийг арилгах",
+    tryWords: ["Гар бичмэл", "Лого", "Урилга", "Пиксел", "Serif"],
+    mogulGroup: "Mogul фонтууд · татах боломжгүй", mogulAll: n => n ? `Бүгдийг харах (${n}) →` : "Mogul хэсэг рүү →",
+    mogulHere: "Энэ компьютерт суулгасан", mogulRest: "Бусад Mogul фонт",
     packLink: (n, mb) => `Үнэгүй фонтын багц татах · ${n} фонт · ${mb} MB`,
     fontPage: "Фонтын хуудас →", mogulPage: "Дэлгэрэнгүй →",
     footNavAria: "Хуудсууд", navFonts: "Фонтууд", navColl: "Цуглуулга", navGuides: "Заавар", navMogul: "Mogul фонтууд",
@@ -1983,7 +2080,7 @@ const I18N = {
     segNoneT: "No usable Cyrillic",
     licSegAll: "Any license", licSegAds: "OK for ads", licSegAdsT: "Open-license fonts and fonts that come with Windows",
     licSegRights: "License required", licSegPersonal: "Personal/Demo", licSegUnknown: "Unknown",
-    libFree: "Free", libMn: "MN editions", libWin: "Comes with Windows", libPaid: "Paid",
+    libAll: "All fonts", libFree: "Free", libMn: "MN editions", libWin: "Comes with Windows", libPaid: "Paid",
     filesH: "Download one weight (.ttf)",
     filesNote: "Phones and video editors work best with one .ttf per weight. Import the file from your app's text font picker (the steps differ by app).",
     introPhone: "Phones can't list the fonts you have installed. Pick and download a font from the <strong>Font library</strong>, or choose a .ttf file you already have to check it for Mongolian letters.",
@@ -1995,7 +2092,7 @@ const I18N = {
     libMnStatus: n => `${n} open-license fonts that were missing Ө ө Ү ү or ₮. We added the letters in each font's own style. Free for commercial use (OFL).`,
     mnBadge: "MN edition", mnBadgeT: (b, d) => `${b} by ${d}, with Ө ө Ү ү ₮ added`, mnAdditions: "Mongolian letters added by MonFont",
     catAll: "All", catS: "Sans serif", catR: "Serif", catD: "Display", catH: "Handwriting", catM: "Monospace",
-    searchPh: "Search fonts or Mogul names", hasTug: "Has ₮", variable: "Variable", hideInstalled: "Hide installed",
+    hasTug: "Has ₮", variable: "Variable", hideInstalled: "Hide installed",
     copyNames: "Copy names", copyLink: "Copy share link", addAll: "Add to my shortlist", closeShared: "Close",
     alphabet: "Mongolian alphabet", stylesH: "Styles", licenseH: "License", copyName: "Copy name", copyCss: "Copy CSS", close: "Close",
     drop: "Drop .ttf / .otf / .ttc files to check them",
@@ -2044,14 +2141,12 @@ const I18N = {
     mfOy: "Ө Ү in the original", mfAlt: "Free look-alike", mfReplaces: "Can replace Mogul fonts",
     mLic: { c: "Paid", w: "Comes with Windows", u: "Unknown", fc: "Free, commercial use OK", fp: "Personal use only", o: "Open license" },
     mOy: { y: "Yes", n: "No" },
-    mogulMeta: "Mogul font", mogulInstead: "Replaces:",
-    mogulCard: (o, m) => `Really ${o}${m ? " · " + m : ""}.`, mogulCardNone: "Original not found yet.",
     libMogul: "Mogul",
     libMogulNote: "Mogul is a font pack common in Mongolia: other people's fonts, renamed with Ө and Ү added. We don't host the files; if one is installed on your computer, you'll see its preview. Each card shows the real name, the original's license and a free look-alike.",
     libMogulCount: (n, k) => `${n} Mogul font${n === 1 ? "" : "s"}` + (k ? ` · ${k} installed on this computer` : ""),
     mogulNoPreview: "Not installed on this computer, so no preview.",
     mogulLicNote: "Original identified by our research. Not legal advice.",
-    mogulAltText: "Free look-alike:", mogulCount: (n, all) => `${n} Mogul font${n === 1 ? "" : "s"}` + (all > n ? ` (of ${all}; type more of the name)` : ""),
+    mogulAltText: "Free look-alike:",
     vPersonal: "The file says personal use, demo or trial. Don't use it in ads or client work.",
     vUnknown: "The file has no license info. Check where you downloaded it.",
     licNote: "Based on what the font file says. Not legal advice.",
@@ -2068,7 +2163,19 @@ const I18N = {
     linkCopied: "Link copied. Send it to anyone.",
     copyTextLink: "Copy a link with this text",
     fontNotFound: "Couldn't find that font. Try searching the library.",
-    collAria: "Collections", collAll: "All",
+    collAria: "Collections", collAll: "All", kindAria: "Type of font", catAria: "Category",
+    searchPh: { lib: "Search: handwriting, logo…", mine: "Search my fonts", short: "Search this list", shared: "Search this list", mogul: "Search Mogul fonts" },
+    clearSearch: "Clear search", filtersBtn: "Filters", toTop: "Back to top",
+    sortAria: "Sort", sortBest: "Suggested", sortNew: "Newest first", sortAz: "Name (A–Z)",
+    libAllStatus: n => `${n} fonts with every Mongolian letter. All free, also for ads.`,
+    libAllShort: n => `${n} fonts, all free`,
+    foundCount: n => `${n} font${n === 1 ? "" : "s"} found`, foundMore: n => `${n} without filters`,
+    whyBase: b => ["Based on ", b], whyColl: c => ["In the collection ", "“" + c + "”"], whyAlt: n => ["Can replace ", n],
+    nothing: q => `No fonts found for “${q}”`, nothingHint: "Latin or Cyrillic spelling both work. Or try one of these:",
+    nothingHere: n => `Nothing fits the chosen filters. Without them there ${n === 1 ? "is 1 font" : "are " + n + " fonts"}.`, clearFilters: "Clear filters",
+    tryWords: ["Handwriting", "Logo", "Invitation", "Pixel", "Serif"],
+    mogulGroup: "Mogul fonts · not downloadable", mogulAll: n => n ? `See all (${n}) →` : "Mogul section →",
+    mogulHere: "Installed on this computer", mogulRest: "Other Mogul fonts",
     packLink: (n, mb) => `Download the free font pack · ${n} fonts · ${mb} MB`,
     fontPage: "Font page →", mogulPage: "More about this font →",
     footNavAria: "Pages", navFonts: "Fonts", navColl: "Collections", navGuides: "Guides", navMogul: "Mogul fonts",
@@ -2147,6 +2254,40 @@ const LIB = [
 const LIB_BY_NAME = new Map(LIB.filter(e => e.kind !== "paid").map(e => [e.family.toLowerCase(), e]));
 const FREE_COUNT = LIB.filter(e => e.kind === "free").length;
 const MN_COUNT = LIB.filter(e => e.kind === "mn").length;
+const ALL_COUNT = FREE_COUNT + MN_COUNT;   // everything you can download here
+
+// The suggested order opens with these, so the first screens mix text faces, headlines, handwriting and MN editions.
+const FIRST = ["Montserrat", "Unbounded MN", "Playfair Display", "Roboto", "Great Vibes MN", "Dela Gothic One MN", "Golos Text", "Pacifico",
+  "Cormorant Garamond", "Poppins MN", "Bebas Neue MN", "Caveat", "Rubik", "Khurim MN", "Yeseva One", "Inter", "Tuul One MN", "Lora", "Jost MN",
+  "Permanent Marker MN", "Merriweather", "Comfortaa", "Laav MN", "Open Sans", "Nunito", "Lobster", "Prata", "Sofia Sans Extra Condensed MN",
+  "Comforter Brush MN", "JetBrains Mono", "Work Sans MN", "Bogd Display MN", "Amatic SC MN", "Manrope", "Pixelify Sans MN", "EB Garamond",
+  "Oswald", "Bichig Script MN", "Climate Crisis", "PT Sans", "KJV1611 MN", "Besley MN", "Exo 2", "Rampart One MN", "Bad Script", "Raleway",
+  "Khojim MN", "Forum", "Wix Madefor Display MN", "Temdeglel MN", "Martian Mono MN", "Poiret One MN", "Rubik Wet Paint", "Philosopher",
+  "Noto Serif", "Train One MN", "Shantell Sans", "Geologica", "Tektur", "Marmelad"];
+const LAST = new Set(["Flow Circular", "Flow Block", "Flow Rounded"]);   // placeholder bars, not letters
+// The rest is dealt out evenly: each category from each source keeps its own order and is spread over the whole list,
+// so new rows in EXTRA_FREE or MN_LIB find their place by themselves. "Newest" uses that both lists grow at the end.
+const ORDER = (() => {
+  const all = LIB.filter(e => e.kind === "free" || e.kind === "mn"), rest = LIB.filter(e => e.kind === "windows");
+  const first = new Map(FIRST.map((n, i) => [n, i])), piles = new Map(), born = { extra: 0, mn: 0, google: 0 };
+  for (const e of all) {
+    e.from = e.q ? "google" : e.kind === "mn" ? "mn" : "extra";
+    e.born = born[e.from]++;
+    const k = e.cat + e.from;
+    if (!piles.has(k)) piles.set(k, []);
+    piles.get(k).push(e);
+  }
+  for (const pile of piles.values()) pile.forEach((e, i) => { e.at = first.has(e.family) ? first.get(e.family) - 1000 : LAST.has(e.family) ? 9 : (i + .5) / pile.length; });
+  const age = e => e.from === "google" ? -e.born : (e.born + 1) / born[e.from];
+  const best = [...all].sort((a, b) => a.at - b.at);
+  best.concat(rest).forEach((e, i) => { e.rank = e.q ? i / 1000 : 1 + i; });   // in a search, well-known Google families go first
+  const made = { best: best.concat(rest) };   // the other two are sorted when somebody first asks for them
+  return {
+    best: made.best,
+    get new() { return made.new || (made.new = [...all].sort((a, b) => age(b) - age(a)).concat(rest)); },
+    get az() { const by = new Intl.Collator("en", { numeric: true }).compare; return made.az || (made.az = [...all].sort((a, b) => by(a.family, b.family)).concat(rest)); },
+  };
+})();
 // Phones can't list installed fonts, so they start on the library and check font files instead.
 const PHONE = matchMedia("(pointer: coarse)").matches && !("queryLocalFonts" in window);
 document.documentElement.classList.toggle("phone", PHONE);
@@ -2154,7 +2295,7 @@ const IS_WINDOWS = /Windows/i.test(navigator.userAgentData?.platform || navigato
 
 const state = {
   lang: store.get("lang", "mn") === "en" ? "en" : "mn",
-  view: "mine",
+  view: "lib",
   families: [],
   scanned: false,
   scanning: false,
@@ -2162,20 +2303,24 @@ const state = {
   installed: new Set(),
   filter: store.get("filter", "mn"),
   lic: "all",
-  kind: "free",
+  kind: "all",
+  qKind: "all",   // the type chosen while searching: every search starts over all fonts
   cat: "all",
+  sort: "best",
   coll: null,   // slug of the chosen collection (data/collections.json), or null
-  q: "",
+  q: "",        // what is typed in the search box now, lower case
+  qs: {},       // each tab keeps its own search text
   tugrik: false,
   variable: false,
   hideInstalled: false,
   sample: store.get("sample", PRESETS.sentence),
-  size: store.get("size", 48),
+  size: store.get("size", PHONE ? 40 : 48),
   shortlist: new Set(store.get("shortlist", [])),
   shared: null,
   note: null,
 };
 const cardRef = new WeakMap();
+const spare = window.requestIdleCallback ? fn => requestIdleCallback(fn, { timeout: 3000 }) : fn => setTimeout(fn, 200);   // work that can wait
 // assets/get.js is deferred: a ?font= link can open the details before it has run
 const getReady = new Promise(r => document.addEventListener("DOMContentLoaded", r, { once: true }));
 
@@ -2298,18 +2443,22 @@ function showNote(kind, err) {
 
 function setProgress(done, total) {
   const bar = $("#bar");
+  if (state.view !== "mine") { bar.hidden = true; return; }   // the library stays as it is while a scan runs behind it
   bar.hidden = done >= total;
   bar.firstElementChild.style.transform = `scaleX(${total ? done / total : 0})`;
   if (done < total) $("#status").textContent = t("scanning", done, total);
 }
 
-async function scanInstalled() {
+// behind: started by the page itself, so it never pulls the visitor out of the library
+async function scanInstalled(behind) {
   if (state.scanning) return;
-  if (!("queryLocalFonts" in window)) { showNote(scanBlocker()); setView("mine"); return; }
+  const go = () => { if (behind !== true) setView(state.view === "shared" ? "shared" : "mine"); };
+  const stop = (kind, e) => { showNote(kind, e); if (behind !== true) setView("mine"); };
+  if (!("queryLocalFonts" in window)) { stop(scanBlocker()); return; }
   let list;
   try { list = await window.queryLocalFonts(); }
-  catch (e) { showNote(e && (e.name === "SecurityError" || e.name === "NotAllowedError") ? "denied" : "error", e); setView("mine"); return; }
-  if (!list.length) { showNote("denied"); setView("mine"); return; }
+  catch (e) { stop(e && (e.name === "SecurityError" || e.name === "NotAllowedError") ? "denied" : "error", e); return; }
+  if (!list.length) { stop("denied"); return; }
 
   state.scanning = true;
   state.note = null;
@@ -2324,7 +2473,8 @@ async function scanInstalled() {
   const fams = [...byFam.values()];
   for (const f of fams) { f.faces.sort((a, b) => styleRank(a.style) - styleRank(b.style)); f.rep = pickRep(f.faces); }
   state.families = state.families.filter(f => f.source === "file").concat(fams);
-  render();
+  go();
+  if (behind === true && state.view !== "lib") render();
 
   let done = 0;
   setProgress(0, fams.length);
@@ -2357,6 +2507,7 @@ async function scanInstalled() {
   for (const f of all) f.licInfo = licenseFor(f);
   state.families = state.families.filter(f => f.source === "file").concat(all);
   state.installed = new Set(all.map(f => f.name.toLowerCase()));
+  if (MOGUL.rows) for (const r of MOGUL.rows) r.local = state.installed.has("mogul " + r[0].toLowerCase());
   for (const e of LIB) if (e.el) fillLibBadges($(".badges", e.el), e);
 
   state.scanning = false;
@@ -2502,19 +2653,25 @@ function fillLibBadges(box, e) {
 function setStar(btn, name) {
   const on = state.shortlist.has(name);
   btn.dataset.name = name;
-  btn.innerHTML = STAR;
+  if (!btn.firstChild) btn.innerHTML = STAR;
   btn.setAttribute("aria-pressed", String(on));
   btn.setAttribute("aria-label", on ? t("starRemove", name) : t("starAdd", name));
   btn.title = btn.getAttribute("aria-label");
 }
 
-function cardShell(name, metaText, withStar = true) {
-  const el = document.createElement("article");
-  el.className = "card";
-  el.innerHTML = `<div class="card-h"><span class="name"></span><span class="meta"></span>${withStar ? '<button class="star" type="button"></button>' : ""}</div><div class="spec"></div><div class="card-f"><div class="badges"></div></div>`;
-  $(".name", el).textContent = name;
-  $(".meta", el).textContent = metaText;
-  if (withStar) setStar($(".star", el), name);
+// Parsed once and cloned: a card costs a fraction of what parsing its HTML each time would
+const SHELL = (() => {
+  const d = document.createElement("template");
+  d.innerHTML = `<article class="card"><div class="card-h"><span class="name"></span><button class="name" type="button"></button><span class="meta"></span><button class="star" type="button">${STAR}</button></div><p class="alias"></p><div class="spec"></div><div class="card-f"><div class="badges"></div></div></article>`;
+  return d.content.firstElementChild;
+})();
+function cardShell(name, metaText, withStar = true, opens = false) {
+  const el = SHELL.cloneNode(true), [text, btn, meta, star] = el.firstChild.children;
+  (opens ? text : btn).remove();
+  (opens ? btn : text).textContent = name;
+  meta.textContent = metaText;
+  if (withStar) { setStar(star, name); el.star = star; } else star.remove();
+  el.setAttribute("aria-label", name);
   return el;
 }
 
@@ -2535,7 +2692,7 @@ function addLink(el, href, text, title) {
 // (built by tools/build_mogul.py) says what each one really is. Row: [name without "Mogul ", real name ("" = not
 // found), designer, maker, licence c/w/u/fc/fp/o, official URL, original has Ө/Ү y/n/u, free look-alike, confidence h/m/l,
 // short real name, short maker]
-const MOGUL = { rows: null, byKey: new Map(), alts: new Map(), p: null };
+const MOGUL = { rows: null, byKey: new Map(), alts: new Map(), p: null };   // alts: free look-alike → rows it can replace
 const mogulKey = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
 const isMogulName = n => /^mogul\s/i.test(n || "");
 function loadMogul() {
@@ -2545,11 +2702,13 @@ function loadMogul() {
       MOGUL.rows = d.rows;
       for (const r of d.rows) {
         MOGUL.byKey.set(mogulKey(r[0]), r);
-        if (r[7]) { const k = r[7].toLowerCase(); if (!MOGUL.alts.has(k)) MOGUL.alts.set(k, []); MOGUL.alts.get(k).push(r[0]); }
+        if (r[7]) { const k = r[7].toLowerCase(); if (!MOGUL.alts.has(k)) MOGUL.alts.set(k, []); MOGUL.alts.get(k).push(r); }
+        if (state.scanned) r.local = state.installed.has("mogul " + r[0].toLowerCase());
       }
       for (const f of state.families) if (isMogulName(f.name)) f.el = null;   // rebuild with the real name
-      for (const e of LIB) if (MOGUL.alts.has(e.family.toLowerCase())) e.el = null;
-      render();
+      FIND.last = null;
+      indexLater();
+      if (state.view === "mogul" || state.q || state.families.length) render();
     })
     .catch(() => {}));
 }
@@ -2565,18 +2724,23 @@ function mogulFor(name) {
     s = shorter;
   }
 }
-// Library entries a Mogul search should also find: "kudri" → Old Standard TT (replaces Mogul Kudriashov)
-function mogulAltsMatching(e, q) {
-  const names = MOGUL.alts.get(e.family.toLowerCase());
-  if (!names || !q) return [];
-  const qq = q.replace(/^mogul\s*/, "");
-  return qq ? names.filter(n => ("mogul " + n).toLowerCase().includes(q) || n.toLowerCase().includes(qq)) : names;
-}
-function mogulMatches(q) {
-  if (!MOGUL.rows || q.length < 3) return [];
-  const qq = q.replace(/^mogul\s*/, "");
-  if (!qq && !/^mog/.test(q)) return [];
-  return MOGUL.rows.filter(r => !qq || ("mogul " + r[0]).toLowerCase().includes(q) || r[0].toLowerCase().includes(qq));
+// Which Mogul fonts are installed here? Without a scan we can only measure text, so ask about 40 names at once:
+// one measurement usually says "none of these", and only a group that answers is split further.
+function findMogulLocal() {
+  const todo = (MOGUL.rows || []).filter(r => r.local === undefined);
+  if (!todo.length) return;
+  if (PHONE) { for (const r of todo) r.local = false; return; }
+  const ctx = document.createElement("canvas").getContext("2d"), text = "Өндөр Үүлс Mmwil 0123";
+  ctx.font = "40px monospace";
+  const none = ctx.measureText(text).width;
+  const look = rows => {
+    ctx.font = "40px " + rows.map(r => cssStr("Mogul " + r[0])).join(",") + ",monospace";
+    if (ctx.measureText(text).width === none) { for (const r of rows) r.local = false; return; }
+    if (rows.length === 1) { rows[0].local = true; return; }
+    const m = rows.length >> 1;
+    look(rows.slice(0, m)); look(rows.slice(m));
+  };
+  for (let i = 0; i < todo.length; i += 40) look(todo.slice(i, i + 40));
 }
 // The one-line "Really: Kudryashev · ParaType" under a Mogul name
 function mogulLine(r) {
@@ -2604,40 +2768,44 @@ function openAlt(name) {
 function mogulLicBadge(box, r) {
   if (r[1]) badge(box, t("mLic")[r[4]], r[4] === "fc" || r[4] === "o" ? "lic-free" : r[4] === "fp" ? "bad" : r[4] === "c" ? "warn" : r[4] === "w" ? "info" : "");
 }
-// The Mogul tab: every Mogul font as a library card. We never host the files, so the preview uses the
-// visitor's own installed copy when there is one (like the Windows tab).
-function mogulTabRows() {
-  if (!MOGUL.rows) return [];
-  const q = state.q, qq = q.replace(/^mogul\s*/, "");
-  const rows = MOGUL.rows.filter(r => !q || ("mogul " + r[0]).toLowerCase().includes(q) || (qq && (r[0].toLowerCase().includes(qq) || r[1].toLowerCase().includes(qq))));
-  for (const r of rows) if (r.local === undefined) r.local = hasLocalFont("Mogul " + r[0]);
-  return rows.sort((a, b) => (b.local - a.local) || a[0].localeCompare(b[0]));
-}
+// The Mogul tab and the Mogul group under a search. We never host the files, so there is a preview only when the
+// visitor has the font installed; every other row is a short card: the real name and the free look-alike.
 function buildMogulLibCard(r) {
-  const name = "Mogul " + r[0];
-  const el = cardShell(name, t("mogulMeta"), false);
-  const btn = document.createElement("button");
-  btn.className = "name"; btn.type = "button"; btn.textContent = name;
-  $(".name", el).replaceWith(btn);
-  $(".card-h", el).after(mogulLine(r));
+  const el = r.local ? cardShell("Mogul " + r[0], "", false, true) : buildMogulMini(r);
+  if (!r.local) return el;
+  $(".alias", el).replaceWith(mogulLine(r));
   const spec = $(".spec", el);
-  if (r.local) {
-    spec.classList.add("click");
-    fillSpec(spec, { css: cssStr(name) }, sampleText());
-  } else {
-    spec.classList.add("text");
-    spec.append(t("mogulNoPreview"));
-    if (r[7]) spec.append(" " + t("mogulAltText") + " ", altButton(r[7]));
-  }
-  const box = $(".badges", el);
-  mogulLicBadge(box, r);
-  if (r.local) badge(box, t("installed"), "have", t("installedT"));
-  if (r[5]) addLink(el, r[5], t("info"), t("mfSource"));
-  cardRef.set(el, { kind: "moglib", r });
+  spec.classList.add("click");
+  fillSpec(spec, { css: cssStr("Mogul " + r[0]) }, sampleText());
+  el.drawn = sampleText();
+  mogulFoot(el, r);
   return el;
+}
+function buildMogulMini(r) {
+  const el = cardShell("Mogul " + r[0], "", false, true);
+  el.classList.add("mini");
+  $(".alias", el).replaceWith(mogulLine(r));
+  $(".spec", el).remove();
+  mogulFoot(el, r);
+  return el;
+}
+function mogulFoot(el, r) {
+  const box = $(".badges", el);
+  if (r[7]) {
+    const s = document.createElement("span");
+    s.className = "fact";
+    s.append(t("mogulAltText") + " ", altButton(r[7]));
+    box.append(s);
+  }
+  const lic = document.createElement("span");
+  lic.className = "meta";
+  if (r[1]) lic.textContent = t("mLic")[r[4]];
+  $(".card-f", el).append(lic);
+  cardRef.set(el, { kind: "moglib", r });
 }
 function openMogulDetail(r) {
   const name = "Mogul " + r[0];
+  if (r.local === undefined) r.local = !PHONE && hasLocalFont(name);
   const scanned = state.families.find(f => f.source === "installed" && f.status !== "pending" && f.name.toLowerCase() === name.toLowerCase());
   if (scanned) { openDetail(scanned); return; }
   const css = r.local ? cssStr(name) : null;
@@ -2648,20 +2816,6 @@ function openMogulDetail(r) {
     licInfo: { kind: "rights", mogul: true, owner: "Mogul" },
     libLicense: { designer: r[2], license: t("mLic")[r[4]], source: r[5] }, licNoteKey: "mogulLicNote",
   });
-}
-// Library search hit for a Mogul name we may not have installed
-function buildMogulCard(r) {
-  const el = cardShell("Mogul " + r[0], t("mogulMeta"), false);
-  const spec = $(".spec", el);
-  spec.classList.add("text");
-  spec.append(r[1] ? t("mogulCard", r[9] || r[1], r[10]) + (r[8] === "l" ? " (" + t("mogulGuess") + ")" : "") : t("mogulCardNone"));
-  if (r[7]) spec.append(" " + t("mogulAltText") + " ", altButton(r[7]));
-  const box = $(".badges", el);
-  mogulLicBadge(box, r);
-  if (r[6] === "y") badge(box, t("mfOy") + " ✓", "ok");
-  if (r[5]) addLink(el, r[5], t("info"), t("mfSource"));
-  cardRef.set(el, { kind: "mogul", r });
-  return el;
 }
 // Detail view: what a Mogul font really is, or which Mogul fonts a library font can replace
 function fillMogul(f) {
@@ -2706,21 +2860,20 @@ function fillMogul(f) {
     if (!names) return;
     const p = document.createElement("p");
     p.className = "dl-note";
-    p.textContent = t("mfReplaces") + ": " + names.map(n => "Mogul " + n).join(", ");
+    p.textContent = t("mfReplaces") + ": " + names.map(r => "Mogul " + r[0]).join(", ");
     box.append(p);
     box.hidden = false;
   }
 }
 
 function buildLocalCard(f) {
-  const el = cardShell(f.name, f.source === "file" ? "" : t("styles", f.faces.length));
-  const nameEl = $(".name", el), btn = document.createElement("button");
-  btn.className = "name"; btn.type = "button"; btn.textContent = f.name;
-  nameEl.replaceWith(btn);
-  if (isMogulName(f.name)) $(".card-h", el).after(mogulLine(mogulFor(f.name)));
+  const el = cardShell(f.name, f.source === "file" ? "" : t("styles", f.faces.length), true, true);
+  if (isMogulName(f.name)) $(".alias", el).replaceWith(mogulLine(mogulFor(f.name)));
+  else { const r = (f.rep && f.rep.result) || f; $(".alias", el).textContent = r.designer || r.manufacturer || ""; }
   const spec = $(".spec", el);
   spec.classList.toggle("click", !!f.css);
   fillSpec(spec, f, sampleText());
+  el.drawn = sampleText();
   fillBadges($(".badges", el), f);
   if (f.licInfo) $(".meta", el).after(licDot(f.licInfo));
   const copy = document.createElement("button");
@@ -2845,23 +2998,38 @@ function buildLibCard(e) {
     cardRef.set(el, { kind: "paid", e });
     return el;
   }
-  const el = cardShell(e.family, t(CAT_KEY[e.cat]));
-  const btn = document.createElement("button");
-  btn.className = "name"; btn.type = "button"; btn.textContent = e.family;
-  $(".name", el).replaceWith(btn);
-  if (MOGUL.alts.has(e.family.toLowerCase())) $(".card-h", el).after(mogulLine(null));   // filled when a Mogul search hits it
+  const el = cardShell(e.family, t(CAT_KEY[e.cat]), true, true);
   const spec = $(".spec", el);
   spec.classList.add("click");
-  spec.textContent = sampleText();   // the font comes with drawCard()
+  // no text yet: drawCard() brings it together with the font, so it isn't laid out twice
   spec.classList.add("pending");
   fillLibBadges($(".badges", el), e);
   $(".meta", el).after(licDot(e.kind === "windows" ? { kind: "windows" } : { kind: "free", name: e.lic }));
-  if (e.kind === "mn") btn.title = t("mnBadgeT", e.basedOn, e.designers);
+  if (e.kind === "mn") $(".name", el).title = t("mnBadgeT", e.basedOn, e.designers);
   if (e.kind === "windows") addLink(el, e.url, t("info"));
   else addLink(el, e.url, t("getFont"), t("getFontT")).dataset.get = slugOf(e.family);
   cardRef.set(el, { kind: "lib", e });
   io.observe(el);
   return el;
+}
+
+// The line under the name: who made it, or for our own editions the original font. In a search it says why the font
+// was found, when that isn't the name.
+function dressLibCard(el, e) {
+  const why = (state.view === "lib" && state.q && FIND.why.get(e)) || null, key = why ? why.k + "|" + why.n : "";
+  if (el.why === key) return;
+  el.why = key;
+  const line = $(".alias", el), meta = $(".meta", el), mark = x => { const m = document.createElement("mark"); m.textContent = x; return m; };
+  const cat = t(CAT_KEY[e.cat]);
+  meta.replaceChildren(why && why.k === "cat" ? mark(cat) : cat);
+  if (why && why.k === "maker") {
+    const rest = makersOf(e).filter(x => x !== why.n).join(", ");
+    line.replaceChildren(mark(why.n), rest && ", " + rest);
+  } else if (why && (why.k === "base" || why.k === "coll" || why.k === "alt")) {
+    const key = { base: "whyBase", coll: "whyColl", alt: "whyAlt" }[why.k];
+    line.replaceChildren(...t(key, why.n).map(x => x.includes(why.n) ? mark(x) : x));
+  } else line.textContent = e.kind === "mn" ? t("whyBase", e.basedOn).join("") : e.kind === "windows" ? "Microsoft · " + t("libWin") : e.designers || "";
+  line.title = line.textContent;
 }
 
 function buildSubmitCard() {
@@ -2882,13 +3050,13 @@ function buildGhostCard(name) {
 }
 
 // A shortlisted or shared name becomes whichever card we can show for it.
-function resolveName(name) {
+function resolveName(name, old) {
   const lc = name.toLowerCase();
   const f = state.families.find(x => x.status !== "pending" && x.name.toLowerCase() === lc);
-  if (f) return f.el || (f.el = buildLocalCard(f));
+  if (f) return f.el && f.el.drawn === sampleText() ? f.el : (f.el = buildLocalCard(f));
   const e = LIB_BY_NAME.get(lc);
   if (e) return e.el || (e.el = buildLibCard(e));
-  return buildGhostCard(name);
+  return old && old.ghost === state.scanned ? old : Object.assign(buildGhostCard(name), { ghost: state.scanned });
 }
 
 // ---------- collections + starter pack ----------
@@ -2901,9 +3069,11 @@ function loadCollections() {
       COLL.list = (d.collections || []).filter(c => c && c.slug && Array.isArray(c.fonts));
       for (const c of COLL.list) COLL.bySlug.set(c.slug, c);
       if (state.coll && !COLL.bySlug.has(state.coll)) { state.coll = null; setParam("c", null); }
-      render();
+      FIND.last = null;
+      fillCollChips();
+      if (state.view === "lib" && (state.coll || state.q)) render();
     })
-    .catch(() => {}));
+    .catch(() => { $("#collSeg").hidden = COLL.failed = true; }));
 }
 const collText = (c, key) => (c[key] && (c[key][state.lang] || c[key].mn)) || "";
 const activeColl = () => (state.coll && COLL.bySlug.get(state.coll)) || null;
@@ -2916,6 +3086,7 @@ function fillCollChips() {
     return b;
   };
   $("#collSeg").replaceChildren(mk("all", t("collAll")), ...COLL.list.map(c => mk(c.slug, collText(c, "name") || c.slug)));
+  setSeg("#collSeg", "s", state.coll && !state.q ? state.coll : "all");
 }
 function setColl(slug) {
   state.coll = slug && slug !== "all" ? slug : null;
@@ -2930,21 +3101,325 @@ function loadPack() {
       if (!d || !d.file || !Array.isArray(d.families) || !d.families.length) return;
       PACK.info = d;
       $("#packLink").href = d.file;
-      render();
+      showPack();
     })
     .catch(() => {}));
 }
 
+function showPack() {
+  const a = $("#packLink");
+  a.hidden = !PACK.info || state.view !== "lib" || !!state.q || !!state.coll || state.kind === "windows" || state.kind === "paid";
+  if (PACK.info) setText(a, t("packLink", PACK.info.families.length, (PACK.info.bytes / 1048576).toFixed(1)));
+}
+
+// ---------- search ----------
+// One index over every font, built once. A font is found by its name, the original it is based on, the Mogul or
+// commercial font it can replace, its designers, and words for what it looks like or is good for, in both languages.
+// Names are also compared by sound, so «монсеррат» finds Montserrat, and small typos are forgiven last of all.
+const plain = s => /^[\x00-\x7f]*$/.test(s) ? s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()   // most names: no accents to take off
+  : s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}₮]+/gu, " ").trim();
+const IS_CYR = /[а-яөү]/;
+const CYR_SOUND = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ж: "j", з: "z", и: "i", к: "k", л: "l", м: "m", н: "n", о: "o", ө: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ү: "u", ф: "f", х: "h", ц: "s", ч: "C", ш: "X", щ: "X", ы: "i", э: "e", ю: "iu", я: "ia" };
+// How a word sounds, the same for both alphabets: "Khurts" and «Хурц», "Pacifico" and «Пасифико» come out equal
+const SOUNDS = new Map();   // "sans", "mono", "one"… come back hundreds of times
+function soundWord(word) {
+  let w = SOUNDS.get(word);
+  if (w !== undefined) return w;
+  w = IS_CYR.test(word) ? word.replace(/дж/g, "ж").replace(/[а-яөү]/g, c => CYR_SOUND[c] || "")
+    : word.replace(/x/g, "ks").replace(/t?sch|sh/g, "X").replace(/t?ch/g, "C").replace(/ck/g, "k").replace(/qu/g, "kv").replace(/q/g, "k").replace(/ph/g, "f")
+      .replace(/kh/g, "h").replace(/th/g, "t").replace(/zh|dj/g, "j").replace(/t[sz]/g, "s").replace(/gh/g, "g").replace(/wh?/g, "v")
+      .replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/y/g, "i");
+  w = w.replace(/(.)\1+/g, "$1");
+  SOUNDS.set(word, w);
+  return w;
+}
+// A text ready for matching: one string without spaces, and where its words start ("JetBrains" is two words)
+function spell(s, sound) {
+  const words = plain(s.replace(/([a-z])([A-Z])/g, "$1 $2")).split(" ").map(w => sound ? soundWord(w) : w), at = [];
+  let sq = "";
+  for (const w of words) { at.push(sq.length); sq += w; }
+  return { sq, at, base: sq.endsWith("mn") ? sq.slice(0, -2) : sq };
+}
+// 0 the whole name, 1 its first word, 1.2 another whole word, 1.4 the beginning, 2 the beginning of a word, 3 inside, -1 no
+function place(x, q) {
+  let i = x.sq.indexOf(q);
+  if (i < 0) return -1;
+  if (x.sq === q || x.base === q) return 0;
+  let best = q.length > 2 ? 3 : -1;
+  for (; i >= 0; i = x.sq.indexOf(q, i + 1)) {
+    const w = x.at.indexOf(i);
+    if (w < 0) continue;
+    const whole = i + q.length === x.sq.length || x.at.includes(i + q.length), p = whole ? (i ? 1.2 : 1) : i ? 2 : 1.4;
+    if (best < 0 || p < best) best = p;
+  }
+  return best;
+}
+// Spelling distance between q and the beginning of a word in x; a wrong vowel costs half. Stops as soon as it passes `max`.
+const isVowel = c => c === "a" || c === "e" || c === "i" || c === "o" || c === "u";
+const ROWS = [new Float32Array(48), new Float32Array(48), new Float32Array(48)];
+function distance(q, x, max) {
+  let least = 99;
+  for (const from of x.at) {
+    const m = q.length, n = Math.min(x.sq.length - from, m + 2, 46);
+    if (n < m - 2) continue;
+    let [p2, p, c] = ROWS;
+    const skew = q[0] === x.sq[from] ? 0 : .5;
+    for (let j = 0; j <= n; j++) p[j] = j;
+    for (let i = 1, low; i <= m; i++) {
+      const a = q[i - 1], drop = isVowel(a) ? .7 : 1;
+      low = c[0] = p[0] + drop;
+      for (let j = 1; j <= n; j++) {
+        const b = x.sq[from + j - 1];
+        let v = a === b ? p[j - 1] : Math.min(p[j - 1] + (isVowel(a) && isVowel(b) ? .5 : 1), p[j] + drop, c[j - 1] + (isVowel(b) ? .7 : 1));
+        if (i > 1 && j > 1 && a === x.sq[from + j - 2] && q[i - 2] === b) v = Math.min(v, p2[j - 2] + .8);
+        c[j] = v;
+        if (v < low) low = v;
+      }
+      [p2, p, c] = [p, c, p2];
+      if (low + skew > max) { p = null; break; }
+    }
+    if (p) for (let j = Math.max(1, m - 2); j <= n; j++) least = Math.min(least, p[j] + skew);
+  }
+  return least <= max ? least : 99;
+}
+
+// Words that describe fonts rather than name them. Each points at a category (S R D H M), a collection (slug),
+// a type of font (mn, windows, any) or a pattern in the names.
+const WORDS = [
+  ["S", "sans serif|sans|grotesk|grotesque|санс сериф|санс|гротеск|хөлгүй|энгийн"],
+  ["R", "serif|antiqua|roman|сериф|антиква|хөлтэй|сонгодог"],
+  ["D", "display|decorative|headline|title|fancy|чимэглэлтэй|чимэглэл|чимэглэсэн|гоёмсог|гоё|гарчиг|гарчгийн|декоратив|дисплей|хөгжилтэй"],
+  ["H", "handwriting|handwritten|hand|script|cursive|calligraphy|brush|гар бичмэл|гараар бичсэн|гар|бичмэл|каллиграф|бийр|уран бичлэг|тэмдэглэл|курсив"],
+  ["M", "monospace|monospaced|mono|code|coding|programming|typewriter|моноспейс|моно|код|кодчилол|программчлал|бичгийн машин"],
+  ["thumbnail", "thumbnail|youtube|cover|ютүб|ютуб|нүүр зураг|ковер"],
+  ["captions", "caption|captions|subtitle|subtitles|video|tiktok|reels|видео|хадмал|субтитр|рийл|тикток"],
+  ["posters", "poster|banner|ad|ads|advertising|постер|баннер|зарын самбар|зар|сурталчилгаа|зар сурталчилгаа|реклам"],
+  ["logos", "logo|logotype|brand|branding|лого|брэнд|бренд"],
+  ["invitations", "invitation|invitations|greeting|card|wedding|birthday|урилга|мэндчилгээ|хурим|хуримын урилга|төрсөн өдөр|ил захидал"],
+  ["menus", "menu|price|price list|restaurant|меню|цэс|хоолны цэс|үнэ|үнийн жагсаалт|ресторан|кафе"],
+  ["school", "school|presentation|slides|essay|book|сургууль|илтгэл|реферат|дипломын ажил|презентаци|ном|хичээл"],
+  ["web", "web|website|app|ui|вэб|веб|сайт|апп"],
+  ["avant-garde", "avant garde|weird|odd|experimental|авангард|хачин|сонин"],
+  ["pixel", "retro|game|8 bit|8bit|ретро|тоглоом|8 бит"],
+  [/pixel|bitmap|\bdot|matrix|8bit|8x|9x9|7x7|galmuri|tiny5|press start|bit\b|bits\b/i, "pixel|пиксел|пиксель|цэгэн"],
+  [/round|maru|comfortaa|nunito|toirog/i, "round|rounded|дугуй|бөөрөнхий|мохоо"],
+  [/condensed|narrow|compressed|bebas|oswald|nariin/i, "condensed|narrow|нарийн|шахсан|шахмал"],
+  [/black|heavy|\bbold|unbounded|dela gothic|tuul|\bbuduun|\bkhund|climate/i, "bold|heavy|thick|бүдүүн|зузаан|тод"],
+  [/slab|kelly|kherlen/i, "slab|слаб"],
+  ["mn", "mn хувилбар|монгол хувилбар|mongolian edition|mongolian editions|mn edition|mn editions"],
+  ["windows", "windows|windows тэй ирдэг|microsoft|майкрософт|виндовс"],
+  ["any", "free|mongolian|cyrillic|үнэгүй|монгол|монгол фонт|кирилл|крилл|кирил"],
+].map(([to, words]) => ({ to, words: words.split("|").map(w => plain(w).replace(/ /g, "")) }));
+const FILLER = new Set(["font", "fonts", "фонт", "фонтууд", "фонтын", "үсэг", "шрифт"]);
+
+const FIND = { list: [], rows: 0, why: new Map(), last: null, out: null };
+const makersOf = e => e.makers || (e.makers = (e.designers || "").split(/[,;]\s*(?![^(]*\))/).map(x => x.trim()).filter(Boolean));
+function indexFont(e) {
+  const x = { e, name: spell(e.family), sound: spell(e.family, true), makers: makersOf(e).map(n => [n, spell(n)]), alts: [], altSounds: [] };
+  if (e.basedOn) { x.base = spell(e.basedOn); x.baseSound = spell(e.basedOn, true); }
+  x.all = [x.name.sq, x.base ? x.base.sq : "", ...x.makers.map(m => m[1].sq)].join(" ");   // one string that says "can't match" at once
+  FIND.list.push(e.found = x);
+}
+function indexMogul(r) {   // the Mogul and commercial names a library font can stand in for
+  r.name = spell(r[0]); r.sound = spell(r[0], true);
+  if (r[1]) { r.real = spell(r[9] || r[1]); r.realSound = spell(r[9] || r[1], true); }
+  const e = r[7] && LIB_BY_NAME.get(r[7].toLowerCase()), x = e && e.found;
+  if (!x) return;
+  if (r[9] && !/style|unknown/i.test(r[9])) { x.alts.push([r[9], r.real]); x.altSounds.push([r[9], r.realSound]); }
+  x.alts.push(["Mogul " + r[0], r.name]); x.altSounds.push(["Mogul " + r[0], r.sound]);
+}
+// Builds what is still missing, for `ms` at most; true when there is nothing left. A search finishes it at once.
+function buildIndex(ms = 1e9) {
+  const until = performance.now() + ms, all = ORDER.best, rows = MOGUL.rows || [];
+  while (FIND.list.length < all.length || FIND.rows < rows.length) {
+    for (let i = 0; i < 12; i++) {
+      if (FIND.list.length < all.length) indexFont(all[FIND.list.length]);
+      else if (FIND.rows < rows.length) indexMogul(rows[FIND.rows++]);
+    }
+    if (performance.now() > until) return FIND.list.length === all.length && FIND.rows === rows.length;
+  }
+  return true;
+}
+function indexLater() { spare(() => { if (!buildIndex(6)) indexLater(); }); }
+// Which describing words does q mean? An exact word wins over words that only begin like it.
+function meaning(q) {
+  const cyr = IS_CYR.test(q), hit = [];
+  for (const w of WORDS) if (w.words.includes(q)) hit.push(w.to);
+  const exact = hit.length > 0;
+  if (!exact && q.length > 2) for (const w of WORDS)
+    if (w.words.some(x => x.startsWith(q) || (cyr && x.length > 3 && q.startsWith(x) && q.length - x.length < 5))) hit.push(w.to);   // «урилганд», «логонд»
+  const colls = new Map();
+  if (COLL.list) for (const c of COLL.list)
+    if (hit.includes(c.slug) || (q.length > 3 && [c.name.mn, c.name.en].some(n => n && place(spell(n), q) >= 0 && place(spell(n), q) < 3))) for (const n of c.fonts) if (!colls.has(n)) colls.set(n, c);
+  return { exact, to: hit, colls, shapes: hit.filter(x => x instanceof RegExp) };
+}
+// How well does one font match? Lower is better: 0–3 name, 4 original or replaced font, 6 designer, 7 words.
+let best = 99, why = null;
+const take = (n, k, name) => { if (n < best) { best = n; why = k && { k, n: name }; } };
+function rate(x, Q) {
+  const q = Q.q, sound = Q.sound;
+  let p = q ? place(x.name, q) : -1;
+  why = null;
+  if (p >= 0) return p;
+  if (q.length < 2) return 99;   // one letter: names only
+  best = 99;
+  if (Q.cyr) {
+    if (sound.length > 1 && (p = place(x.sound, sound)) >= 0 && (p < 3 || sound.length > 3)) take(p + .3, null);
+    if (x.base && (p = place(x.baseSound, sound)) >= 0 && (p < 3 || q.length > 3)) take(4 + p / 10, "base", x.e.basedOn);
+    if (Q.keys.length > 2 && (p = place(x.name, Q.keys)) >= 0 && p < 3) take(p + .6, null);
+  } else if (x.all.includes(q)) {
+    if (x.base && (p = place(x.base, q)) >= 0 && (p < 3 || q.length > 3)) take(4 + p / 10, "base", x.e.basedOn);
+    if (best > 6) for (const [n, sp] of x.makers) if ((p = place(sp, q)) >= 0 && (p < 3 || q.length > 3)) take(6 + p / 10, "maker", n);
+  }
+  if (x.alts.length) {
+    if (Q.alt) for (const [n, sp] of Q.cyr ? x.altSounds : x.alts) { if ((p = place(sp, Q.cyr ? Q.altSound : Q.alt)) >= 0 && (p < 3 || Q.alt.length > 3)) take(p ? 4.4 + p / 10 : 1.6, "alt", n); }
+    else if (Q.isMogul) take(5, "alt", x.alts[x.alts.length - 1][0]);
+  }
+  const M = Q.means, w = Q.cyr ? (M.exact ? 1.2 : 3.4) : 7;   // a Mongolian describing word beats names that only sound like it
+  if (M.to.length) {
+    if (M.to.includes(x.e.cat)) take(w, "cat");
+    if (M.to.includes(x.e.kind) || (x.e.kind !== "windows" && M.to.includes("any"))) take(w + .3, null);
+    for (const re of M.shapes) if (re.test(x.e.family) || (x.e.basedOn && re.test(x.e.basedOn))) take(w + .1, null);
+  }
+  const c = M.colls.size && M.colls.get(x.e.family);
+  if (c) take(w + (Q.cyr && M.exact ? -.05 : .2), "coll", collText(c, "name"));
+  return best;
+}
+// The visitor forgot to switch the keyboard: «жүмүэү» is "roboto" typed on the Mongolian layout, and the other way round
+const MN_KEYS = "фцужэнгшүзкъйыбөахролдпячёсмитьвю", EN_KEYS = "qwertyuiop[]asdfghjkl;'zxcvbnm,./";
+const swapKeys = s => [...s].map(ch => { const i = MN_KEYS.indexOf(ch), j = EN_KEYS.indexOf(ch); return i >= 0 ? EN_KEYS[i] : j >= 0 ? MN_KEYS[j] : ch; }).join("");
+
+function question(raw) {
+  const words = plain(raw).split(" "), kept = words.length > 1 ? words.filter(w => !FILLER.has(w)) : words, text = (kept.length ? kept : words).join(" ");
+  const make = t => {
+    const q = t.replace(/ /g, ""), cyr = IS_CYR.test(q), alt = q.replace(/^(mogul|могул)/, "");
+    const sound = t.split(" ").map(soundWord).join("");
+    return { q, cyr, sound, alt, altSound: sound.replace(/^mogul/, ""), isMogul: alt !== q, means: meaning(q), keys: "" };
+  };
+  const Q = make(text), parts = text.split(" ");
+  Q.parts = parts.length > 1 ? parts.map(make) : null;
+  if (Q.cyr) Q.keys = plain(swapKeys(raw.toLowerCase())).replace(/ /g, "");
+  return Q;
+}
+// → { hits: library fonts, best first; mogul: matching Mogul rows }. The last answer is kept: filters and sorting reuse it.
+function search(raw) {
+  if (FIND.last === raw) return FIND.out;
+  buildIndex();
+  let Q = question(raw), hits = [], found = 0;
+  FIND.why.clear();
+  const add = (x, n, reason) => { hits.push({ e: x.e, n: n + (x.e.kind === "windows" ? .04 : 0) }); if (reason) FIND.why.set(x.e, reason); if (n < 5) found++; };
+  const pass = () => {
+    for (const x of FIND.list) {
+      let n = rate(x, Q), reason = why;
+      if (n === 99 && Q.parts) {   // "google serif", «noto гар бичмэл»: every word has to match something
+        n = 0; reason = null;
+        for (const P of Q.parts) { const k = rate(x, P); if (k === 99) { n = 99; break; } if (k > n) { n = k; reason = why; } }
+        if (n < 99) n = n < 3 ? n + .5 : Math.min(n + .5, 8);
+      }
+      if (n < 99) add(x, n, reason);
+    }
+  };
+  if (Q.q) pass();
+  if (Q.q && !hits.length && !Q.cyr) {   // Mongolian typed on the English layout
+    const other = question(swapKeys(raw.toLowerCase()));
+    if (other.cyr) { const mine = Q; Q = other; Q.keys = ""; pass(); if (!hits.length) Q = mine; }
+  }
+  if (!found && !Q.means.exact && Q.sound.length > 3) {   // nothing by name: forgive a typo or two
+    const have = new Set(hits.map(h => h.e)), L = Q.sound.length, max = L < 5 ? .8 : L < 7 ? 1.2 : L < 9 ? 1.8 : 2.4, close = [];
+    for (const x of FIND.list) {
+      if (have.has(x.e)) continue;
+      const a = distance(Q.sound, x.sound, max), b = x.baseSound ? distance(Q.sound, x.baseSound, max) : 99;
+      let d = Math.min(a, b + .2), reason = b < a ? { k: "base", n: x.e.basedOn } : null;
+      for (const [n, sp] of x.altSounds) { const k = distance(Q.altSound, sp, max) + .2; if (k < d) { d = k; reason = { k: "alt", n }; } }
+      if (d < 90) close.push([x, d, reason]);
+    }
+    close.sort((a, b) => a[1] - b[1] || a[0].e.rank - b[0].e.rank);
+    const lim = close.length ? close[0][1] + .6 : 0;
+    for (const [x, d, reason] of close.slice(0, 12)) if (d <= lim) add(x, 8 + d / 10, reason);
+  }
+  hits.sort((a, b) => a.n - b.n || a.e.rank - b.e.rank);
+  FIND.last = raw;
+  return FIND.out = { hits: hits.map(h => h.e), mogul: findMogul(Q) };
+}
+function findMogul(Q) {
+  if (!MOGUL.rows) return [];
+  if (!Q.alt) return Q.isMogul ? MOGUL.rows : [];
+  const q = Q.cyr ? Q.altSound : Q.alt, out = [];
+  if (q.length < 2) return [];
+  for (const r of MOGUL.rows) {
+    let p = place(Q.cyr ? r.sound : r.name, q);
+    if (p < 0 && r.real && (p = place(Q.cyr ? r.realSound : r.real, q)) >= 0) p += 4;
+    if (p >= 0 && (p % 4 < 3 || q.length > 3)) out.push([p, r]);
+  }
+  return out.sort((a, b) => a[0] - b[0] || (a[1][0] < b[1][0] ? -1 : 1)).map(x => x[1]);
+}
+
 // ---------- views ----------
-function setView(v) {
-  state.view = v;
+// The address says where you are: / is the library, #mine #short #mogul the other tabs, ?q= the search. Changing tabs
+// adds a step to the browser's Back button; typing a search doesn't.
+const HASH = { lib: "", mine: "#mine", short: "#short", mogul: "#mogul" };
+function syncUrl(push) {
+  const u = new URL(location.href), v = state.view;
+  if (v === "shared") return;
+  const q = v === "lib" || v === "mogul" ? (state.qs[v] || "").trim() : "";
+  if (q) u.searchParams.set("q", q); else u.searchParams.delete("q");
+  if (v === "lib" && state.coll) u.searchParams.set("c", state.coll); else u.searchParams.delete("c");
+  if (v !== "lib") u.hash = HASH[v]; else if (u.hash !== "#library") u.hash = "";
+  const to = u.pathname + u.search + u.hash;
+  if (to === location.pathname + location.search + location.hash) return;
+  if (push) history.pushState(null, "", to); else history.replaceState(history.state, "", to);
+}
+function setView(v, push = true) {
+  if (v !== state.view) {
+    state.view = v;
+    putQuery(state.qs[v] || "");
+    if (push) syncUrl(true);
+    if (scrollY > 0) { window.scrollTo(0, 0); deck.y = 0; }
+  }
   render();
+}
+// The search box: putQuery fills it, setQuery is the visitor typing
+function putQuery(text) {
+  const box = $("#search");
+  if (box.value !== text) box.value = text;
+  state.qs[state.view] = text;
+  state.q = text.trim().toLowerCase();
+  $("#searchClear").hidden = !text;
+}
+let urlT = 0;
+function setQuery(text) {
+  const before = state.q;
+  if (text.trim().toLowerCase() !== before) toListTop();
+  putQuery(text);
+  if (state.q === before) return;
+  if (!before) state.qKind = "all";
+  render();
+  clearTimeout(urlT);
+  urlT = setTimeout(syncUrl, 400);
+}
+// Results start at the top of the list, also when the search or a filter is used from far down the page
+function toListTop() {
+  if (deck.y < 60) return;
+  const bar = innerWidth > 640 ? stick.offsetHeight : $(".search-box").offsetHeight;
+  const y = (innerWidth > 640 ? $("#controls") : $(".lh-text")).getBoundingClientRect().top + scrollY - bar - (innerWidth > 640 ? 6 : 14);   // on phones the count comes first, the filters are a small pull away
+  if (scrollY > y) { window.scrollTo(0, y); deck.y = y; }
+}
+// Back, Forward or a hand-edited address
+function readRoute() {
+  const p = new URLSearchParams(location.search), list = readShared();
+  if (list) state.shared = list;
+  const v = list ? "shared" : { "#mine": "mine", "#short": "short", "#mogul": "mogul" }[location.hash] || "lib";
+  const coll = v === "lib" && slugOf(p.get("c") || "");
+  if (v === "lib") state.coll = coll && (!COLL.list || COLL.bySlug.has(coll)) ? coll : null;
+  if (v === "lib" || v === "mogul") state.qs[v] = p.get("q") || "";
+  state.view = v;
+  putQuery(state.qs[v] || "");
 }
 
 function updateTabs(mnCount) {
   for (const b of $$("#tabs .tab")) b.setAttribute("aria-selected", String(b.dataset.tab === state.view));
   $("#cMine").textContent = state.scanned || state.families.length ? mnCount : "";
-  $("#cLib").textContent = FREE_COUNT + MN_COUNT;
+  $("#cLib").textContent = ALL_COUNT;
   $("#cShort").textContent = state.shortlist.size || "";
   const sharedTab = $('#tabs [data-tab="shared"]');
   sharedTab.hidden = !state.shared;
@@ -2954,7 +3429,6 @@ function updateTabs(mnCount) {
 const licMatch = (f, l) => l === "all" || (f.licInfo && (l === "ads" ? (f.licInfo.kind === "free" || f.licInfo.kind === "windows") : f.licInfo.kind === l));
 
 function localVisible(f, ignore) {
-  if (f.status === "pending") return false;
   if (state.q && !f.name.toLowerCase().includes(state.q)) return false;
   if (ignore !== "status" && state.filter !== "all" && f.status !== state.filter) return false;
   if (ignore !== "lic" && !licMatch(f, state.lic)) return false;
@@ -2963,139 +3437,360 @@ function localVisible(f, ignore) {
   return true;
 }
 
-function libVisible(e, ignore) {
-  if (ignore !== "kind" && e.kind !== state.kind) return false;
-  if (e.kind === "paid") return !state.q || e.family.toLowerCase().includes(state.q);
-  if (ignore !== "cat" && state.cat !== "all" && e.cat !== state.cat) return false;
-  if (state.q && !e.family.toLowerCase().includes(state.q) && !mogulAltsMatching(e, state.q).length) return false;
-  if (state.tugrik && !e.tug) return false;
-  if (state.variable && !e.axes.length) return false;
-  if (state.hideInstalled && state.scanned && (e.kind === "free" || e.kind === "mn") && state.installed.has(e.family.toLowerCase())) return false;
-  return true;
+// ---------- the card grid ----------
+// Only the cards near the screen exist. All rows of a section have the same height, so the section's CSS grid is laid out
+// at its full length at once and a card is simply placed in its row: nothing moves, and the scrollbar is right from the start.
+const GAP = 14, CARD_W = 340, AHEAD = 1000;   // AHEAD: how far above and below the screen cards are kept, in px
+// The first width is worked out, so the very first cards don't wait for a layout; the ResizeObserver corrects it if needed.
+const deck = { secs: [], w: Math.min(1480, VIEW.w - (PHONE ? 0 : 15)) - (VIEW.w <= 640 ? 32 : 48), top: 270, y: 0, vh: VIEW.h, raf: 0, began: false, quick: false, fits: true, lines: 2 };
+// Lines the sample text takes in an average font, from average letter widths, so nothing has to be measured. 4 = too long for a card.
+const letterW = ch => /[ .,:;!|'iljіІIftr]/.test(ch) ? .3 : /[жмшщюфыМШЩЖЮФЫmwMW@%№—]/.test(ch) ? .82 : /\d/.test(ch) ? .56 : ch !== ch.toLowerCase() ? .7 : .555;
+function specLines(inner) {
+  const key = [sampleText(), state.size, inner].join("|");
+  if (specLines.key !== key) { specLines.key = key; specLines.n = countLines(inner); }
+  return specLines.n;
+}
+function countLines(inner) {
+  const em = w => { let n = 0; for (const ch of w) n += letterW(ch); return n * state.size; };
+  let lines = 1, x = 0;
+  for (const word of sampleText().split(/\s+/)) {
+    const w = em(word), gap = x ? .28 * state.size : 0;
+    if (x && x + gap + w > inner) { lines++; x = w; } else x += gap + w;
+    while (x > inner && lines < 4) { lines++; x -= inner; }
+    if (lines > 3) return 4;
+  }
+  return lines;
+}
+// A wide font that would lose the end of a text the others show in full is drawn a little smaller. This runs
+// right before the browser paints, so the text never visibly changes size.
+const FIT = [1, .88, .75, .66], fitting = new Set();
+let fitT = 0;
+function setFit(el, i) {
+  if ((el.fit || 0) === i) return;
+  el.fit = i;
+  el.style.fontSize = i ? `calc(var(--spec-size) * ${FIT[i]})` : "";
+  el.style.webkitLineClamp = i ? Math.floor(deck.lines / FIT[i] + .02) : "";   // smaller text has room for another line
+}
+function fitSpecs() {
+  fitT = 0;
+  let list = [...fitting].filter(el => el.isConnected && !el.classList.contains("pending") && !el.classList.contains("na") && !el.classList.contains("text"));
+  fitting.clear();
+  for (const el of list) setFit(el, 0);
+  if (!deck.fits) return;
+  for (let i = 1; i < FIT.length && list.length; i++) {
+    list = list.filter(el => el.scrollHeight > el.clientHeight + state.size * FIT[i - 1] * .3);
+    for (const el of list) setFit(el, i);
+  }
+}
+new MutationObserver(all => {
+  for (const m of all) if (m.target.classList.contains("spec")) fitting.add(m.target);
+  if (fitting.size && !fitT) fitT = requestAnimationFrame(fitSpecs);
+}).observe($("#grid"), { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+function fitAll() { for (const s of deck.secs) if (s.h === "spec") for (const el of s.live.values()) fitting.add($(".spec", el)); fitSpecs(); }
+
+// A section: { key, items, make(item) → card, dress?(card, item), h: "spec" (sample text) | px | "auto" (a short list, all of it),
+// head?: element shown above, one?: a single column }
+function setDeck(secs) {
+  const root = $("#grid"), old = new Map(deck.secs.map(s => [s.key, s]));
+  for (const s of secs) {
+    const o = old.get(s.key);
+    s.box = o ? o.box : Object.assign(document.createElement("div"), { className: "cards" });
+    s.live = o ? o.live : new Map();
+    if (!o) s.box.setAttribute("role", "feed");
+    old.delete(s.key);
+  }
+  for (const o of old.values()) clearSection(o);
+  deck.secs = secs;
+  const parts = secs.flatMap(s => s.head ? [s.head, s.box] : [s.box]);
+  syncKids(root, parts);
+  deck.quick = true;
+  layoutDeck();
+}
+// Make `kids` the children of `box`, touching only what differs
+function syncKids(box, kids) {
+  const keep = new Set(kids);
+  for (const el of [...box.children]) if (!keep.has(el)) el.remove();
+  let at = box.firstElementChild;
+  for (const el of kids) if (el === at) at = at.nextElementSibling; else box.insertBefore(el, at);
+}
+function clearSection(s) {
+  for (const [item, el] of s.live) { el.remove(); if (s.drop) s.drop(item); }
+  s.live.clear();
+}
+// Columns, row height and length of every section
+function layoutDeck() {
+  for (const s of deck.secs) {
+    s.cols = s.one ? 1 : Math.max(1, Math.floor((deck.w + GAP) / (Math.min(CARD_W, deck.w) + GAP)));
+    const auto = s.h === "auto", inner = (deck.w - (s.cols - 1) * GAP) / s.cols - 34;
+    let rowH = auto ? 0 : s.h;
+    if (s.h === "spec") {
+      const need = specLines(inner), lines = Math.max(s.one || state.size > 80 ? 1 : 2, Math.min(3, need));
+      deck.fits = need < 4;
+      deck.lines = lines;
+      rowH = 118 + Math.ceil(lines * state.size * 1.18);
+      if (s.box.lines !== lines) s.box.style.setProperty("--lines", s.box.lines = lines);
+    }
+    s.rowH = rowH;
+    s.rows = Math.ceil(s.items.length / s.cols);
+    const key = [s.cols, rowH, auto ? 0 : s.rows].join();
+    if (s.box.key !== key) {
+      s.box.key = key;
+      s.box.classList.toggle("auto", auto);
+      s.box.style.gridTemplateColumns = `repeat(${s.cols}, minmax(0, 1fr))`;
+      s.box.style.gridTemplateRows = auto || !s.rows ? "" : `repeat(${s.rows}, ${rowH}px)`;
+    }
+    s.box.hidden = !s.items.length;
+    s.dirty = true;
+  }
+  fillDeck();
+}
+// Create the cards on screen now; the ones above and below follow in spare moments, a few milliseconds per frame
+function fillDeck() {
+  deck.raf = 0;
+  // While a click or key press is being answered nothing is measured (it would make the browser lay the page out twice)
+  // and only the cards on screen are made; right after the paint they get their fonts and the rest is added.
+  const quick = deck.quick, until = performance.now() + 5;
+  const tops = quick ? null : deck.secs.map(s => s.rowH ? s.box.getBoundingClientRect().top : 0);
+  if (tops) { deck.y = scrollY; deck.vh = innerHeight; deck.top = $("#grid").getBoundingClientRect().top + deck.y; }
+  const vh = deck.vh;
+  let more = quick, y = deck.top - deck.y;
+  for (const [i, s] of deck.secs.entries()) {
+    if (s.head) y += 60;   // about right
+    const top = tops ? tops[i] : y;
+    y += s.rows * ((s.rowH || 90) + GAP);
+    if (!s.rows) continue;
+    if (!s.rowH) { if (!quick || top < vh) putCards(s, 0, s.rows); continue; }   // a short list below the screen can wait for the next pass
+    const step = s.rowH + GAP, row = y => Math.max(0, Math.min(s.rows, y));
+    const a = row(Math.floor((GAP - top) / step)), b = row(Math.ceil((vh - top) / step));
+    const a2 = row(Math.floor((-AHEAD - top) / step)), b2 = row(Math.ceil((vh + AHEAD - top) / step));
+    let from = a, to = b;
+    const ready = r => { for (let i = r * s.cols; i < Math.min((r + 1) * s.cols, s.items.length); i++) if (!s.live.has(s.items[i])) return false; return true; };
+    let room = quick ? 0 : 99;
+    const ok = r => ready(r) || (room-- > 0 && performance.now() < until);
+    while (to < b2 && ok(to)) { makeRow(s, to); to++; }
+    while (from > a2 && ok(from - 1)) { makeRow(s, from - 1); from--; }
+    if (to < b2 || from > a2) more = true;
+    putCards(s, from, to);
+    // Cards on screen don't wait for the observer
+    if (!quick || !deck.began) for (let i = a * s.cols; i < Math.min(b * s.cols, s.items.length); i++) drawCard(s.live.get(s.items[i]));
+  }
+  deck.quick = false;
+  deck.began = true;
+  if (more && !deck.raf) deck.raf = requestAnimationFrame(quick ? () => setTimeout(fillDeck, 0) : fillDeck);   // after a quick pass: once the answer is on screen
+}
+function makeRow(s, r) { for (let i = r * s.cols; i < Math.min((r + 1) * s.cols, s.items.length); i++) if (!s.live.has(s.items[i])) s.live.set(s.items[i], s.make(s.items[i])); }
+function putCards(s, from, to) {
+  if (!s.dirty && s.from === from && s.to === to) return;
+  const { box, items, cols, live } = s, n = items.length, keep = new Set(), first = from * cols, last = Math.min(to * cols, n);
+  const cards = [];
+  for (let i = first; i < last; i++) {
+    const item = items[i], el = s.make(item, live.get(item));
+    if (live.get(item) !== el) live.set(item, el);
+    keep.add(el);
+    cards.push(el);
+    if (el.pos !== i || el.cols !== cols) {
+      el.pos = i; el.cols = cols;
+      el.style.gridArea = s.rowH ? `${Math.floor(i / cols) + 1} / ${i % cols + 1}` : "";
+      el.setAttribute("aria-posinset", i + 1);
+    }
+    if (el.size !== n) { el.size = n; el.setAttribute("aria-setsize", n); }
+    if (s.dress) s.dress(el, item);
+    if (el.star && (el.star.getAttribute("aria-pressed") === "true") !== state.shortlist.has(el.star.dataset.name)) setStar(el.star, el.star.dataset.name);   // starred while it was away
+  }
+  // Take away what scrolled off, but never the card that has the keyboard focus
+  const held = !s.dirty && box.contains(document.activeElement) ? document.activeElement.closest(".card") : null;
+  for (const [item, el] of live) if (!keep.has(el) && el !== held) {
+    live.delete(item);
+    if (s.drop) s.drop(item);
+  }
+  if (held && !keep.has(held)) { if (held.pos < first) cards.unshift(held); else cards.push(held); }
+  syncKids(box, cards);
+  s.from = from; s.to = to; s.dirty = false;
+}
+// Change the layout (size, width, text length) without losing the reader's place
+function relayoutDeck() {
+  const s = scrollY > 0 && deck.secs.find(s => s.rowH && s.box.getBoundingClientRect().bottom > 0);
+  const top = s && s.box.getBoundingClientRect().top, step = s && s.rowH + GAP, item = s && top < 0 ? Math.floor(-top / step) * s.cols : 0, part = s && top < 0 ? (-top % step) / step : 0;
+  layoutDeck();
+  if (!item && !part) { fitAll(); return; }
+  const want = Math.floor(item / s.cols) * (s.rowH + GAP) + part * (s.rowH + GAP);
+  window.scrollBy(0, s.box.getBoundingClientRect().top + want);
+  fillDeck();
+  fitAll();
+}
+function head(title, note, link) {
+  const h = document.createElement("div");
+  h.className = "sec-h";
+  const t2 = document.createElement("h2");
+  t2.textContent = title;
+  h.append(t2);
+  if (link) h.append(link);
+  if (note) { const p = document.createElement("p"); p.textContent = note; h.append(p); }
+  return h;
 }
 
-// "Replaces: Mogul Kudriashov" when a Mogul search found a library font
-function fillAliases(list) {
-  for (const e of list) {
-    const a = $(".alias", e.el);
-    if (!a) continue;
-    const m = state.q && !e.family.toLowerCase().includes(state.q) ? mogulAltsMatching(e, state.q) : [];
-    a.textContent = m.length ? t("mogulInstead") + " " + m.map(n => "Mogul " + n).join(", ") : "";
+const setText = (el, s) => { if (el.textContent !== String(s)) el.textContent = s; };
+// Which controls belong to this tab
+function showParts() {
+  const v = state.view, key = [v, state.kind, !!state.coll, state.scanned, state.families.length > 0, state.lang, !!COLL.failed].join();
+  if (showParts.key === key) return;
+  showParts.key = key;
+  for (const el of $$("[data-views]")) el.hidden = !el.dataset.views.split(" ").includes(v);
+  const paid = v === "lib" && state.kind === "paid";
+  if (paid) for (const el of $$("#catSeg, .chks .chk, .sort")) el.hidden = true;
+  if (!state.scanned) $("#hideInstLabel").hidden = true;
+  if (COLL.failed) $("#collSeg").hidden = true;
+  const hasLocal = state.scanned || state.scanning || state.families.length > 0;
+  $("#intro").hidden = v !== "mine" || hasLocal;
+  $("#stick").hidden = v === "mine" && !hasLocal;   // nothing to search or preview before the first check
+  if (PHONE && !hasLocal) $("#fileBtn").hidden = true;   // the introduction has the same button
+  $("#filters").hidden = (v === "mine" && !hasLocal) || v === "short" || v === "shared" || v === "mogul";
+  $("#moreBtn").hidden = v === "mogul";
+  $("#search").placeholder = t("searchPh")[v];
+  $("#search").setAttribute("aria-label", t("searchPh")[v]);
+  $("#scanBtn").classList.toggle("primary", v === "mine");
+  $("#grid").dataset.view = v;
+}
+
+// The library tab. One pass over the fonts gives both the list and every number on the filter buttons.
+function libView() {
+  loadCollections();
+  loadPack();
+  const q = state.q, coll = q ? null : activeColl(), kind = q ? state.qKind : state.kind, S = state;
+  const found = q ? search(q) : null, n = { kind: { all: 0, free: 0, mn: 0, windows: 0 }, cat: { all: 0, S: 0, R: 0, D: 0, H: 0, M: 0 } };
+  let list = [], all = 0;
+  const hitSet = q && S.sort !== "best" ? new Set(found.hits) : null;
+  const from = coll ? coll.fonts.map(x => LIB_BY_NAME.get(x.toLowerCase())).filter(Boolean)
+    : !q ? ORDER[S.sort] : S.sort === "best" ? found.hits : ORDER[S.sort].filter(e => hitSet.has(e));
+  for (const e of from) {
+    all++;
+    if (coll) { list.push(e); continue; }
+    if ((S.tugrik && !e.tug) || (S.variable && !e.axes.length) || (S.hideInstalled && S.scanned && e.kind !== "windows" && S.installed.has(e.family.toLowerCase()))) continue;
+    const inKind = kind === "all" ? q || e.kind !== "windows" : e.kind === kind, inCat = S.cat === "all" || e.cat === S.cat;
+    if (inCat) { n.kind[e.kind]++; if (q || e.kind !== "windows") n.kind.all++; }
+    if (inKind) { n.cat[e.cat]++; n.cat.all++; if (inCat) list.push(e); }
   }
+  if (!coll) {
+    for (const b of $("#kindSeg").children) { const c = b.lastElementChild; if (c.localName === "b") setText(c, n.kind[b.dataset.k]); }
+    for (const b of $("#catSeg").children) { setText(b.lastElementChild, n.cat[b.dataset.c]); b.classList.toggle("none", !n.cat[b.dataset.c]); }
+  }
+  setSeg("#kindSeg", "k", coll ? "" : kind);   // a collection mixes types and categories: nothing pressed
+  setSeg("#catSeg", "c", coll ? "" : S.cat);
+  if (COLL.list) { fillCollChips(); setSeg("#collSeg", "s", coll ? coll.slug : "all"); }
+  const active = !coll && (kind !== "all" || S.cat !== "all" || S.tugrik || S.variable || S.hideInstalled);
+  const on = coll ? 0 : (kind !== "all") + S.tugrik + S.variable + S.hideInstalled;
+  $("#moreN").hidden = !on; setText($("#moreN"), on);
+  $("#licNote").hidden = !!coll || !!q;
+  if (!q && !coll) libNote(kind);
+
+  const secs = [], out = { secs, shown: list, status: "", empty: null };
+  if (kind === "paid") {
+    secs.push({ key: "paid", h: "auto", items: [...LIB.filter(e => e.kind === "paid"), "submit"], make: (e, old) => old || (e === "submit" ? buildSubmitCard() : buildLibCard(e)) });
+    out.shown = [];
+    return out;
+  }
+  secs.push({ key: "lib", h: "spec", items: list, make: e => e.el || (e.el = buildLibCard(e)), dress: dressLibCard });
+  if (coll) out.status = (collText(coll, "blurb") + " · " + t("libCount", list.length)).replace(/^ · /, "");
+  else if (q) out.status = t("foundCount", list.length) + (active && all > list.length ? " · " + t("foundMore", all) : "");
+  else {
+    const have = S.scanned && kind !== "windows" ? list.filter(e => S.installed.has(e.family.toLowerCase())).length : 0;
+    out.status = (active ? t("libCount", list.length) : t(deck.w < 620 ? "libAllShort" : "libAllStatus", list.length)) + (have ? " · " + t("libHave", have) : "");
+  }
+  // Mogul names only show up in a search, in their own short group under the fonts you can really get
+  if (q && found.mogul.length) {
+    const more = document.createElement("button");
+    const few = found.mogul.slice(0, deck.w < 720 ? 3 : 6);
+    more.type = "button"; more.className = "link"; more.dataset.mogulq = q; more.textContent = t("mogulAll", few.length < found.mogul.length ? found.mogul.length : 0);
+    secs.push({ key: "mogul", h: "auto", items: few, head: head(t("mogulGroup"), "", more), make: (r, old) => old || buildMogulMini(r) });
+  }
+  if (!list.length) out.empty = q && !all ? emptySearch(q) : emptyFilters(all);
+  return out;
+}
+function libNote(kind) {
+  const box = $("#licNoteText"), key = kind + state.lang;
+  if (box.key === key) return;
+  box.key = key;
+  const more = document.createElement("a");
+  more.href = "#"; more.dataset.go = "guide"; more.textContent = t("licGuideLink");
+  more.addEventListener("click", ev => ev.preventDefault());
+  box.replaceChildren((kind === "mn" ? t("libMnStatus", MN_COUNT) : kind === "paid" ? t("libPaidStatus")
+    : kind === "windows" ? t("libWinStatus", WINDOWS_LIB.length) + (IS_WINDOWS ? "" : t("notWindows")) : t("libFreeStatus", kind === "free" ? FREE_COUNT : ALL_COUNT, null)) + " ", more);
+}
+const pill = (text, data) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn small"; b.textContent = text; Object.assign(b.dataset, data); return b; };
+function emptyBox(title, text, ...picks) {
+  const h = document.createElement("strong"), p = document.createElement("p"), row = document.createElement("div");
+  h.textContent = title; p.textContent = text; row.className = "picks"; row.append(...picks);
+  return [title && h, text && p, picks.length && row].filter(Boolean);
+}
+const emptySearch = q => emptyBox(t("nothing", q), t("nothingHint"), ...t("tryWords").map(w => pill(w, { find: w })));
+const emptyFilters = n => emptyBox(t("empty"), n ? t("nothingHere", n) : "", pill(t("clearFilters"), { clear: "1" }));
+
+for (const b of $$("#kindSeg button, #catSeg button")) {   // room for the largest number, so the buttons keep still while you type
+  const k = b.dataset.k, c = b.dataset.c, n = LIB.filter(e => k ? (k === "all" ? e.kind !== "windows" : e.kind === k) : e.kind !== "windows" && (c === "all" || e.cat === c)).length;
+  if (b.lastElementChild.localName === "b") b.lastElementChild.style.minWidth = String(n).length + "ch";
+}
+
+const byName = new Intl.Collator().compare;
+function mineView() {
+  const ready = state.families.filter(f => f.status !== "pending"), hasLocal = state.scanned || state.scanning || state.families.length > 0;
+  const counts = { mn: 0, all: ready.length };
+  for (const f of ready) if (f.status === "mn") counts.mn++;
+  for (const b of $("#seg").children) setText(b.lastElementChild, ready.filter(f => (b.dataset.f === "all" || f.status === b.dataset.f) && localVisible(f, "status")).length);
+  for (const b of $("#licSeg").children) setText(b.lastElementChild, ready.filter(f => licMatch(f, b.dataset.l) && localVisible(f, "lic")).length);
+  const list = ready.filter(f => localVisible(f)).sort((a, b) => (a.source === "file" ? 0 : 1) - (b.source === "file" ? 0 : 1) || byName(a.name, b.name));
+  return { status: hasLocal && !state.scanning ? t("status", counts.all, counts.mn, list.length) : "", shown: [],
+    secs: [{ key: "mine", h: "spec", items: list, make: f => { if (!f.el || f.el.drawn !== sampleText()) f.el = buildLocalCard(f); return f.el; }, drop: f => { f.el = null; } }],
+    empty: list.length || state.scanning || !hasLocal ? null : [t(state.q ? "emptyQ" : "empty")] };
+}
+function mogulView() {
+  loadMogul();
+  if (!MOGUL.rows) return { status: "", shown: [], secs: [], empty: null };
+  findMogulLocal();
+  buildIndex();
+  const rows = (state.q ? findMogul(question(state.q)) : MOGUL.sorted || (MOGUL.sorted = [...MOGUL.rows].sort((a, b) => byName(a[0], b[0]))));
+  const here = rows.filter(r => r.local), rest = here.length ? rows.filter(r => !r.local) : rows, secs = [];
+  const make = (r, old) => old && old.drawn === (r.local ? sampleText() : undefined) ? old : (r.el = buildMogulLibCard(r)), drop = r => { r.el = null; };
+  if (here.length) secs.push({ key: "moghere", h: "spec", items: here, make, drop, head: head(t("mogulHere"), t("libMogulNote")) });
+  if (rest.length) secs.push({ key: "mogrest", h: 86, items: rest, make, drop, head: here.length ? head(t("mogulRest")) : head(t("navMogul"), t("libMogulNote")) });
+  return { status: t("libMogulCount", rows.length, here.length), shown: [], secs, empty: rows.length ? null : [t("emptyQ")] };
+}
+function namesView(v) {
+  const names = (v === "short" ? [...state.shortlist] : state.shared || []).filter(n => !state.q || n.toLowerCase().includes(state.q));
+  let status = "", empty = [t("emptyQ")];
+  if (v === "short") {
+    status = t("shortStatus", state.shortlist.size);
+    if (!state.q) empty = [t("emptyShort")];
+    $("#copyNames").hidden = $("#copyLink").hidden = !state.shortlist.size;
+    $("#getAll").hidden = !shortSlugs().length;
+    if (!$("#getAll").hasAttribute("aria-busy")) $("#getAll").textContent = t("getAll");
+  } else {
+    const all = state.shared || [], have = all.filter(n => state.installed.has(n.toLowerCase())).length;
+    $("#shTitle").textContent = t("sharedTitle", all.length);
+    $("#shSub").textContent = state.scanned ? t("sharedSub", have, all.length - have) : t("sharedScan");
+    $("#shScan").hidden = state.scanned || !("queryLocalFonts" in window);
+  }
+  return { status, shown: names.map(n => LIB_BY_NAME.get(n.toLowerCase())).filter(Boolean), empty: names.length ? null : empty,
+    secs: [{ key: v, h: "spec", one: true, items: names, make: resolveName, dress: el => { const r = cardRef.get(el); if (r && r.kind === "lib") dressLibCard(el, r.e); } }] };
 }
 
 function render() {
   clearTimeout(renderT); renderT = 0;
   const v = state.view;
-  for (const el of $$("[data-views]")) el.hidden = !el.dataset.views.split(" ").includes(v);
-  if (!state.scanned || state.kind !== "free") $("#hideInstLabel").hidden = true;
-  if (v === "lib" && (state.kind === "paid" || state.kind === "mogul")) for (const el of $$("#catSeg, #filterRow .chk")) el.hidden = true;
-
-  const ready = state.families.filter(f => f.status !== "pending");
-  const counts = { mn: 0, ru: 0, none: 0, all: 0 };
-  for (const f of ready) { counts.all++; if (f.status in counts) counts[f.status]++; }
-  updateTabs(counts.mn);
-
-  const hasLocal = state.scanned || state.scanning || state.families.length > 0;
-  $("#intro").hidden = v !== "mine" || hasLocal;
-  $("#filterRow").hidden = v === "mine" && !hasLocal;
-
-  let cards = [], status = "", empty = t("empty");
-  if (v === "mine") {
-    for (const b of $("#seg").children) b.querySelector("b").textContent = ready.filter(f => (b.dataset.f === "all" || f.status === b.dataset.f) && localVisible(f, "status")).length;
-    for (const b of $("#licSeg").children) b.querySelector("b").textContent = ready.filter(f => licMatch(f, b.dataset.l) && localVisible(f, "lic")).length;
-    const list = state.families.filter(f => localVisible(f)).sort((a, b) =>
-      (a.source === "file" ? 0 : 1) - (b.source === "file" ? 0 : 1) || a.name.localeCompare(b.name));
-    cards = list.map(f => f.el || (f.el = buildLocalCard(f)));
-    status = hasLocal && !state.scanning ? t("status", counts.all, counts.mn, list.length) : "";
-    if (!hasLocal) empty = "";
-  } else if (v === "lib") {
-    loadCollections();
-    loadPack();
-    const coll = activeColl();
-    if (COLL.list) { fillCollChips(); setSeg("#collSeg", "s", coll ? coll.slug : "all"); }
-    $("#collSeg").hidden = !COLL.list || (!coll && (state.kind === "paid" || state.kind === "mogul"));
-    const pack = $("#packLink");
-    pack.hidden = !PACK.info || coll || state.kind !== "free";
-    if (PACK.info) pack.textContent = t("packLink", PACK.info.families.length, (PACK.info.bytes / 1048576).toFixed(1));
-    $("#collRow").hidden = $("#collSeg").hidden && pack.hidden;
-    setSeg("#kindSeg", "k", coll ? "" : state.kind);   // a collection mixes kinds and categories: nothing pressed
-    setSeg("#catSeg", "c", coll ? "" : state.cat);
-    $("#licNote summary").textContent = coll ? collText(coll, "name") : t("licInfo");
-    if (coll) {
-      for (const el of $$("#filterRow .chk")) el.hidden = true;
-      $("#catSeg").hidden = false;
-      const list = coll.fonts.map(n => LIB_BY_NAME.get(n.toLowerCase()))
-        .filter(e => e && (!state.q || e.family.toLowerCase().includes(state.q) || mogulAltsMatching(e, state.q).length));
-      cards = list.map(e => e.el || (e.el = buildLibCard(e)));
-      fillAliases(list);
-      $("#licNoteText").replaceChildren(collText(coll, "blurb"));
-      status = t("libCount", list.length);
-    } else {
-      for (const b of $("#kindSeg").children) {
-        const bb = b.querySelector("b");
-        if (bb) bb.textContent = b.dataset.k === "mogul" ? (MOGUL.rows ? mogulTabRows().length : "") : LIB.filter(e => e.kind === b.dataset.k && libVisible(e, "kind")).length;
-      }
-      for (const b of $("#catSeg").children) {
-        const c = b.dataset.c;
-        const n = LIB.filter(e => (c === "all" || e.cat === c) && libVisible(e, "cat")).length;
-        b.querySelector("b").textContent = n;
-        b.hidden = n === 0 && c !== "all" && state.cat !== c;
-      }
-      const list = state.kind === "mogul" ? [] : LIB.filter(e => libVisible(e));
-      cards = list.map(e => e.el || (e.el = buildLibCard(e)));
-      fillAliases(list);
-      if (state.kind === "paid") cards.push(buildSubmitCard());
-      const mogRows = state.kind === "mogul" ? mogulTabRows() : null;
-      if (mogRows) cards = mogRows.map(r => r.el || (r.el = buildMogulLibCard(r)));
-      const mog = mogRows ? [] : mogulMatches(state.q);   // on the other tabs, Mogul names still find their cards
-      if (mog.length) cards.unshift(...mog.slice(0, 60).map(buildMogulCard));
-      const have = state.scanned ? LIB.filter(e => e.kind === "free" && state.installed.has(e.family.toLowerCase())).length : null;
-      const note = state.kind === "free" ? t("libFreeStatus", FREE_COUNT, null)
-        : state.kind === "mn" ? t("libMnStatus", MN_COUNT)
-        : state.kind === "windows" ? t("libWinStatus", LIB.filter(e => e.kind === "windows").length) + (IS_WINDOWS ? "" : t("notWindows"))
-        : state.kind === "mogul" ? t("libMogulNote")
-        : t("libPaidStatus");
-      $("#licNoteText").replaceChildren(note + " ");
-      const more = document.createElement("a");
-      more.href = "#"; more.dataset.go = "guide"; more.textContent = t("licGuideLink");
-      more.addEventListener("click", ev => ev.preventDefault());
-      $("#licNoteText").append(more);
-      status = state.kind === "paid" ? "" : t("libCount", list.length) + (have === null || state.kind !== "free" ? "" : " · " + t("libHave", have));
-      if (mog.length) status = t("mogulCount", Math.min(mog.length, 60), mog.length) + (status ? " · " + status : "");
-      if (mogRows) status = MOGUL.rows ? t("libMogulCount", mogRows.length, mogRows.filter(r => r.local).length) : "";
-    }
-  } else if (v === "short" || v === "shared") {
-    const names = (v === "short" ? [...state.shortlist] : state.shared || []).filter(n => !state.q || n.toLowerCase().includes(state.q));
-    cards = names.map(resolveName);
-    if (v === "short") {
-      status = t("shortStatus", state.shortlist.size);
-      empty = state.q ? t("emptyQ") : t("emptyShort");
-      $("#copyNames").hidden = $("#copyLink").hidden = !state.shortlist.size;
-      $("#getAll").hidden = !shortSlugs().length;
-      if (!$("#getAll").hasAttribute("aria-busy")) $("#getAll").textContent = t("getAll");
-    } else {
-      const all = state.shared || [];
-      const have = all.filter(n => state.installed.has(n.toLowerCase())).length;
-      $("#shTitle").textContent = t("sharedTitle", all.length);
-      $("#shSub").textContent = state.scanned ? t("sharedSub", have, all.length - have) : t("sharedScan");
-      $("#shScan").hidden = state.scanned || !("queryLocalFonts" in window);
-      empty = t("emptyQ");
-    }
-  }
-  if (!state.scanning) $("#status").textContent = status;
-
-  const grid = $("#grid");
-  grid.dataset.view = v;
-  grid.classList.toggle("list", v === "short" || v === "shared");
-  grid.replaceChildren(...cards);
-  if (scrollY < 500) for (const el of cards.slice(0, 8)) drawCard(el);   // the first ones don't wait for the observer
-  const emptyEl = $("#empty");
-  emptyEl.hidden = cards.length > 0 || state.scanning || !empty;
-  emptyEl.textContent = empty;
+  showParts();
+  showPack();
+  updateTabs(state.families.reduce((n, f) => n + (f.status === "mn"), 0));
+  const { secs, status, shown, empty } = v === "lib" ? libView() : v === "mine" ? mineView() : v === "mogul" ? mogulView() : namesView(v);
+  if (!state.scanning || v !== "mine") setText($("#status"), status);
+  $(".sample-box").hidden = $("#tools").hidden = v === "mogul" && !secs.some(s => s.h === "spec");   // no previews, no sample text
+  if (v !== "mine") { $("#bar").hidden = true; setText($("#status2"), ""); }
+  const box = $("#empty");
+  box.hidden = !empty;
+  box.replaceChildren(...(empty || []));
+  setDeck(secs);
+  if (shown.length && typeof warmFonts === "function") warmFonts(shown);
 }
 let renderT = 0;
-function scheduleRender() { if (!renderT) renderT = setTimeout(render, 350); }
+function scheduleRender() { if (!renderT && state.view === "mine") renderT = setTimeout(render, 350); }
 
 function refreshSpecs() {
   const text = sampleText();
@@ -3109,7 +3804,7 @@ function refreshSpecs() {
 }
 
 function setSeg(id, attr, value) {
-  for (const b of $(id).children) b.setAttribute("aria-pressed", String(b.dataset[attr] === value));
+  for (const b of $(id).children) { const on = String(b.dataset[attr] === value); if (b.getAttribute("aria-pressed") !== on) b.setAttribute("aria-pressed", on); }
 }
 function setFilter(f) { state.filter = f; store.set("filter", f); setSeg("#seg", "f", f); }
 function setLic(l) { state.lic = l; setSeg("#licSeg", "l", l); }
@@ -3389,11 +4084,12 @@ function openDetail(f) {
 // ---------- language ----------
 function applyLang() {
   document.documentElement.lang = state.lang;
+  document.documentElement.classList.add("ready");
   document.title = t("docTitle");
-  $('meta[name="description"]').content = t("docDesc", FREE_COUNT + MN_COUNT);
+  $('meta[name="description"]').content = t("docDesc", ALL_COUNT);
   for (const el of $$("[data-i18n]")) el.textContent = t(el.dataset.i18n);
-  for (const el of $$("[data-i18n-html]")) el.innerHTML = t(el.dataset.i18nHtml, FREE_COUNT + MN_COUNT);
-  for (const el of $$("[data-i18n-ph]")) el.placeholder = t(el.dataset.i18nPh);
+  for (const el of $$("[data-i18n-html]")) if (el.id !== "guide") el.innerHTML = t(el.dataset.i18nHtml, ALL_COUNT);
+  if (guideDlg.open) fillGuide();
   for (const el of $$("[data-i18n-title]")) el.title = t(el.dataset.i18nTitle);
   for (const el of $$("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
   for (const b of $$("#langSw button")) b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
@@ -3401,8 +4097,10 @@ function applyLang() {
   if (PHONE) $("#intro1").innerHTML = t("introPhone");
   if (state.note) showNote(state.note, state.noteErr);
   for (const f of state.families) f.el = null;
-  for (const e of LIB) e.el = null;
+  for (const s of deck.secs) clearSection(s);
+  for (const e of LIB) if (e.el) { io.unobserve(e.el); near.delete(e.el); e.el = null; }
   if (MOGUL.rows) for (const r of MOGUL.rows) r.el = null;
+  FIND.last = null;   // the reasons under the results are in the old language
   if ($("#detail").open) $("#detail").close();
   render();
 }
@@ -3423,7 +4121,8 @@ $("#tabs").addEventListener("click", e => {
   if (b) setView(b.dataset.tab);
 });
 const guideDlg = $("#guideDlg");
-function openGuide() { if (!guideDlg.open) guideDlg.showModal(); guideDlg.scrollTop = 0; }
+function fillGuide() { const g = $("#guide"); if (g.lang !== state.lang) { g.lang = state.lang; g.innerHTML = t("guideHtml"); } }   // long, so only when it is opened
+function openGuide() { fillGuide(); if (!guideDlg.open) guideDlg.showModal(); guideDlg.scrollTop = 0; }
 $("#gClose").addEventListener("click", () => guideDlg.close());
 guideDlg.addEventListener("click", e => { if (e.target === guideDlg) guideDlg.close(); });
 document.addEventListener("click", e => {
@@ -3473,47 +4172,92 @@ document.querySelector(".presets").addEventListener("click", e => {
 
 const sizeIn = $("#size");
 sizeIn.value = state.size;
-// While dragging, resize only the cards on screen (at most once a frame); the rest of the grid
-// catches up once the slider rests. Resizing all ~200 cards on every step made the slider lag.
 const grid = $("#grid");
 grid.style.setProperty("--spec-size", state.size + "px");
-let sizeFrame = 0, sizeRest = 0, sizeLive = [];
-function settleSize() {
-  grid.style.setProperty("--spec-size", state.size + "px");
-  for (const c of sizeLive) c.style.removeProperty("--spec-size");
-  sizeLive = [];
-}
+let sizeFrame = 0;
 sizeIn.addEventListener("input", () => {
   state.size = +sizeIn.value;
-  clearTimeout(sizeRest);
-  sizeRest = setTimeout(settleSize, 180);
-  if (sizeFrame) return;
-  sizeFrame = requestAnimationFrame(() => {
+  if (!sizeFrame) sizeFrame = requestAnimationFrame(() => {   // at most once a frame
     sizeFrame = 0;
-    const h = innerHeight;
-    const live = [...grid.children].filter(c => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < h; });
-    for (const c of sizeLive) if (!live.includes(c)) c.style.removeProperty("--spec-size");
-    for (const c of live) c.style.setProperty("--spec-size", state.size + "px");
-    sizeLive = live;
+    grid.style.setProperty("--spec-size", state.size + "px");
+    relayoutDeck();
   });
 });
-sizeIn.addEventListener("change", () => { clearTimeout(sizeRest); settleSize(); store.set("size", state.size); });
+sizeIn.addEventListener("change", () => store.set("size", state.size));
+
+// Another sample text can need more or fewer lines: at the next frame, and once more after refreshSpecs, which may wait a moment
+let linesT = 0;
+const newLines = () => {
+  const text = sampleText();
+  for (const s of deck.secs) for (const el of s.live.values()) if (el.drawn !== undefined && cardRef.get(el)?.kind !== "lib" && $(".spec", el)?.textContent === text) el.drawn = text;
+  relayoutDeck();
+};
+const newText = () => { requestAnimationFrame(newLines); clearTimeout(linesT); linesT = setTimeout(newLines, 100); };
+sampleIn.addEventListener("input", newText);
+$(".presets").addEventListener("click", newText);
+new ResizeObserver(([r]) => { const w = r.contentRect.width; if (Math.abs(w - deck.w) > .5 && w) { deck.w = w; relayoutDeck(); } }).observe(grid);
+
+// Scrolling: keep the cards around the screen, and show what only makes sense further down
+const stick = $("#stick"), toTop = $("#toTop");
+function onScroll() {
+  fillDeck();
+  const stuck = deck.y > 60, far = deck.y > deck.vh * 2;
+  if (stick.classList.contains("stuck") !== stuck) stick.classList.toggle("stuck", stuck);
+  if (toTop.hidden === far) toTop.hidden = !far;
+}
+addEventListener("scroll", onScroll, { passive: true });
+toTop.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: scrollY > 6000 || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
 
 setFilter(state.filter);
 setLic("all");
-setKind("free");
+setKind("all");
 setCat("all");
 const segClick = (id, attr, fn) => $(id).addEventListener("click", e => {
   const b = e.target.closest(`button[data-${attr}]`);
-  if (b) { fn(b.dataset[attr]); render(); }
+  if (!b) return;
+  toListTop(); fn(b.dataset[attr]); render();
+  const row = $(id);
+  if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });   // on phones: keep the chosen one in view
 });
 segClick("#seg", "f", setFilter);
 segClick("#licSeg", "l", setLic);
-segClick("#kindSeg", "k", k => { if (state.coll) setColl(null); setKind(k); });
-segClick("#catSeg", "c", c => { if (state.coll) setColl(null); setCat(c); });
-segClick("#collSeg", "s", setColl);
+segClick("#kindSeg", "k", k => { if (state.q) state.qKind = k; else { if (state.coll) setColl(null); setKind(k); } });
+segClick("#catSeg", "c", c => { if (state.coll && !state.q) setColl(null); setCat(c); });
+segClick("#collSeg", "s", s => { if (state.q) { putQuery(""); syncUrl(); } setColl(s); });
 $("#packLink").addEventListener("click", () => track("starter-pack"));
-$("#search").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+const searchIn = $("#search");
+searchIn.addEventListener("input", () => setQuery(searchIn.value));
+searchIn.addEventListener("focus", loadMogul, { once: true });
+searchIn.addEventListener("keydown", e => {
+  if (e.key === "Escape") { e.preventDefault(); if (searchIn.value) setQuery(""); else searchIn.blur(); }
+  else if (e.key === "Enter" && PHONE) searchIn.blur();   // puts the keyboard away
+  else if (e.key === "ArrowDown") { const b = $("#grid button.name"); if (b) { e.preventDefault(); b.focus(); } }
+});
+$("#searchClear").addEventListener("click", () => { setQuery(""); searchIn.focus(); });
+// "/" jumps to the search box, also on the Mongolian layout, where that key types «ю»
+document.addEventListener("keydown", e => {
+  if ((e.key !== "/" && e.code !== "Slash") || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || $("dialog[open]") || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  e.preventDefault();
+  searchIn.focus();
+  searchIn.select();
+});
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; toListTop(); render(); });
+$("#moreBtn").addEventListener("click", () => {
+  const on = document.body.classList.toggle("more");
+  $("#moreBtn").setAttribute("aria-expanded", String(on));
+  if (on) toListTop();
+  relayoutDeck();
+});
+// The empty list offers a way on: another search, or no filters
+$("#empty").addEventListener("click", e => {
+  const b = e.target.closest("button[data-find], button[data-clear]");
+  if (!b) return;
+  if (b.dataset.find) { setQuery(b.dataset.find); return; }
+  setKind("all"); state.qKind = "all"; setCat("all");
+  state.tugrik = state.variable = state.hideInstalled = false;
+  for (const id of ["#fTug", "#fVar", "#fHide"]) $(id).checked = false;
+  render();
+});
 $("#fTug").addEventListener("change", e => { state.tugrik = e.target.checked; render(); });
 $("#fVar").addEventListener("change", e => { state.variable = e.target.checked; render(); });
 $("#fHide").addEventListener("change", e => { state.hideInstalled = e.target.checked; render(); });
@@ -3551,14 +4295,19 @@ $("#shAdd").addEventListener("click", () => {
 $("#shClose").addEventListener("click", () => {
   state.shared = null;
   history.replaceState(null, "", location.pathname + location.search);
-  setView("mine");
+  setView("lib", false);
 });
-window.addEventListener("hashchange", () => {
-  const s = readShared();
-  if (s) { state.shared = s; setView("shared"); }
-});
+function onRoute() {
+  const was = [state.view, state.q, state.coll, (state.shared || []).join()].join("|");
+  readRoute();
+  if (was !== [state.view, state.q, state.coll, (state.shared || []).join()].join("|")) render();
+}
+addEventListener("popstate", onRoute);
+addEventListener("hashchange", onRoute);
 
 $("#grid").addEventListener("click", e => {
+  const all = e.target.closest("[data-mogulq]");
+  if (all) { state.qs.mogul = all.dataset.mogulq; setView("mogul"); return; }
   const card = e.target.closest(".card");
   if (!card) return;
   const ref = cardRef.get(card);
@@ -3647,7 +4396,6 @@ async function openFontParam(value) {
   const dropOnClose = () => dlg.addEventListener("close", () => setParam("font", null), { once: true });
   const e = slug && LIB.find(x => (x.kind === "free" || x.kind === "mn" || x.kind === "windows") && slugOf(x.family) === slug);
   if (e) {
-    if (!state.coll) { setKind(e.kind); render(); }
     openLibDetail(e);
     dropOnClose();
     return;
@@ -3655,8 +4403,7 @@ async function openFontParam(value) {
   if (slug) await loadMogul();
   const r = slug && MOGUL.rows && MOGUL.rows.find(x => slugOf(x[0]) === slug);
   if (r) {
-    if (!state.coll) { setKind("mogul"); render(); }
-    if (r.local === undefined) r.local = hasLocalFont("Mogul " + r[0]);
+    setView("mogul", false);
     if (!dlg.open) { openMogulDetail(r); dropOnClose(); }
     return;
   }
@@ -3672,28 +4419,52 @@ if (ANALYTICS.goatcounter && !$("script[data-goatcounter]")) {
   s.src = "https://gc.zgo.at/count.js";
   document.head.append(s);
 }
-const PARAMS = new URLSearchParams(location.search);
-const wantFont = PARAMS.get("font"), wantColl = slugOf(PARAMS.get("c") || "");
-state.shared = readShared();
-if (state.shared) state.view = "shared";
-else if (location.hash === "#library" || PHONE || wantFont || wantColl) state.view = "lib";
-if (wantColl) state.coll = wantColl;
+const PARAMS = new URLSearchParams(location.search), wantFont = PARAMS.get("font");
+readRoute();
+if (wantFont && state.view !== "shared") state.view = "lib";
+// Coming back from a font's page, or reloading: the same filters and the same place in the list
+const HERE = "mnff:here", FLAGS = ["kind", "qKind", "cat", "sort", "tugrik", "variable", "hideInstalled"];
+let backTo = null;
+try {
+  const how = performance.getEntriesByType("navigation")[0], was = JSON.parse(sessionStorage.getItem(HERE));
+  if (was && was.at === location.href && how && (how.type === "back_forward" || how.type === "reload")) backTo = was;
+} catch { /* nothing kept */ }
+addEventListener("pagehide", () => {
+  const was = { at: location.href, y: Math.round(scrollY) };
+  for (const k of FLAGS) was[k] = state[k];
+  try { sessionStorage.setItem(HERE, JSON.stringify(was)); } catch { /* storage unavailable */ }
+});
+if (backTo) {
+  for (const k of FLAGS) if (backTo[k] !== undefined) state[k] = backTo[k];
+  setKind(state.kind); setCat(state.cat);
+  $("#fTug").checked = state.tugrik; $("#fVar").checked = state.variable; $("#fHide").checked = state.hideInstalled;
+}
+$("#sort").value = state.sort;
 if (PARAMS.has("t")) {
   const s = cleanSample(PARAMS.get("t"));
   if (s) { sampleIn.value = s; sampleIn.dispatchEvent(new Event("input")); }
 }
 applyLang();
-loadMogul();
+if (backTo && backTo.y) {
+  history.scrollRestoration = "manual";
+  window.scrollTo(0, backTo.y);
+  deck.quick = false;
+  fillDeck();
+  addEventListener("load", () => setTimeout(() => { history.scrollRestoration = "auto"; }, 0), { once: true });
+}
 if (location.hash === "#guide") openGuide();
-if (wantFont && !state.shared) openFontParam(wantFont);
-(async () => {
+if (wantFont && state.view !== "shared") openFontParam(wantFont);
+// The rest waits until the first cards are on screen
+indexLater();
+spare(loadMogul);
+spare(async () => {
   if (!("queryLocalFonts" in window)) { if (!PHONE) showNote(scanBlocker()); return; }
   try {
     const p = await navigator.permissions.query({ name: "local-fonts" });
-    if (p.state === "granted") scanInstalled();
+    if (p.state === "granted") scanInstalled(true);
     else if (p.state === "denied") showNote("denied");
   } catch { /* permission query unsupported: wait for the button */ }
-})();
+});
 </script>
 </body>
 </html>
