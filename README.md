@@ -27,6 +27,8 @@ python tools/update_gallery.py
 
 The script checks every Google Font with an extended-Cyrillic subset against the full Mongolian alphabet, looks up each family's license in the google/fonts repository, and rewrites the list in `index.html`. The non-Google free fonts, the Windows list and the paid sources are maintained by hand in `index.html` (`EXTRA_FREE`, `WINDOWS_LIB`, `PAID_LIB`). Card previews for `EXTRA_FREE` come from `previews/`; rebuild them with `python tools/make_extra_previews.py` after adding a font there.
 
+The cards first load a tiny file per font (`previews/s/`, about 2 KB, only the letters of the default sentence), and only when a card comes near the screen; the full preview follows when a visitor types other letters. After changing previews, the default sentence, `GALLERY_DATA` or a collection's sample text, run `python -X utf8 tools/make_small_previews.py` (it rebuilds what is missing or outdated, and fails if a font lacks Ө ө Ү ү), then `node tools/build_pages.mjs`. `sw.js` keeps previews on the visitor's device between visits.
+
 ## Static pages, guides and the starter pack
 
 Besides the app, the site has plain HTML pages so search engines can find each font: `font/<slug>/` (every free, MN and Windows font), `mogul/<slug>/` (traced Mogul fonts, information only, no downloads), `collection/<slug>/` (fonts grouped by job, from `data/collections.json`), `guide/<slug>/` (app guides, from `content/guides/*.json`), plus `sitemap.xml`, `robots.txt` and `404.html`. They are generated files: after changing the font lists in `index.html`, `mogul.json`, the collections or a guide, rebuild them all:

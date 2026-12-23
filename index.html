@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141416">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&display=swap">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/font/*","/collection/*","/guide/*","/mogul/*"]},"eagerness":"moderate"}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox=%220 0 100 100%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23141416%22/%3E%3Cpath d=%22M33 24H68V36H45V45H60V57H45V76H33Z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
 <style>
 :root {
@@ -92,7 +92,9 @@ a { color: inherit; }
 .brand { gap: 12px; }
 .brand .mark { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; }
 .brand svg { flex: none; width: 32px; height: 32px; }
-.brand .wm { font: 700 17px/1 "Unbounded", "Golos Text", system-ui, sans-serif; letter-spacing: -.01em; }
+/* Unbounded, just the letters of "MonFont" */
+@font-face { font-family: "Unbounded Logo"; font-weight: 700; src: url(data:font/woff2;base64,d09GMgABAAAAAASMABAAAAAACKwAAAQvAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgVYcXAZgP1NUQVQqAFQRCAqETINoCxIAATYCJAMgBCAFhEYHIAwHGxwHyAQeAM/8FxRLZxyZEzAQKsZPdET+//1mBc80qknldEolNZ6gFzx9HiI2EQllTdM806YWxWJfiH0P2N2CWuxFAKrCcyICAzrnJaDgRThScmp2MXU7Dh/Qi5D3aj+oTxi5puPH6OjZeUAfjAGxTGWqYEQoi4CRg/LGpw2hA3r0oL2XY5+1ryMO0N5rX7V3UfWj9l37wILdEX6H14X599pf6ISiMwUDIvaqIiISuk+ePxgwcRMmIWUXZ0XWvbp3bS+VfbW9uoweEYWnS0vO4ikwR5whlgNZJwttUIUy9PQ6xB/B3zETzU3IFfQdGCT9qpnuku1CcxCW3r0HYpS4B+CwJorIoK4zqSni0K7dBgmrw1OMK+KpM2QgNfJJjZlM/BnjkzhfxoFUcujLIE0bGCcEfS7Q/tROaoe1xdr8wZx6t4CgadQgwejwa7qrA3+f73Udn0ziufhECCPrtxhq6uvUrNmoUeO2JlkZKih6VKOqeGrLGlQfSPUyWdGNJH4jpJvSI0xWdNW6Kz3bmkpEReo402JBVKTxVmXGLTO5NhjdfobVKoy32Uz5vzTObC6dabMJ461WZYbZzDiLpaVQVmbChMK4+6aZNnc2mYndWa2CwG6uJpiKGYur/3TK/9fs1wz/X7df3/D/6wOvZ7w+8JodJxz2Oqg/7/Xp0GHDXTvpv9jtlzcdclzzwGnVpQ2X7fFVJ+YrE2kaedvl17JbQ1ZbCgcmRA8tjL/lFB+fFOP1q2OC70+mypxR/eOYWaPPxsyW0ypatpy6MatP701ZLae2rGg5bVNmryVqqrNrkl+Aa2Kqs6qmObsm+vu7JqU5o9tYMdCvbNugFS+XvtwWWyvRK776zhVP2tcKbjssIqJXxiV0GysGlso2JtQxq7Zz+T/taoW0Gbxq6d0prSd+oDcmeX2j6SmSG3/+wcGvJva42bZG9DujJL27zI9xcyZRp/7Uyrng+4nv5wxh8g3Ab8Degd7fvgx530987W8Iu0FfB6PUilRJIlU2kyrVo5nUkOZiS/RyT/R8RO3PyFoM5KPv6pNfr2fMnQ7JVbj4HqFxpBGoLRijIsZpENBIBHBPI9OUQxodpbTR6GlKoro6oVSNCPKvSAGU4c4rozPd6Uo3BlkjB9GPgUTiz542kI4MoDv9GES5/RQbvL0XfvRlAF3xJ49UsimhDx3oy2D60InOcJ8vifSlF50opTMDury2L31wIBA/wgggkCi60oVBBG40ciAtCcCPCJJTCefwIN1DCMGbrsOVVSIIo2ywVms0qcOMwblcEqj1R83O4c1R7U5iWT+Gr57uzV92QCUAFRUHiulGZxzm4c6H7r70oDMdO7AEBu8s3rO9B+KAxy6zrnSvPG8wHfCjI33pXYB3xt2VY53psnv4DMAfZxY88PwZkbCftgoVvfOYoE3eJ88GAAAA) format("woff2"); }
+.brand .wm { font: 700 17px/1 "Unbounded Logo", "Golos Text", system-ui, sans-serif; letter-spacing: -.01em; }
 .brand .dot { color: var(--ink-3); }
 .brand .wm { letter-spacing: 0; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
@@ -583,7 +585,8 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 <div id="drop" class="drop" hidden data-i18n="drop"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="/assets/get.js"></script>
+<script src="/assets/get.js" defer></script>
+<script>if("serviceWorker"in navigator&&location.hostname==="monfont.space")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>
 <script>
 "use strict";
 
@@ -2097,6 +2100,8 @@ const state = {
   note: null,
 };
 const cardRef = new WeakMap();
+// assets/get.js is deferred: a ?font= link can open the details before it has run
+const getReady = new Promise(r => document.addEventListener("DOMContentLoaded", r, { once: true }));
 
 // ---------- helpers ----------
 function t(key, ...args) {
@@ -2151,6 +2156,8 @@ async function copyText(text, msg) {
 }
 // Same slug rule as tools/build_pages.mjs, so /font/<slug>/, /mogul/<slug>/ and ?font=<slug> agree.
 const slugOf = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+// previews/s/ (tools/make_small_previews.py): ~2 KB per font, only the letters of PRESETS.sentence
+for (const e of LIB) e.sm = e.preview === "gf" ? `previews/s/g/${slugOf(e.family)}.woff2` : e.pv ? e.pv.replace("previews/", "previews/s/") : null;
 // Change one ?param in the address bar without reloading; the other params and the hash stay.
 function setParam(name, value) {
   const u = new URL(location.href);
@@ -2647,14 +2654,14 @@ function buildLocalCard(f) {
   return el;
 }
 
+// Library cards draw their text only when they come near the screen, so opening the library costs a few
+// tiny files instead of every font on the page.
+const near = new Set();
 const io = new IntersectionObserver(entries => {
-  for (const e of entries) {
-    if (!e.isIntersecting) continue;
-    const r = cardRef.get(e.target);
-    if (r && r.kind === "lib") loadLibFont(r.e);
-    io.unobserve(e.target);
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting) { near.add(target); drawCard(target); } else near.delete(target);
   }
-}, { rootMargin: "350px 0px" });
+}, { rootMargin: "700px 0px" });
 
 // Google Fonts previews: one stylesheet request per 8 families, and only the letters the sample text
 // needs (text=...), which is ~9 KB per family instead of ~80 KB. New letters are added later, per family.
@@ -2688,7 +2695,8 @@ function gfNeed(text) {   // make sure the previews can draw these letters
   for (const ch of fresh) gfChars.add(ch);
   if (gfLoaded.length) gfRequest(gfLoaded.slice(), fresh.join(""), false);
 }
-function flushGf() {
+const GF_LETTERS = PRESETS.full + "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";   // asked for at once, so typing doesn't
+function flushGf() {                                                                          // send a request per new letter
   gfTimer = 0;
   const entries = gfQueue.splice(0);
   gfLoaded.push(...entries);
@@ -2699,32 +2707,55 @@ function loadLibFont(e) {
   e.loaded = true;
   if (e.preview !== "gf") return;
   gfCssPromise(e);
-  gfNeed(sampleText());
+  gfNeed(GF_LETTERS + sampleText());
   gfQueue.push(e);
   if (!gfTimer) gfTimer = setTimeout(flushGf, 30);
 }
 
-// Resolves once the card's real font has downloaded (or after a few seconds, so a failure never hides text).
-function fontReady(e) {
-  if (e.ready) return e.ready;
-  const load = css => document.fonts.load(`48px ${css}`, sampleText());
-  let p;
-  if (e.preview === "gf") p = gfCssPromise(e).then(() => load(libSpec(e).css));
-  else if (e.preview === "url") p = load(libSpec(e).css);
-  else p = Promise.resolve();
-  e.ready = Promise.race([p.catch(() => {}), new Promise(r => setTimeout(r, 6000))]);
-  return e.ready;
-}
-
-function libSpec(e) {
-  if (e.preview === "gf") return { css: cssStr(e.family), has: cp => cp !== 0x20AE || e.tug };
-  if (e.preview === "url") {
+const SMALL = new Set(PRESETS.sentence);
+const isSmall = text => { for (const ch of text) if (!SMALL.has(ch)) return false; return true; };
+const smallCss = e => e.smallCss || (e.smallCss = addFace(`url(${cssStr(e.sm)}) format("woff2")`));
+function fullCss(e) {
+  if (e.preview === "gf") return cssStr(e.family);
+  if (!e.alias) {
     const w = e.axes.find(a => a.tag === "wght");
-    e.alias = e.alias || addFace(e.pv ? `url(${cssStr(e.pv)}) format("woff2")` : `url(${cssStr(e.ttf)}) format("truetype")`, w ? `font-weight:${w.min} ${w.max}` : "");
-    return { css: e.alias, has: cp => cp !== 0x20AE || e.tug };
+    e.alias = addFace(e.pv ? `url(${cssStr(e.pv)}) format("woff2")` : `url(${cssStr(e.ttf)}) format("truetype")`, "font-display:swap;" + (w ? `font-weight:${w.min} ${w.max}` : ""));
   }
-  if (e.preview === "local") return hasLocalFont(e.family) ? { css: cssStr(e.family), has: cp => cp !== 0x20AE || e.tug } : { css: null, naText: t("notInstalledPreview") };
-  return { css: null };
+  return e.alias;
+}
+// { css, has } for a library font: the tiny file when it covers the text, the full preview otherwise.
+// Without a text (the details view): the full one, with the tiny one showing until it has arrived.
+function libSpec(e, text) {
+  const has = cp => cp !== 0x20AE || e.tug;
+  if (e.preview === "local") return hasLocalFont(e.family) ? { css: cssStr(e.family), has } : { css: null, naText: t("notInstalledPreview") };
+  if (!e.preview) return { css: null };
+  if (text === undefined) return { css: e.sm ? `${fullCss(e)}, ${smallCss(e)}` : fullCss(e), has };
+  return { css: e.sm && isSmall(text) ? smallCss(e) : fullCss(e), has };
+}
+// Downloads the font a card needs for this text. Null when it is here already; otherwise a promise that also
+// ends on failure or after a few seconds, so the text is never hidden for good.
+function cardFont(e, text) {
+  if (e.preview !== "gf" && e.preview !== "url") return null;
+  const key = e.sm && isSmall(text) ? "smallP" : "fullP";
+  if (e[key] === true) { if (key === "fullP" && e.preview === "gf") gfNeed(text); return null; }
+  if (!e[key]) {
+    let p;
+    if (key === "fullP" && e.preview === "gf") {
+      loadLibFont(e);
+      p = gfCssPromise(e).then(() => document.fonts.load(`48px ${fullCss(e)}`, text));
+    } else p = document.fonts.load(`48px ${key === "smallP" ? smallCss(e) : fullCss(e)}`, text);
+    e[key] = Promise.race([p.catch(() => {}), new Promise(r => setTimeout(r, 6000))]).then(() => { e[key] = true; });
+  }
+  return e[key];
+}
+function drawCard(el) {
+  const { kind, e } = cardRef.get(el) || {}, text = sampleText();
+  if (kind !== "lib" || el.drawn === text) return;
+  el.drawn = text;
+  const spec = $(".spec", el), p = cardFont(e, text);
+  fillSpec(spec, libSpec(e, text), text);
+  spec.classList.toggle("pending", !!p);
+  if (p) p.then(() => { if (el.drawn === text) spec.classList.remove("pending"); });
 }
 
 function buildLibCard(e) {
@@ -2745,9 +2776,8 @@ function buildLibCard(e) {
   if (MOGUL.alts.has(e.family.toLowerCase())) $(".card-h", el).after(mogulLine(null));   // filled when a Mogul search hits it
   const spec = $(".spec", el);
   spec.classList.add("click");
-  fillSpec(spec, libSpec(e), sampleText());
+  spec.textContent = sampleText();   // the font comes with drawCard()
   spec.classList.add("pending");
-  fontReady(e).then(() => spec.classList.remove("pending"));
   fillLibBadges($(".badges", el), e);
   $(".meta", el).after(licDot(e.kind === "windows" ? { kind: "windows" } : { kind: "free", name: e.lic }));
   if (e.kind === "mn") btn.title = t("mnBadgeT", e.basedOn, e.designers);
@@ -2983,6 +3013,7 @@ function render() {
   grid.dataset.view = v;
   grid.classList.toggle("list", v === "short" || v === "shared");
   grid.replaceChildren(...cards);
+  if (scrollY < 500) for (const el of cards.slice(0, 8)) drawCard(el);   // the first ones don't wait for the observer
   const emptyEl = $("#empty");
   emptyEl.hidden = cards.length > 0 || state.scanning || !empty;
   emptyEl.textContent = empty;
@@ -2992,9 +3023,8 @@ function scheduleRender() { if (!renderT) renderT = setTimeout(render, 350); }
 
 function refreshSpecs() {
   const text = sampleText();
-  gfNeed(text);
   for (const f of state.families) if (f.el) fillSpec($(".spec", f.el), f, text);
-  for (const e of LIB) if (e.el && e.kind !== "paid") fillSpec($(".spec", e.el), libSpec(e), text);
+  for (const el of near) drawCard(el);   // the other cards follow when they come near the screen
   if (MOGUL.rows) for (const r of MOGUL.rows) if (r.el && r.local) fillSpec($(".spec", r.el), { css: cssStr("Mogul " + r[0]) }, text);
   if ($("#detail").open && cur) {
     fillSpec($("#dSpec"), cur, text);
@@ -3057,7 +3087,7 @@ function gfDetailQuery(e) {
 function detailFontCss(e) {
   if (e.detailCss) return e.detailCss;
   const alias = "mnffd" + (++aliasN);
-  e.detailCss = `${alias}, ${cssStr(e.family)}`;
+  e.detailCss = `${alias}, ${cssStr(e.family)}, ${smallCss(e)}`;   // the tiny file shows until the family has arrived
   fetch("https://fonts.googleapis.com/css2?family=" + gfDetailQuery(e) + "&display=swap")
     .then(r => r.ok ? r.text() : Promise.reject(new Error("HTTP " + r.status)))
     .then(css => {
@@ -3167,7 +3197,7 @@ function fillFiles(f) {
   if (!f.get) return;
   fresh.dataset.get = f.get;
   fresh.href = f.libLicense.source;
-  MonGet.info(f.get).then(d => {
+  getReady.then(() => MonGet.info(f.get)).then(d => {
     if (cur !== f || !d.f) return;
     for (const [name, url] of MonGet.singles(d.f)) {
       const li = document.createElement("li"), a = document.createElement("a");
@@ -3333,6 +3363,7 @@ const sampleIn = $("#sample");
 sampleIn.value = state.sample;
 markPangram();
 let sampleT = 0;
+sampleIn.addEventListener("focus", () => { for (const el of near) { const r = cardRef.get(el); if (r?.kind === "lib") cardFont(r.e, GF_LETTERS); } });
 sampleIn.addEventListener("input", () => {
   state.sample = sampleIn.value;
   markPangram();

@@ -4,6 +4,7 @@
 // content/guides/*.json. Deletes and rewrites only what it owns: font/, mogul/, collection/, guide/,
 // sitemap.xml, robots.txt, 404.html. Output is deterministic: the only date is --date (default today).
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
@@ -55,6 +56,9 @@ const { styleOf, singles } = vm.runInNewContext("window.MonGet", (() => {
 // (Windows, Mogul, local-only) are dimmed when this computer doesn't have the font.
 const SCRIPT = `<script>(()=>{const i=document.getElementById("try"),b=[...document.querySelectorAll("[data-pv]")];if(i)i.addEventListener("input",()=>{for(const e of b)e.textContent=i.value.trim()?i.value:e.dataset.pv});const c=document.createElement("canvas").getContext("2d"),w=f=>{c.font="40px "+f;return c.measureText("\\u04e8\\u043d\\u0434\\u04e9\\u0440 \\u04ae\\u04af\\u043b\\u0441 Mmwil 0123").width};for(const p of document.querySelectorAll("[data-local]")){const f='"'+p.dataset.local+'"';if(!["monospace","serif","sans-serif"].some(g=>w(f+", "+g)!==w(g)))p.classList.add("missing")}})();</script>`;
 
+const CSS_V = crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "assets/pages.css"), "utf8").replace(/\r/g, "")).digest("hex").slice(0, 8);
+const SW = `<script>if("serviceWorker"in navigator&&location.hostname==="monfont.space")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))</script>\n`;
+
 function page({ url, title, desc, crumbs, head = "", body, section, noindex = false, script = false }) {
   const canonical = SITE + url;
   const ld = crumbs && crumbs.length ? JSON.stringify({
@@ -80,9 +84,8 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141416">
 <link rel="icon" href="${FAVICON}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&amp;text=MonFont&amp;display=swap">
-<link rel="stylesheet" href="/assets/pages.css">
+<link rel="stylesheet" href="/assets/pages.css?v=${CSS_V}">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/","/font/*","/collection/*","/guide/*","/mogul/*"]},"eagerness":"moderate"}]}</script>
 ${head}${ld ? `<script type="application/ld+json">${ld}</script>\n` : ""}</head>
 <body>
 <header class="site"><div class="wrap"><a class="mark" href="/" aria-label="MonFont: нүүр хуудас">${LOGO}<span class="wm">MonFont</span></a>
@@ -94,7 +97,7 @@ ${crumbs && crumbs.length ? `<nav class="crumbs" aria-label="Байршил"><ol
 <nav aria-label="Холбоосууд"><a href="/">MonFont</a><a href="/font/">Бүх фонт</a><a href="/collection/">Цуглуулга</a><a href="/guide/">Заавар</a><a href="/mogul/">Mogul фонтууд</a></nav>
 <p>Ө ө Ү ү үсэг бүрэн фонтыг олж, зар сурталчилгаанд ашиглаж болох эсэхийг харуулна. Лицензийн мэдээлэл нь лавлагаа бөгөөд хуулийн зөвлөгөө биш.</p>
 </div></footer>
-${script ? SCRIPT + "\n" : ""}${section === "/font/" && script ? `<script src="/assets/get.js" defer></script>\n` : ""}</body>
+${script ? SCRIPT + "\n" : ""}${section === "/font/" && script ? `<script src="/assets/get.js" defer></script>\n` : ""}${SW}</body>
 </html>
 `;
 }
@@ -157,20 +160,33 @@ const gfFamilyParam = (e, bold) => {
   const ws = [w.regular, bold ? w.bold : null].filter(Boolean);
   return ws.length === 1 && ws[0] === 400 ? gfName(e) : `${gfName(e)}:wght@${ws.join(";")}`;
 };
-const gfLink = (list, text) => `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${list.map(p => "family=" + p).join("&amp;")}${text ? "&amp;text=" + encodeURIComponent(text) : ""}&amp;display=swap">\n`;
+const gfHref = list => `https://fonts.googleapis.com/css2?${list.map(p => "family=" + p).join("&amp;")}&amp;display=swap`;
+const gfLink = list => `<link rel="stylesheet" href="${gfHref(list)}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${gfHref(list)}"></noscript>\n`;
+const GF_CONNECT = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n`;
+// previews/s/ (tools/make_small_previews.py): ~2 KB per font with only the letters of SENTENCE
+const smallUrl = e => e.preview === "gf" ? `/previews/s/g/${e.slug}.woff2` : e.pv ? `/${e.pv.replace("previews/", "previews/s/")}` : null;
+const smallAlias = e => "s-" + e.slug;
+function smallFace(e) {
+  const u = smallUrl(e);
+  if (!fs.existsSync(path.join(ROOT, u))) throw new Error(`no ${u}: run tools/make_small_previews.py`);
+  return `@font-face{font-family:${cssName(smallAlias(e))};src:url(${u}) format("woff2");font-display:swap}`;
+}
+const smallHead = list => { const l = list.filter(smallUrl); return l.length ? `<style>${l.map(smallFace).join("")}</style>\n` : ""; };
 const pvAlias = e => "pv-" + e.slug;
 const faceCss = e => `@font-face{font-family:${cssName(pvAlias(e))};src:url(/${e.pv}) format("woff2");font-display:swap}`;
 // How one font is shown: { css: font-family value, local: true if it only works when installed }
 function fontStack(e) {
-  if (e.preview === "gf") return { css: `${cssName(e.family)}, sans-serif`, local: false };
-  if (e.pv) return { css: `${cssName(pvAlias(e))}, sans-serif`, local: false };
+  if (e.preview === "gf") return { css: `${cssName(e.family)}, ${cssName(smallAlias(e))}, sans-serif`, small: `${cssName(smallAlias(e))}, sans-serif`, local: false };
+  if (e.pv) return { css: `${cssName(pvAlias(e))}, ${cssName(smallAlias(e))}, sans-serif`, small: `${cssName(smallAlias(e))}, sans-serif`, local: false };
   return { css: `${cssName(e.family)}, sans-serif`, local: true };
 }
 // <head> for showing a set of fonts: Google families batched (8 per request), previews as @font-face.
-function fontsHead(list, { bold = false, text = null } = {}) {
-  let out = "";
+// The tiny files come first in the page, so the default sentence is right from the start.
+function fontsHead(list, { bold = false } = {}) {
+  let out = smallHead(list);
   const gf = list.filter(e => e.preview === "gf");
-  for (let i = 0; i < gf.length; i += 8) out += gfLink(gf.slice(i, i + 8).map(e => gfFamilyParam(e, bold)), text);
+  if (gf.length) out += GF_CONNECT;
+  for (let i = 0; i < gf.length; i += 8) out += gfLink(gf.slice(i, i + 8).map(e => gfFamilyParam(e, bold)));
   const faces = list.filter(e => e.preview !== "gf" && e.pv).map(faceCss);
   if (faces.length) out += `<style>${faces.join("")}</style>\n`;
   return out;
@@ -186,10 +202,10 @@ function previewBlock(e, stack, { bold, localName } = {}) {
 ${bold ? `<p class="bold" ${st} data-pv="${esc(SENTENCE)}">${esc(SENTENCE)}</p>\n` : ""}<p class="full" ${st}>${esc(PRESETS.full)}</p>
 ${stack.local ? `<p class="note">${esc(localName ? "Таны компьютерт суусан бол харагдана." : localNote(e))}</p>\n` : ""}</section>`;
 }
-// live: the page's text box may change the sample (only where the full font is loaded, not a text= subset)
+// live: the page's text box may change the sample (only where the full font is loaded, not just the tiny file)
 const fontCard = (e, sampleText, extra = "", live = false) => {
   const stack = fontStack(e);
-  const sample = stack.local ? "" : `<span class="s" style="font-family:${esc(stack.css)}"${live ? ` data-pv="${esc(sampleText)}"` : ""}>${esc(sampleText)}</span>`;
+  const sample = stack.local ? "" : `<span class="s" style="font-family:${esc(live ? stack.css : stack.small)}"${live ? ` data-pv="${esc(sampleText)}"` : ""}>${esc(sampleText)}</span>`;
   return `<li><a href="${fontUrl(e)}"><span class="n">${esc(e.family)}</span>${sample}${extra || (stack.local ? `<span class="d">${esc(e.kind === "windows" ? "Windows-тэй ирдэг" : catWord(e.cat))}</span>` : "")}</a></li>`;
 };
 const kindOrder = { free: 0, mn: 1, windows: 2 };
@@ -222,11 +238,9 @@ function fontPage(e) {
   const bold = e.preview === "gf" && !!gfWeights(e).bold;
   const similar = similarFonts(e);
   let head = "";
-  if (e.preview === "gf") head += gfLink([gfFamilyParam(e, true)]);       // full Cyrillic + Latin, so typed letters work
-  else if (e.pv) head += `<style>${faceCss(e)}</style>\n`;
-  head += fontsHead(similar.filter(x => x.preview === "gf"), { text: SENTENCE });
-  const simFaces = similar.filter(x => x.preview !== "gf" && x.pv && x !== e).map(faceCss);
-  if (simFaces.length) head += `<style>${simFaces.join("")}</style>\n`;
+  if (smallUrl(e)) head += `<link rel="preload" href="${smallUrl(e)}" as="font" type="font/woff2" crossorigin>\n`;
+  head += fontsHead([e], { bold: true });       // full Cyrillic + Latin, so typed letters work
+  head += smallHead(similar.filter(x => x !== e));
 
   const chips = [`<li>${esc(catWord(e.cat))}</li>`];
   if (e.designers) chips.push(`<li>${esc(e.kind === "mn" ? `${e.designers} · ${S.mnAdditions}` : e.designers)}</li>`);
@@ -338,7 +352,7 @@ for (const r of MOGUL_ROWS) {
   }
   const siblings = (bySameOriginal.get(real.toLowerCase()) || []).filter(x => x !== r).sort((a, b) => byName(a[0], b[0]));
   let head = "";
-  if (alt) head += fontsHead([alt], { text: SENTENCE });
+  if (alt) head += smallHead([alt]);
   const body = `<h1>${esc(name)}</h1>
 <p class="lead">${esc(first)}</p>
 <p>${esc(lead)}</p>
