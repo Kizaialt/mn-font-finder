@@ -421,6 +421,19 @@ FILES = {
     "UraldaanMN": "UraldaanMN-Regular.ttf",
     "ZavsarlagaMN": "ZavsarlagaMN-Regular.ttf",
     "ShidetMN": "ShidetMN-Regular.ttf",
+    "EvluulegMN": "EvluulegMN-Regular.ttf",
+    "ZagasMN": "ZagasMN-Regular.ttf",
+    "GurvelMN": "GurvelMN-Regular.ttf",
+    "SambarMN": "SambarMN-Regular.ttf",
+    "KharandaaMN": "KharandaaMN-Regular.ttf",
+    "ShokhoiMN": "ShokhoiMN-Regular.ttf",
+    "ZurkhMN": "ZurkhMN-Regular.ttf",
+    "BagshMN": "BagshMN-Regular.ttf",
+    "SaranMN": "SaranMN-Regular.ttf",
+    "ZegsMN": "ZegsMN-Regular.ttf",
+    "DalavchMN": "DalavchMN-Regular.ttf",
+    "KhavchuurgaMN": "KhavchuurgaMN-Regular.ttf",
+    "ZakhidalMN": "ZakhidalMN-Regular.ttf",
 }
 # Basic Latin, Latin-1 punctuation, Cyrillic, the tugrik and numero signs, general punctuation, minus
 UNICODES = "U+0020-007E,U+00A0,U+00AB,U+00BB,U+0400-04FF,U+2010-2027,U+2030,U+20AE,U+2116,U+2212"
