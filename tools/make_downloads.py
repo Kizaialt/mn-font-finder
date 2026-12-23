@@ -12,7 +12,7 @@ Every "f" font is opened once here and must have Ө ө Ү ү. Run after tools/ex
 
 Usage: python tools/make_downloads.py [slug ...]      (no slugs: every free font and MN edition)
 """
-import concurrent.futures as cf, io, json, pathlib, re, subprocess, sys, urllib.parse, urllib.request, zipfile
+import concurrent.futures as cf, io, json, os, pathlib, re, subprocess, sys, tempfile, urllib.parse, urllib.request, zipfile
 
 from fontTools.ttLib import TTFont
 
@@ -23,7 +23,7 @@ OUT = ROOT / "data" / "get"
 EDITIONS = ROOT.parent / "mn-font-editions"
 STYLE = re.compile(r"(thin|hairline|extra|ultra|semi|demi|light|book|regular|normal|roman|medium|bold|black|heavy|italic|oblique|variable|var|vf|it|[1-9]00|wght|wdth|opsz|slnt|ital)*$")
 SKIP = re.compile(r"(^|/)(\.|node_modules|test|old|archive|sources?/|src/|web|woff|hinted/|nerd|docs?/)", re.I)
-LIC = re.compile(r"^(ofl|licen[sc]e|copying|unlicense|ufl|gust)([-_. ].*)?$", re.I)
+LIC = re.compile(r"^(?!.*faq)(ofl|licen[sc]e|copying|unlicense|ufl|gust)([-_. ].*)?$", re.I)
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 
 
@@ -83,10 +83,21 @@ def release(e):
 
 
 TREES = {}
+def git_tree(repo):
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+        run = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8", check=True, env=env).stdout      # noqa: E731
+        run("clone", "-q", "--bare", "--depth", "1", "--filter=blob:none", f"https://github.com/{repo}", t + "/r")
+        return run("-C", t + "/r", "rev-parse", "HEAD").strip(), [p for p in run("-C", t + "/r", "ls-tree", "-r", "-z", "--name-only", "HEAD").split("\0") if p]
+
+
 def tree(repo):
     if repo not in TREES:
-        sha = gh(f"repos/{repo}/commits/HEAD", ".sha")
-        TREES[repo] = sha, gh(f"repos/{repo}/git/trees/{sha}?recursive=1", '.tree[]|select(.type=="blob")|.path').split("\n")
+        try:
+            sha = gh(f"repos/{repo}/commits/HEAD", ".sha")
+            TREES[repo] = sha, gh(f"repos/{repo}/git/trees/{sha}?recursive=1", '.tree[]|select(.type=="blob")|.path').split("\n")
+        except subprocess.CalledProcessError:      # the API has an hourly limit: ask git itself, for the list of files only
+            TREES[repo] = git_tree(repo)
     return TREES[repo]
 
 
