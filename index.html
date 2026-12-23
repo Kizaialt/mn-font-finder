@@ -597,10 +597,10 @@ document.fonts.add(new FontFace("Unbounded Logo", Uint8Array.from(atob("d09GMgAB
 // touched the page yet, show it now; otherwise it comes with the next visit.
 if ("serviceWorker" in navigator && location.hostname === "monfont.space") {
   let touched = false;
-  for (const ev of ["pointerdown", "keydown", "wheel", "touchstart", "scroll"]) addEventListener(ev, () => { touched = true; }, { once: true, capture: true, passive: true });
+  for (const ev of ["pointerdown", "keydown", "wheel", "touchstart"]) addEventListener(ev, () => { touched = true; }, { once: true, capture: true, passive: true });
   addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
   navigator.serviceWorker.addEventListener("message", e => {
-    if (e.data !== "new-version" || touched || performance.now() > 10000) return;
+    if (e.data !== "new-version" || touched || scrollY > 100 || performance.now() > 10000) return;
     try {
       if (Date.now() - sessionStorage.getItem("mnff:reload") < 60000) return;
       sessionStorage.setItem("mnff:reload", Date.now());
@@ -2902,7 +2902,7 @@ function lookAhead() {
   if (hi < 0) return;
   const step = hi >= lastAt ? 1 : -1, from = step > 0 ? hi : lo;
   lastAt = hi;
-  for (let k = 1; k <= 40; k++) { const e = order[from + k * step]; if (e && e.mid) mid(e, false); }
+  for (let k = 1; k <= Math.max(10, near.size * 1.5); k++) { const e = order[from + k * step]; if (e && e.mid) mid(e, false); }
 }
 // The background work starts after the first cards are on screen
 requestAnimationFrame(() => setTimeout(() => { started = true; background(); restT = setTimeout(warmScreen, 150); }, 0));

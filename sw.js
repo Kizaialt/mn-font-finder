@@ -18,8 +18,7 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (![APP, FILES, PAGES].includes(k)) await caches.delete(k);
   await self.clients.claim();
-  await update();   // the page that brought us here was not seen by us: take a copy for the next visit
-})()));
+})().then(() => { update(); })));   // take a copy of the page for the next visit. Not waited for: until this is over, every request waits
 
 const match = async (name, url) => { try { return await (await caches.open(name)).match(url); } catch { /* no storage */ } };
 const keep = async (name, url, res) => { try { await (await caches.open(name)).put(url, res); return true; } catch { return false; } };
@@ -27,11 +26,12 @@ const keep = async (name, url, res) => { try { await (await caches.open(name)).p
 let updating = null;
 function update() {
   return updating || (updating = (async () => {
-    const res = await fetch("/", { cache: "no-cache" });   // an unchanged page costs one short answer
+    const ask = { cache: "no-cache", signal: AbortSignal.timeout(20000) };   // an unchanged file costs one short answer
+    const res = await fetch("/", ask);
     if (res.status !== 200 || res.redirected) return;
     const html = await res.clone().text(), old = await match(APP, "/"), same = !!old && await old.text() === html;
     if (!html.trimEnd().endsWith("</html>")) return;       // cut off on the way
-    const rest = await Promise.all(WITH.map(u => fetch(u, { cache: "no-cache" })));
+    const rest = await Promise.all(WITH.map(u => fetch(u, ask)));
     for (const [i, r] of rest.entries()) if (r.status === 200) await keep(APP, WITH[i], r);
     if (same || !await keep(APP, "/", res) || !old) return;
     for (const c of await self.clients.matchAll({ type: "window" })) c.postMessage("new-version");
