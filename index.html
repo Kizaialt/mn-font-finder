@@ -2759,7 +2759,7 @@ const fileBytes = (url, soon) => fetch(url, { cache: "force-cache", priority: so
   .then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status + " " + url)));
 // Give the bytes a font name. Chrome and Safari read them on the spot (→ null), others say when they are done.
 function register(r, bytes) {
-  const f = new FontFace(r.css, bytes);
+  const f = r.face = new FontFace(r.css, bytes);
   document.fonts.add(f);
   if (f.status === "loaded") { r.ok = true; return null; }
   return f.loaded.then(() => { r.ok = true; });
@@ -2789,10 +2789,22 @@ function tiny(e, soon) {
   if (r.p) r.p = r.p.catch(failed(r));
   return r;
 }
+const mids = [];   // library entries whose mid file is open, oldest first
 function mid(e, soon) {
   const r = e.mid;
-  if (!r.ok && !r.p && !r.bad) r.p = fileBytes(r.url, soon).then(b => register(r, b)).catch(failed(r));
+  if (!r.ok && !r.p && !r.bad) r.p = fileBytes(r.url, soon).then(b => { if (mids.push(e) > 400) closeOld(); return register(r, b); }).catch(failed(r));
   return r;
+}
+// Own text over the whole library would keep 800 open fonts in a phone's memory. The oldest ones go (the browser keeps the files).
+function closeOld() {
+  if (mids.length < 300) return;
+  const inUse = new Set([...near].map(el => (cardRef.get(el) || {}).e));
+  for (const e of mids.splice(0, mids.length - 150)) {
+    if (inUse.has(e) || (cur && cur.name === e.family)) { mids.push(e); continue; }
+    document.fonts.delete(e.mid.face);
+    e.mid.ok = false; e.mid.p = e.mid.face = null;
+    if (e.el) { e.el.drawn = undefined; e.el.shown = false; }   // drawn anew if it comes back
+  }
 }
 
 // Rare letters of a Google font (or all of them, if our own file didn't come): one stylesheet per 8 families with only
@@ -2892,7 +2904,7 @@ function background() {
 const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 const warmCard = (el, soon) => { const r = cardRef.get(el); if (r && r.kind === "lib" && r.e.mid) mid(r.e, soon); };
 // The reader has stopped here: get the cards on screen ready for typing and for a click
-function warmScreen() { if (started && !lean()) for (const el of near) if (onScreen(el)) warmCard(el, false); }
+function warmScreen() { closeOld(); if (started && !lean()) for (const el of near) if (onScreen(el)) warmCard(el, false); }
 function warmNear() { for (const el of near) warmCard(el, true); }   // somebody reaches for the text box
 // With your own text on the cards, the next screens' fonts are fetched before they scroll in
 function lookAhead() {
@@ -3267,7 +3279,7 @@ const aim = (ev, wait) => {
   const el = ev.target.closest(".card"), c = el && cardRef.get(el);
   clearTimeout(aimT);
   if (!c || c.kind !== "lib" || !c.e.mid || c.e.kind === "paid") return;
-  aimT = setTimeout(() => { mid(c.e, true); if (lean()) return; if (c.e.preview === "gf") detailFontCss(c.e); else if (c.e.axes.length) full(c.e, sampleText()); }, wait);
+  aimT = setTimeout(() => { mid(c.e, true); if (lean() || ev.pointerType !== "mouse") return; if (c.e.preview === "gf") detailFontCss(c.e); else if (c.e.axes.length) full(c.e, sampleText()); }, wait);
 };
 $("#grid").addEventListener("pointerover", ev => { if (ev.pointerType === "mouse") aim(ev, 90); });
 $("#grid").addEventListener("pointerdown", ev => aim(ev, 0));
