@@ -1287,6 +1287,9 @@ const EXTRA_FREE = [
   ["Groef Sans", "S", 0, "OFL", "https://github.com/jtorhoff/groef-sans", "GroefSans", "Koto, Dylan Young, jtorhoff"],
   ["Mona 10x12", "D", 1, "OFL", "https://github.com/MonadABXY/mona-font", "Mona10x12", "Monad ABXY"],
   ["Mona 8x12", "D", 1, "OFL", "https://github.com/MonadABXY/mona-font", "Mona8x12", "Monad ABXY"],
+  ["Aukera Cyrillic", "D", 0, "OFL", "https://mutno.me/fonts", "AukeraCyrillic", "Alexandre Créquer, Denis Ignatov"],
+  ["Jaro Cyrillic", "D", 1, "OFL", "https://mutno.me/fonts", "JaroCyrillic", "Agyei Archer, Celine Hurka, Mirko Velimirović, Denis Ignatov"],
+  ["Colatemta", "D", 0, "OFL", "https://mutno.me/fonts", "Colatemta", "Denis Ignatov"],
   ["Hussar Print", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-print", "HussarPrint", "Cannot Into Space Fonts"],
   ["Hussar Szturm", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-szturm", "HussarSzturm", "Cannot Into Space Fonts"],
   ["Sztylet", "D", 0, "OFL", "https://fontlibrary.org/en/font/sztylet", "Sztylet", "Cannot Into Space Fonts, PlusOne Fonts"],
@@ -1348,7 +1351,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/73ed362937c795661b59efce6ddeb5bc8585e0dc/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/24f47c65bdc36fad54bbe7b5009f62b3bdd46d81/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Where support goes. Leave empty to hide the "Support" link.
 const DONATE = { bank: { mn: "Хаан банк", en: "Khan Bank" }, holder: { mn: "Оргил Амарсайхан", en: "Orgil Amarsaikhan" }, account: "", iban: "MN88 0005 00 5251817430", note: "", qr: "" };
@@ -1750,6 +1753,23 @@ const MN_LIB = [
   ["Umdot MN", "Umdot16 Bold", "D", 1, "", MN_RAW + "build/UmdotMN/UmdotMN-Regular.ttf", "UmdotMN", "Monad ABXY, The Gulim and Dotum Project Authors", MN_REPO + "/tree/main/build/UmdotMN"],
   ["Songodog MN", "Cafe24 Classictype", "R", 1, "", MN_RAW + "build/SongodogMN/SongodogMN-Regular.ttf", "SongodogMN", "Cafe24", MN_REPO + "/tree/main/build/SongodogMN"],
   ["Khurma MN", "ChangwonDangamAsac", "D", 1, "", MN_RAW + "build/KhurmaMN/KhurmaMN-Regular.ttf", "KhurmaMN", "Choi Chi-young, Lee Youngbeen, Kim Jungjin, Yoon Jihee, Han Dohee, Changwon City", MN_REPO + "/tree/main/build/KhurmaMN"],
+  // Batch 24 (2026-12-23): 16 with Denis Ignatov's Cyrillic: horror drips, half-black art deco, speckled ink, wild brush, lines, handwriting
+  ["Black And White Picture MN", "Black And White Picture", "D", 1, "", MN_RAW + "build/BlackAndWhitePictureMN/BlackAndWhitePictureMN-Regular.ttf", "BlackAndWhitePictureMN", "AsiaSoft, Denis Ignatov", MN_REPO + "/tree/main/build/BlackAndWhitePictureMN"],
+  ["Daichin MN", "Caesar Dressing", "D", 1, "", MN_RAW + "build/DaichinMN/DaichinMN-Regular.ttf", "DaichinMN", "Dathan Boardman, Denis Ignatov", MN_REPO + "/tree/main/build/DaichinMN"],
+  ["Coiny MN", "Coiny", "D", 1, "", MN_RAW + "build/CoinyMN/CoinyMN-Regular.ttf", "CoinyMN", "Marcelo Magalhaes, Denis Ignatov", MN_REPO + "/tree/main/build/CoinyMN"],
+  ["Mangas MN", "Creepster", "D", 1, "", MN_RAW + "build/MangasMN/MangasMN-Regular.ttf", "MangasMN", "Font Diner, Denis Ignatov", MN_REPO + "/tree/main/build/MangasMN"],
+  ["East Sea Dokdo MN", "East Sea Dokdo", "H", 1, "", MN_RAW + "build/EastSeaDokdoMN/EastSeaDokdoMN-Regular.ttf", "EastSeaDokdoMN", "YoonDesign, Denis Ignatov", MN_REPO + "/tree/main/build/EastSeaDokdoMN"],
+  ["Gyalbaa MN", "Fascinate", "D", 1, "", MN_RAW + "build/GyalbaaMN/GyalbaaMN-Regular.ttf", "GyalbaaMN", "Brian J. Bonislawsky, Denis Ignatov", MN_REPO + "/tree/main/build/GyalbaaMN"],
+  ["Zurvas MN", "Gochi Hand", "H", 1, "", MN_RAW + "build/ZurvasMN/ZurvasMN-Regular.ttf", "ZurvasMN", "Juan Pablo del Peral, Denis Ignatov", MN_REPO + "/tree/main/build/ZurvasMN"],
+  ["Gugi MN", "Gugi", "D", 1, "", MN_RAW + "build/GugiMN/GugiMN-Regular.ttf", "GugiMN", "TAE System & Typefaces, Denis Ignatov", MN_REPO + "/tree/main/build/GugiMN"],
+  ["Hi Melody MN", "Hi Melody", "H", 1, "", MN_RAW + "build/HiMelodyMN/HiMelodyMN-Regular.ttf", "HiMelodyMN", "YoonDesign, Denis Ignatov", MN_REPO + "/tree/main/build/HiMelodyMN"],
+  ["Shulam MN", "Jolly Lodger", "D", 1, "", MN_RAW + "build/ShulamMN/ShulamMN-Regular.ttf", "ShulamMN", "Stuart Sandler, Denis Ignatov", MN_REPO + "/tree/main/build/ShulamMN"],
+  ["Targan MN", "Kumar One", "R", 1, "", MN_RAW + "build/TarganMN/TarganMN-Regular.ttf", "TarganMN", "Parimal Parmar, Denis Ignatov", MN_REPO + "/tree/main/build/TarganMN"],
+  ["Linetoline MN", "Linetoline", "D", 1, "", MN_RAW + "build/LinetolineMN/LinetolineMN-Regular.ttf", "LinetolineMN", "Denis Ignatov", MN_REPO + "/tree/main/build/LinetolineMN"],
+  ["Paperfiller MN", "Paperfiller", "D", 1, "", MN_RAW + "build/PaperfillerMN/PaperfillerMN-Regular.ttf", "PaperfillerMN", "Omnibus-Type, Denis Ignatov", MN_REPO + "/tree/main/build/PaperfillerMN"],
+  ["Uzem MN", "Rum Raisin", "D", 1, "", MN_RAW + "build/UzemMN/UzemMN-Regular.ttf", "UzemMN", "Brian J. Bonislawsky, Denis Ignatov", MN_REPO + "/tree/main/build/UzemMN"],
+  ["Sriracha MN", "Sriracha", "H", 1, "", MN_RAW + "build/SrirachaMN/SrirachaMN-Regular.ttf", "SrirachaMN", "Suppakit Chalermlarp, Denis Ignatov", MN_REPO + "/tree/main/build/SrirachaMN"],
+  ["Swanky and Moo Moo MN", "Swanky and Moo Moo", "H", 1, "", MN_RAW + "build/SwankyandMooMooMN/SwankyandMooMooMN-Regular.ttf", "SwankyandMooMooMN", "Kimberly Geswein, Denis Ignatov", MN_REPO + "/tree/main/build/SwankyandMooMooMN"],
 ];
 
 const PAID_LIB = [

@@ -23,7 +23,7 @@ OUT = ROOT / "data" / "get"
 EDITIONS = ROOT.parent / "mn-font-editions"
 STYLE = re.compile(r"(thin|hairline|extra|ultra|semi|demi|light|book|regular|normal|roman|medium|bold|black|heavy|italic|oblique|variable|var|vf|it|[1-9]00|wght|wdth|opsz|slnt|ital)*$")
 SKIP = re.compile(r"(^|/)(\.|node_modules|test|old|archive|sources?/|src/|web|woff|hinted/|nerd|docs?/)", re.I)
-LIC = re.compile(r"^(?!.*faq)(ofl|licen[sc]e|copying|unlicense|ufl|gust)([-_. ].*)?$", re.I)
+LIC = re.compile(r"^(?!.*faq)(ofl|sil[-_ ]open[-_ ]font[-_ ]license|licen[sc]e|copying|unlicense|ufl|gust)([-_. ].*)?$", re.I)
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 # The repository these come from carries another licence file; this is the makers' own, as recorded and checked by Debian (OFL 1.1 or LGPL 3)
 LICENCES = {"ukij-": ("OFL.txt", ROOT / "tools" / "licences" / "ukij.txt")}
@@ -51,6 +51,26 @@ def text(b):   # some licence files are older than UTF-8
 
 # Official ZIPs of projects whose own page is not on GitHub. (CTAN is left out: some of its mirrors refuse visitors.)
 ZIPS = {k: "dejavu-fonts/dejavu-fonts" for k in ("dejavu-sans", "dejavu-serif", "dejavu-sans-mono")}
+# Official files the search below does not find: opened directly, checked by hand 2026-12-23.
+# Left on their page on purpose: Iosevka (its smallest official TTF package is 123 MB) and Pecita (the maker's server has no https, so browsers block the file).
+CTAN = "https://tug.ctan.org/fonts/"      # one fixed CTAN server of the TeX Users Group: mirrors.ctan.org picks a random one, and some refuse visitors
+DIRECT = {
+    **{f"liberation-{k}": "https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz" for k in ("sans", "serif", "mono")},
+    **{f"adwaita-{k}": "https://gitlab.gnome.org/GNOME/adwaita-fonts/-/archive/51.0/adwaita-fonts-51.0.zip" for k in ("sans", "mono")},
+    **{f"cmu-{k}": CTAN + "cm-unicode.zip" for k in ("classical-serif", "sans-serif-demi-condensed", "serif-upright-italic", "typewriter-text-variable-width")},
+    "heuristica": CTAN + "heuristica.zip",
+    "garamontio": "https://codeberg.org/m-casanova/Garamontio/releases/download/v1.339/garamontio_ttf.zip",
+    "miracode": "https://github.com/IdreesInc/Miracode/releases/download/v1.0/Miracode.ttf",
+    "xiaolai": "https://github.com/lxgw/kose-font/releases/download/v3.126/Xiaolai-Regular.ttf",
+    "xiaolai-mono": "https://github.com/lxgw/kose-font/releases/download/v3.126/XiaolaiMono-Regular.ttf",
+}
+# Official repositories whose file names do not start with the family name: the regular style, its folder is the family.
+KNOWN = {
+    "hauora-sans": ("WCYS-Co/Hauora-Sans", "fonts/ttf/Hauora-Regular.ttf"),
+    "opendyslexic": ("antijingoist/opendyslexic", "compiled/OpenDyslexic-Regular.otf"),
+    **{f"ia-writer-{k.lower()}": ("iaolo/iA-Fonts", f"iA Writer {k}/Static/iAWriter{k}S-Regular.ttf") for k in ("Quattro", "Mono", "Duo")},
+    "b2-hana": ("max32002/max-hana", "ttf/B2Hana-Regular.ttf"),
+}
 
 
 def has_letters(data):
@@ -127,7 +147,9 @@ def github(e, repo, known):
         stem = norm(re.sub(r"\[.*?\]", "", p.rsplit("/", 1)[-1].rsplit(".", 1)[0]))
         if stem.startswith(fam) and STYLE.match(stem[len(fam):]):
             groups.setdefault((p.rpartition("/")[0], p[-3:].lower()), []).append(p)
-    if known and not any(known in g for g in groups.values()):
+    if e["slug"] in KNOWN:
+        stem = known.rsplit("-", 1)[0] + "-"; groups = {("", ""): [p for p in paths if p.startswith(stem) and p[-4:] == known[-4:] and STYLE.match(norm(p[len(stem):].rsplit(".", 1)[0]))]}
+    elif known and not any(known in g for g in groups.values()):
         groups = {("", ""): [known]} if known in paths else {}
     if not groups:
         return None
@@ -143,6 +165,10 @@ def github(e, repo, known):
 
 
 def other(e):
+    if e["slug"] in DIRECT:
+        return {"z": DIRECT[e["slug"]]}
+    if e["slug"] in KNOWN:
+        return github(e, *KNOWN[e["slug"]])
     src = extra.SOURCES.get(pathlib.PurePosixPath(e["pv"]).stem) if e.get("pv") else None
     url = src[0] if src else ""
     m = re.match(r"https://raw\.githubusercontent\.com/([^/]+/[^/]+)/(?:refs/heads/)?[^/]+/(.+)$", url)
