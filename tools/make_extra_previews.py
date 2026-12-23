@@ -243,6 +243,7 @@ SOURCES = {
     "Codescopix": ("https://raw.githubusercontent.com/ArtemAvramenko/codescopix/HEAD/Codescopix.ttf", None, None),
     "Fifteen": ("https://raw.githubusercontent.com/burodepeper/fifteen/HEAD/build/ttf/Fifteen-Regular.ttf", None, None),
     "Sevenish": ("https://raw.githubusercontent.com/SauceDLX/Sevenish/HEAD/Sevenish.ttf", None, None),
+    "MyanmarPauklay": ("https://raw.githubusercontent.com/khmertype/Pauklay/HEAD/Release/MyanmarPauklay.ttf", None, None),
     "HussarPrint": ("https://fontlibrary.org/assets/downloads/hussar-print/1364bc7ab675e9d6cfc0afc73b3fec0e/hussar-print.zip", "HussarPrintA.otf", None),
     "HussarSzturm": ("https://fontlibrary.org/assets/downloads/hussar-szturm/821e82c526a0dac7c3686c461054fb14/hussar-szturm.zip", "HussarSzturm.otf", None),
     "Sztylet": ("https://fontlibrary.org/assets/downloads/sztylet/038189c773c5df0967987ddcb0fa2fc8/sztylet.zip", "SztyletBd.otf", None),

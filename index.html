@@ -1246,6 +1246,7 @@ const EXTRA_FREE = [
   ["Codescopix", "M", 1, "OFL", "https://github.com/ArtemAvramenko/codescopix", "Codescopix", "Artem Avramenko"],
   ["Fifteen", "R", 1, "MIT", "https://github.com/burodepeper/fifteen", "Fifteen", "David van Gemeren"],
   ["Sevenish", "D", 1, "MIT", "https://github.com/SauceDLX/Sevenish", "Sevenish", "SauceDLX"],
+  ["Myanmar Pauklay", "H", 0, "OFL", "https://github.com/khmertype/Pauklay", "MyanmarPauklay", "Danh Hong"],
   ["Hussar Print", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-print", "HussarPrint", "Cannot Into Space Fonts"],
   ["Hussar Szturm", "D", 0, "OFL", "https://fontlibrary.org/en/font/hussar-szturm", "HussarSzturm", "Cannot Into Space Fonts"],
   ["Sztylet", "D", 0, "OFL", "https://fontlibrary.org/en/font/sztylet", "Sztylet", "Cannot Into Space Fonts, PlusOne Fonts"],
@@ -1307,7 +1308,7 @@ const MN_REPO = "https://github.com/Kizaialt/mn-font-editions";
 // Pinned: later commits pass jsDelivr's 50 MB limit for a repo, where it answers 403. Do not move this pin forward.
 const MN_CDN = "https://cdn.jsdelivr.net/gh/Kizaialt/mn-font-editions@de7978c999b9db0b4da98dbb7aeb922d9ceb4b14/";
 // Batch 4 and later: GitHub's own file host, no size limit.
-const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/cf129671d7c44b95a3dad7d9edb7921cd5e2292d/";
+const MN_RAW = "https://raw.githubusercontent.com/Kizaialt/mn-font-editions/226572c5e4876ab57b014d5130f0e44260e1aaec/";
 const MN_ZIP = MN_REPO + "/releases/download/v1.1/";
 // Where support goes. Leave empty to hide the "Support" link.
 const DONATE = { bank: { mn: "Хаан банк", en: "Khan Bank" }, holder: { mn: "Оргил Амарсайхан", en: "Orgil Amarsaikhan" }, account: "", iban: "MN88 0005 00 5251817430", note: "", qr: "" };
@@ -1565,6 +1566,27 @@ const MN_LIB = [
   ["Patty Console MN", "Patty Console", "M", 1, "", MN_RAW + "build/PattyConsoleMN/PattyConsoleMN-Regular.ttf", "PattyConsoleMN", "HM100", MN_REPO + "/tree/main/build/PattyConsoleMN"],
   ["Lexis MN", "Lexis", "M", 1, "", MN_RAW + "build/LexisMN/LexisMN-Regular.ttf", "LexisMN", "Damian Vila", MN_REPO + "/tree/main/build/LexisMN", "CC0"],
   ["Toli Bichig MN", "Erya Mincho", "D", 1, "", MN_RAW + "build/ToliBichigMN/ToliBichigMN-Regular.ttf", "ToliBichigMN", "Koolhaas", MN_REPO + "/tree/main/build/ToliBichigMN"],
+  // Batch 14 (2026-12-23): 20 more, swirls, hairlines, wide blacks, round sans, terminal
+  ["Shil MN", "okolaks", "D", 1, "", MN_RAW + "build/ShilMN/ShilMN-Regular.ttf", "ShilMN", "gluk", MN_REPO + "/tree/main/build/ShilMN"],
+  ["Gan MN", "okolaksMetalik", "D", 1, "", MN_RAW + "build/GanMN/GanMN-Regular.ttf", "GanMN", "gluk", MN_REPO + "/tree/main/build/GanMN"],
+  ["Shuvuu MN", "FoglihtenNo06", "R", 1, "", MN_RAW + "build/ShuvuuMN/ShuvuuMN-Regular.ttf", "ShuvuuMN", "gluk", MN_REPO + "/tree/main/build/ShuvuuMN"],
+  ["Khar Shuvuu MN", "FoglihtenBlackPcs", "D", 1, "", MN_RAW + "build/KharShuvuuMN/KharShuvuuMN-Regular.ttf", "KharShuvuuMN", "gluk", MN_REPO + "/tree/main/build/KharShuvuuMN"],
+  ["Khulan MN", "Gputeks", "D", 1, "", MN_RAW + "build/KhulanMN/KhulanMN-Regular.ttf", "KhulanMN", "gluk", MN_REPO + "/tree/main/build/KhulanMN"],
+  ["Namar MN", "Resagokr", "S", 1, "", MN_RAW + "build/NamarMN/NamarMN-Regular.ttf", "NamarMN", "gluk", MN_REPO + "/tree/main/build/NamarMN"],
+  ["Ugalz MN", "ZnikomitNo24", "D", 1, "", MN_RAW + "build/UgalzMN/UgalzMN-Regular.ttf", "UgalzMN", "gluk", MN_REPO + "/tree/main/build/UgalzMN"],
+  ["Khoyor Utas MN", "ZnikomitNo25", "D", 1, "", MN_RAW + "build/KhoyorUtasMN/KhoyorUtasMN-Regular.ttf", "KhoyorUtasMN", "gluk", MN_REPO + "/tree/main/build/KhoyorUtasMN"],
+  ["Bukh MN", "Yokawerad", "D", 1, "", MN_RAW + "build/BukhMN/BukhMN-Regular.ttf", "BukhMN", "gluk", MN_REPO + "/tree/main/build/BukhMN"],
+  ["Chuluu MN", "Mikodacs", "D", 1, "", MN_RAW + "build/ChuluuMN/ChuluuMN-Regular.ttf", "ChuluuMN", "gluk", MN_REPO + "/tree/main/build/ChuluuMN"],
+  ["Eurofurence MN", "eurofurence", "S", 1, "", MN_RAW + "build/EurofurenceMN/EurofurenceMN-Regular.ttf", "EurofurenceMN", "Tobias B. Köhler", MN_REPO + "/tree/main/build/EurofurenceMN"],
+  ["Eurofurence Classic MN", "eurofurence classic", "S", 1, "", MN_RAW + "build/EurofurenceClassicMN/EurofurenceClassicMN-Regular.ttf", "EurofurenceClassicMN", "Tobias B. Köhler", MN_REPO + "/tree/main/build/EurofurenceClassicMN"],
+  ["Unifur MN", "unifur", "S", 1, "", MN_RAW + "build/UnifurMN/UnifurMN-Regular.ttf", "UnifurMN", "Tobias B. Köhler", MN_REPO + "/tree/main/build/UnifurMN"],
+  ["Monofur MN", "monofur", "M", 1, "", MN_RAW + "build/MonofurMN/MonofurMN-Regular.ttf", "MonofurMN", "Tobias B. Köhler", MN_REPO + "/tree/main/build/MonofurMN"],
+  ["Ferrite Core MN", "Ferrite Core DX", "D", 1, "", MN_RAW + "build/FerriteCoreMN/FerriteCoreMN-Regular.ttf", "FerriteCoreMN", "Froyo Tam", MN_REPO + "/tree/main/build/FerriteCoreMN"],
+  ["Cupola MN", "Cupola", "D", 1, "", MN_RAW + "build/CupolaMN/CupolaMN-Regular.ttf", "CupolaMN", "George Williams", MN_REPO + "/tree/main/build/CupolaMN"],
+  ["Kiloji MN", "kiloji", "H", 1, "", MN_RAW + "build/KilojiMN/KilojiMN-Regular.ttf", "KilojiMN", "kironono", MN_REPO + "/tree/main/build/KilojiMN", "BSD"],
+  ["Spleen MN", "Spleen 16x32", "M", 1, "", MN_RAW + "build/SpleenMN/SpleenMN-Regular.ttf", "SpleenMN", "Frederic Cambus", MN_REPO + "/tree/main/build/SpleenMN", "BSD"],
+  ["Motoya Maru MN", "MotoyaLMaru", "S", 1, "", MN_RAW + "build/MotoyaMaruMN/MotoyaMaruMN-Regular.ttf", "MotoyaMaruMN", "Motoya", MN_REPO + "/tree/main/build/MotoyaMaruMN", "Apache"],
+  ["Glass TTY VT220 MN", "Glass TTY VT220", "M", 1, "", MN_RAW + "build/GlassTTYVT220MN/GlassTTYVT220MN-Regular.ttf", "GlassTTYVT220MN", "Viacheslav Slavinsky", MN_REPO + "/tree/main/build/GlassTTYVT220MN", "Unlicense"],
 ];
 
 const PAID_LIB = [
@@ -1885,7 +1907,7 @@ const STAR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
 const STYLE_ORDER = ["hairline", "thin", "extralight", "ultralight", "light", "book", "regular", "normal", "roman", "", "medium", "semibold", "demibold", "bold", "extrabold", "ultrabold", "black", "heavy", "ultra"];
 const CAT_KEY = { S: "catS", R: "catR", D: "catD", H: "catH", M: "catM" };
 const GF_LICENSE = { O: "OFL", A: "Apache", U: "Ubuntu Font Licence" };
-const LICENSE_URLS = { OFL: OFL_URL, Apache: "https://www.apache.org/licenses/LICENSE-2.0", "Ubuntu Font Licence": "https://ubuntu.com/legal/font-licence", DejaVu: "https://dejavu-fonts.github.io/License.html", BSD: "https://opensource.org/license/bsd-3-clause", MIT: "https://opensource.org/license/mit", "Bitstream Vera": "https://dejavu-fonts.github.io/License.html", CC0: "https://creativecommons.org/publicdomain/zero/1.0/" };
+const LICENSE_URLS = { OFL: OFL_URL, Apache: "https://www.apache.org/licenses/LICENSE-2.0", "Ubuntu Font Licence": "https://ubuntu.com/legal/font-licence", DejaVu: "https://dejavu-fonts.github.io/License.html", BSD: "https://opensource.org/license/bsd-3-clause", MIT: "https://opensource.org/license/mit", "Bitstream Vera": "https://dejavu-fonts.github.io/License.html", CC0: "https://creativecommons.org/publicdomain/zero/1.0/", Unlicense: "https://unlicense.org/" };
 const parseAxes = s => s ? s.split(" ").map(x => { const [tag, min, max, def] = x.split(":"); return { tag, min: +min, max: +max, def: +def, hidden: false }; }) : [];
 
 // One list for the whole library: free (Google Fonts + others), Windows, paid.
