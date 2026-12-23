@@ -271,7 +271,7 @@ SOURCES = {
     "FairfaxHD": ("https://raw.githubusercontent.com/kreativekorp/open-relay/HEAD/FairfaxHD/FairfaxHD.ttf", None, None),
     "Greybeard": ("https://github.com/flowchartsman/greybeard/releases/download/v1.0.0/Greybeard-v1.0.0-ttf.zip", "Greybeard-16px.ttf", None),
     "Eldur": ("https://github.com/molarmanful/eldur/releases/download/v0.0.5/eldur.ttf", None, None),
-    "B2Hana": ("https://raw.githubusercontent.com/max32002/max-hana/HEAD/ttf/B2Hana-Regular-Lite.ttf", None, None),
+    "B2Hana": ("https://raw.githubusercontent.com/max32002/max-hana/HEAD/ttf/B2Hana-Regular.ttf", None, None),
     "OctalTitan": ("https://github.com/octalmesh/octalfont-titan/releases/download/v0.003/OctalTitan-Regular.ttf", None, None),
     "ArcticonsSans": ("https://github.com/Arcticons-Team/Arcticons-Font/releases/download/0.900/Arcticons-Font-0.900.zip", "Arcticons-Font-0.900/fonts/ttf/ArcticonsSans-Regular.ttf", None),
     "MyiaDidot": ("https://github.com/ghschaden/MyiaDidot/releases/download/v0.900/MyiaDidot-0.900.zip", "MyiaDidot-0.900/ttf/MyiaDidot-Regular.ttf", None),
