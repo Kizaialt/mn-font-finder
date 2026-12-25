@@ -2345,7 +2345,7 @@ const FONT_NOTES = {
   "Yavuukhulan MN": {
     mn: "Энэ фонтыг яруу найрагч Бэгзийн Явуухулангийн 1955 оны гар бичмэлд үндэслэж хийсэн. Дутуу үсгийг бид зурж нэмсэн. Гэр бүлийнхэн нь энэ фонтыг хийгээгүй, батлаагүй. Өөртөө, гэртээ, сургуульдаа үнэгүй хэрэглэж болно, зар сурталчилгаа, бараанд болохгүй. Гэр бүлийнхэн нь хүсвэл бид сайтаасаа шууд буулгана. Явуухулан гуайд болон гэр бүлийнхэнд нь чин сэтгэлээсээ талархаж байна.",
     en: "Based on the handwriting of the poet Begziin Yavuukhulan, from a page he wrote in 1955. We drew the missing letters. His family did not make or approve this font. Free at home and at school, not for ads or products. We will take it down if the family asks. Our thanks to him and his family.",
-    ask: "https://github.com/Kizaialt/yavuukhulan-font/issues/new",
+    ask: "amarsaikhan.orgil@gmail.com",      // where the family can write
   },
 };
 const libLicence = e => e.kind === "windows" ? { kind: "windows" } : e.lic === PERSONAL ? { kind: "personal" } : { kind: "free", name: e.lic };
@@ -4164,8 +4164,8 @@ function fillLicense(box, f) {
   v.append(bx, p);
   if (f.note) {
     const a = document.createElement("a");
-    a.href = f.note.ask; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("noteAsk");
-    p.append(" ", a);
+    a.href = "mailto:" + f.note.ask; a.textContent = f.note.ask;
+    p.append(` ${t("noteAsk")}: `, a);
   }
   const dl = document.createElement("dl");
   dl.className = "lic-fields";

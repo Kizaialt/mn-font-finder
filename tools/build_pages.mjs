@@ -237,6 +237,9 @@ function similarFonts(e) {
   return [...shown, ...local].slice(0, 6);
 }
 
+// an address written so that simple address collectors do not find it
+const mail = a => { const m = [...a].map(c => `&#${c.charCodeAt(0)};`).join(""); return `<a href="&#109;ailto:${m}">${m}</a>`; };
+
 function fontPage(e) {
   const tugTxt = e.tug ? ", ₮ тэмдэгтэй" : "";
   let title, desc;
@@ -285,7 +288,7 @@ function fontPage(e) {
   } else {
     const licUrl = K.LICENSE_URLS[e.lic], own = e.lic === S.personal;
     lic = `<span class="badge ${own ? "warn" : "ok"}">${esc(own ? S.licPersonal : S.licFree[e.lic])}</span>
-<p>${esc(e.note ? e.note.mn : S.vFree[e.lic])}${e.note ? `</p>\n<p>${ext(e.note.ask, S.noteAsk)}` : ""}${e.alsoWindows ? " Энэ фонт Windows-тэй ч хамт ирдэг." : ""}</p>
+<p>${esc(e.note ? e.note.mn : S.vFree[e.lic])}${e.note ? `</p>\n<p>${esc(S.noteAsk)}: ${mail(e.note.ask)}` : ""}${e.alsoWindows ? " Энэ фонт Windows-тэй ч хамт ирдэг." : ""}</p>
 <dl class="facts">${e.designers ? `<dt>${esc(S.fDesigner)}</dt><dd>${esc(e.kind === "mn" ? `${e.designers} · ${S.mnAdditions}` : e.designers)}</dd>` : ""}<dt>${esc(S.fLicense)}</dt><dd>${licUrl ? ext(licUrl, e.lic) : esc(own ? S.licPersonal : e.lic)}</dd><dt>${esc(S.fSource)}</dt><dd>${ext(e.kind === "mn" ? K.MN_REPO : e.url, (e.kind === "mn" ? K.MN_REPO : e.url).replace(/^https:\/\//, ""))}</dd></dl>`;
   }
   if (!e.note) lic += `\n<p class="muted">${esc(S.libLicNote)}</p>`;
