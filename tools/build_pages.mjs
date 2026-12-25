@@ -246,6 +246,9 @@ function fontPage(e) {
   } else if (e.kind === "windows") {
     title = `${e.family} — Windows-тэй ирдэг, Ө, Ү үсэгтэй фонт | MonFont`;
     desc = `${e.family} фонт Windows-тэй ирдэг, Ө ө Ү ү үсэгтэй${tugTxt}; зар сурталчилгаа, лого, хэвлэл, видеонд ашиглаж болох ч вэб сайтад байршуулах, бусдад өгөхийг хориглоно.`;
+  } else if (e.note) {
+    title = `${e.family} фонт татах — Ө, Ү үсэгтэй, гар бичмэл | MonFont`;
+    desc = `${e.family}: яруу найрагч Бэгзийн Явуухулангийн гар бичмэлд үндэслэсэн, Ө ө Ү ү үсэгтэй${tugTxt} фонт. Зөвхөн хувийн хэрэглээнд үнэгүй.`;
   } else {
     title = `${e.family} фонт татах — Ө, Ү үсэгтэй, үнэгүй | MonFont`;
     desc = `${e.family} фонт Ө ө Ү ү үсэгтэй${tugTxt}, нээлттэй лицензтэй (${e.lic}) тул зар сурталчилгаа, лого, хэвлэл, видео, вэбэд үнэгүй ашиглаж болно.`;
@@ -260,6 +263,7 @@ function fontPage(e) {
   if (e.designers) chips.push(`<li>${esc(e.kind === "mn" ? `${e.designers} · ${S.mnAdditions}` : e.designers)}</li>`);
   chips.push(`<li class="ok">Ө ө Ү ү ✓</li>`);
   if (e.tug) chips.push(`<li>₮ байгаа</li>`);
+  if (e.lic === S.personal) chips.push(`<li>${esc(S.licPersonal)}</li>`);
   if (e.axes.length) chips.push(`<li>Variable</li>`);
   if (e.kind === "mn") chips.push(`<li>MN хувилбар</li>`, `<li>${esc(e.basedOn)} фонт дээр суурилсан</li>`);
   if (e.kind === "windows" || e.alsoWindows) chips.push(`<li>Windows-тэй ирдэг</li>`);
@@ -279,12 +283,12 @@ function fontPage(e) {
 <p>${esc(S.vWin)}</p>
 <dl class="facts"><dt>${esc(S.fLicense)}</dt><dd>Microsoft Windows</dd><dt>${esc(S.fLicenseUrl)}</dt><dd>${ext(K.MS_FAQ, "Microsoft Font FAQ")}</dd><dt>${esc(S.fSource)}</dt><dd>${ext(e.url, e.url.replace(/^https:\/\//, ""))}</dd></dl>`;
   } else {
-    const licUrl = K.LICENSE_URLS[e.lic];
-    lic = `<span class="badge ok">${esc(S.licFree[e.lic])}</span>
-<p>${esc(S.vFree[e.lic])}${e.alsoWindows ? " Энэ фонт Windows-тэй ч хамт ирдэг." : ""}</p>
-<dl class="facts">${e.designers ? `<dt>${esc(S.fDesigner)}</dt><dd>${esc(e.kind === "mn" ? `${e.designers} · ${S.mnAdditions}` : e.designers)}</dd>` : ""}<dt>${esc(S.fLicense)}</dt><dd>${licUrl ? ext(licUrl, e.lic) : esc(e.lic)}</dd><dt>${esc(S.fSource)}</dt><dd>${ext(e.kind === "mn" ? K.MN_REPO : e.url, (e.kind === "mn" ? K.MN_REPO : e.url).replace(/^https:\/\//, ""))}</dd></dl>`;
+    const licUrl = K.LICENSE_URLS[e.lic], own = e.lic === S.personal;
+    lic = `<span class="badge ${own ? "warn" : "ok"}">${esc(own ? S.licPersonal : S.licFree[e.lic])}</span>
+<p>${esc(e.note ? e.note.mn : S.vFree[e.lic])}${e.note ? `</p>\n<p>${ext(e.note.ask, S.noteAsk)}` : ""}${e.alsoWindows ? " Энэ фонт Windows-тэй ч хамт ирдэг." : ""}</p>
+<dl class="facts">${e.designers ? `<dt>${esc(S.fDesigner)}</dt><dd>${esc(e.kind === "mn" ? `${e.designers} · ${S.mnAdditions}` : e.designers)}</dd>` : ""}<dt>${esc(S.fLicense)}</dt><dd>${licUrl ? ext(licUrl, e.lic) : esc(own ? S.licPersonal : e.lic)}</dd><dt>${esc(S.fSource)}</dt><dd>${ext(e.kind === "mn" ? K.MN_REPO : e.url, (e.kind === "mn" ? K.MN_REPO : e.url).replace(/^https:\/\//, ""))}</dd></dl>`;
   }
-  lic += `\n<p class="muted">${esc(S.libLicNote)}</p>`;
+  if (!e.note) lic += `\n<p class="muted">${esc(S.libLicNote)}</p>`;
 
   // Every style on its own (assets/get.js saves each under its real name)
   let files = "";

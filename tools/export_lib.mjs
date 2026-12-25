@@ -3,7 +3,7 @@
 // Finds each `const NAME = …;` declaration the library needs, evaluates only those literals in node:vm,
 // and builds one record per font exactly like the app's LIB (index.html, "const LIB = [").
 // Also exports the app's own Mongolian wording that the static pages reuse (strings), so the pages
-// never drift from the app's words. Exits non-zero unless the counts are free 490, mn 447, windows 15.
+// never drift from the app's words. Exits non-zero unless the counts are free 492, mn 447, windows 15.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const EXPECT = { free: 490, mn: 447, windows: 15 };
+const EXPECT = { free: 492, mn: 447, windows: 15 };
 
 // Index just past the end of the statement that starts at `from` (the `;` at bracket depth 0),
 // skipping strings, template literals (with ${…}) and comments.
@@ -49,14 +49,14 @@ function decl(name) {
 }
 
 const NAMES = ["MS_FAQ", "OFL_URL", "MN_REPO", "MN_CDN", "MN_RAW", "MN_ZIP", "GALLERY_DATA", "EXTRA_FREE",
-  "WINDOWS_LIB", "MN_LIB", "PRESETS", "PANGRAMS", "CAT_KEY", "GF_LICENSE", "LICENSE_URLS", "I18N"];
+  "WINDOWS_LIB", "MN_LIB", "PRESETS", "PANGRAMS", "CAT_KEY", "PERSONAL", "FONT_NOTES", "GF_LICENSE", "LICENSE_URLS", "I18N"];
 const parts = [];
 for (const n of NAMES) {
   const d = decl(n);
   parts.push(html.slice(d.start, d.end));
 }
 const ctx = vm.createContext({});
-vm.runInContext(parts.join("\n") + "\n;globalThis.__out = { MS_FAQ, OFL_URL, MN_REPO, MN_CDN, MN_ZIP, GALLERY_DATA, EXTRA_FREE, WINDOWS_LIB, MN_LIB, PRESETS, PANGRAMS, CAT_KEY, GF_LICENSE, LICENSE_URLS, I18N };", ctx);
+vm.runInContext(parts.join("\n") + "\n;globalThis.__out = { MS_FAQ, OFL_URL, MN_REPO, MN_CDN, MN_ZIP, GALLERY_DATA, EXTRA_FREE, WINDOWS_LIB, MN_LIB, PRESETS, PANGRAMS, CAT_KEY, PERSONAL, FONT_NOTES, GF_LICENSE, LICENSE_URLS, I18N };", ctx);
 const C = ctx.__out;
 
 const parseAxes = s => s ? s.split(" ").map(x => { const [tag, min, max, def] = x.split(":"); return { tag, min: +min, max: +max, def: +def }; }) : [];
@@ -73,7 +73,7 @@ const fonts = [
     url: "https://fonts.google.com/specimen/" + family.replace(/ /g, "+"), preview: "gf",
   })),
   ...C.EXTRA_FREE.map(([family, cat, tug, lic, url, pv, designers]) => rec({
-    kind: "free", family, cat, tug: !!tug, lic, url, designers, pv: pv ? `previews/${pv}.woff2` : null, preview: pv ? "url" : "local",
+    kind: "free", family, cat, tug: !!tug, lic, ...(C.FONT_NOTES[family] && { note: C.FONT_NOTES[family] }), url, designers, pv: pv ? `previews/${pv}.woff2` : null, preview: pv ? "url" : "local",
   })),
   ...C.WINDOWS_LIB.map(([family, cat, tug, variable, url]) => rec({
     kind: "windows", family, cat, tug: !!tug, axes: variable ? [{ tag: "wght" }] : [], url, preview: "local",
@@ -109,6 +109,7 @@ const strings = {
   vFree: Object.fromEntries(lics.map(l => [l, mn.vFree(l)])),
   licFree: Object.fromEntries(lics.map(l => [l, mn.licFree(l)])),
   vWin: mn.vWin, licWin: mn.licWin, licFreeT: mn.licFreeT, libLicNote: mn.libLicNote, licInfo: mn.licInfo,
+  personal: C.PERSONAL, licPersonal: mn.licPersonal, licPersonalT: mn.licPersonalT, noteAsk: mn.noteAsk,
   mnAdditions: mn.mnAdditions, filesH: mn.filesH, filesNote: mn.filesNote, libFree: mn.libFree, libWin: mn.libWin,
   mogulLead: mn.mogulLead, mogulLeadNone: mn.mogulLeadNone, mogulLicNote: mn.mogulLicNote, mogulGuess: mn.mogulGuess,
   mogulNoPreview: mn.mogulNoPreview, libMogulNote: mn.libMogulNote, licMogul: mn.licMogul, licMogulT: mn.licMogulT,
