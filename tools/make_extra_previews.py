@@ -289,6 +289,8 @@ SOURCES = {
     "Dimica": ("https://dimka.com/fonts/Dimica/Dimica-Light.otf", None, None),
     "ChillHuoKai": ("https://github.com/Warren2060/ChillMovableType/releases/download/HuoKaiv1.000/ChillHuoKai.zip", "ChillHuoKai_Regular.otf", None),
     "SotyrFangsong": ("https://github.com/Hulenkius/sotyr/releases/download/v0.23-beta/SotyrFangsong-Regular.ttf", None, None),
+    "TogeMaruGothic": ("https://okoneya.jp/font/TogeMaruGothic_v1.0.zip", "TogeMaruGothic_v1.0/TogeMaruGothic-900-Black.ttf", None),
+    "TimemachineWa": ("https://modi.jpn.org/download/MODI_timemachine-wa_2017_0930.zip", "MODI_timemachine-wa_2017_0930/timemachine-wa.ttf", None),
     "HussarPrint": ("https://fontlibrary.org/assets/downloads/hussar-print/1364bc7ab675e9d6cfc0afc73b3fec0e/hussar-print.zip", "HussarPrintA.otf", None),
     "HussarSzturm": ("https://fontlibrary.org/assets/downloads/hussar-szturm/821e82c526a0dac7c3686c461054fb14/hussar-szturm.zip", "HussarSzturm.otf", None),
     "Sztylet": ("https://fontlibrary.org/assets/downloads/sztylet/038189c773c5df0967987ddcb0fa2fc8/sztylet.zip", "SztyletBd.otf", None),
