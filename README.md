@@ -54,7 +54,7 @@ node tools/check_links.mjs   # every internal link and sitemap URL must resolve
 
 Slugs are the name in lower case with every run of other characters turned into `-` (Unbounded MN → `unbounded-mn`; Mogul pages drop the "Mogul " prefix). The app uses the same rule for its links: `?font=<slug>` opens a font, `?c=<slug>` opens a collection, `?t=<text>` sets the sample text.
 
-The free starter pack (`downloads/monfont-starter-pack.zip`, open-licence fonts with every Mongolian letter and their licence files) is rebuilt with `python -I -X utf8 tools/build_starter_pack.py <cache folder>`; fonts already in the cache are reused, so the zip stays byte-identical. To test locally, run `node tools/serve.mjs 8770` and open http://127.0.0.1:8770/.
+The app no longer links to the starter pack: an open collection has its own download link, which puts Regular and Bold of its fonts in one ZIP (`MonGet.many` in `assets/get.js`). The pack itself is still there for old links. It (`downloads/monfont-starter-pack.zip`, open-licence fonts with every Mongolian letter and their licence files) is rebuilt with `python -I -X utf8 tools/build_starter_pack.py <cache folder>`; fonts already in the cache are reused, so the zip stays byte-identical. To test locally, run `node tools/serve.mjs 8770` and open http://127.0.0.1:8770/.
 
 Analytics are off. To switch on privacy-friendly counting (no cookies), set `ANALYTICS.goatcounter` in `index.html` to the GoatCounter site code.
 

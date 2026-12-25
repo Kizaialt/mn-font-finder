@@ -8,7 +8,7 @@
 //   other pages, previews and data   shown from the copy and refreshed behind it
 // A failure to store something (a full disk, a private window) must never cost the visitor the file itself.
 const APP = "monfont-app-2", FILES = "monfont-files-2", PAGES = "monfont-pages-2";
-const WITH = ["/assets/get.js", "/mogul.json", "/data/collections.json", "/downloads/starter-pack.json"];
+const WITH = ["/assets/get.js", "/mogul.json", "/data/collections.json"];
 const VERSIONED = /^\/(previews\/(p\/\w+\.bin$|.+\.woff2\?v=)|assets\/.+\?v=)/;
 const REFRESHED = /^\/(previews\/.+\.woff2|data\/[^/]+\.json)$/;
 const STATIC = /^\/(font|collection|guide|mogul)\//;

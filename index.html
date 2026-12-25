@@ -150,7 +150,7 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 .controls::before { content: ""; order: 4; flex-basis: 100%; margin-top: -10px; }   /* the count starts a new line */
 .listhead > *, .listhead > .link { order: 5; font-size: 13px; }
 .chks { order: 7; display: flex; gap: 6px 14px; flex-wrap: wrap; }
-.listhead .pack { order: 6; color: var(--ink-2); }
+.listhead .coll-get { order: 6; }
 .listhead .sort { order: 8; }
 .listhead .spacer { flex: 1; }
 .listhead .lh-text { margin: 0; color: var(--ink-3); max-width: 84ch; min-height: 20px; }
@@ -197,7 +197,7 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 #collSeg:empty { background: none; flex-basis: 100%; }
 #collSeg::-webkit-scrollbar { display: none; }
 #collSeg button { flex: none; white-space: nowrap; }
-.pack::after { content: " \2193"; color: var(--ink-3); }
+.coll-get:not([aria-busy])::after { content: " \2193"; }
 .foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; }
 .foot .foot-nav .link { color: var(--ink-2); font-weight: 600; margin: 0; }
 .foot .foot-nav .link:hover { color: var(--ink); }
@@ -448,8 +448,10 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   .filters .seg, #collSeg { margin-right: -16px; max-width: calc(100% + 16px); border-top-right-radius: 0; border-bottom-right-radius: 0; }
   .listhead { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; width: 100%; }
   .listhead .lh-text { flex: 1 1 0; }
+  .listhead:has(.coll-get:not([hidden])) .lh-text { flex-basis: 100%; }
+  .listhead .coll-get { margin-right: auto; padding-block: 6px; }
   .listhead .spacer { display: none; }
-  .pack, .chks .sr, #cLib { display: none; }
+  .chks .sr, #cLib { display: none; }
   .licnote:not([open]) summary { font-size: 0; gap: 0; }
   .licnote summary::before { width: 20px; height: 20px; font-size: 11px; }
   .seg, .presets { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
@@ -566,7 +568,7 @@ var VIEW = { w: innerWidth, h: innerHeight }; if (matchMedia("(pointer: coarse)"
   <p class="lh-text"><span id="status" aria-live="polite"></span> <span id="status2"></span></p>
   <details class="licnote" id="licNote" data-views="lib"><summary data-i18n="licInfo">Лиценз</summary><p id="licNoteText"></p></details>
   <span class="spacer"></span>
-  <a id="packLink" class="link pack" href="downloads/monfont-starter-pack.zip" download hidden></a>
+  <a id="collGet" class="link coll-get" href="#" role="button" data-i18n-title="collGetT" hidden></a>
   <a id="getAll" class="link" href="#" role="button" data-views="short" hidden></a>
   <button id="copyNames" class="link" type="button" data-views="short" data-i18n="copyNames" hidden>Нэрсийг хуулах</button>
   <button id="copyLink" class="link" type="button" data-views="short" data-i18n="copyLink" hidden>Холбоос хуулах</button>
@@ -2093,7 +2095,7 @@ const I18N = {
     tryWords: ["Гар бичмэл", "Лого", "Урилга", "Пиксел", "Serif"],
     mogulGroup: "Mogul фонтууд · татах боломжгүй", mogulAll: n => n ? `Бүгдийг харах (${n}) →` : "Mogul хэсэг рүү →",
     mogulHere: "Энэ компьютерт суулгасан", mogulRest: "Бусад Mogul фонт",
-    packLink: (n, mb) => `Үнэгүй фонтын багц татах · ${n} фонт · ${mb} MB`,
+    collGet: n => `Энэ ${n} фонтыг татах`, collGetT: "Фонт бүрийн энгийн, тод хувилбар нь лицензтэйгээ нэг ZIP файлд орно",
     fontPage: "Фонтын хуудас →", mogulPage: "Дэлгэрэнгүй →",
     footNavAria: "Хуудсууд", navFonts: "Фонтууд", navColl: "Цуглуулга", navGuides: "Заавар", navMogul: "Mogul фонтууд",
     added: n => `${n} фонт жагсаалтад нэмэгдлээ`,
@@ -2245,7 +2247,7 @@ const I18N = {
     tryWords: ["Handwriting", "Logo", "Invitation", "Pixel", "Serif"],
     mogulGroup: "Mogul fonts · not downloadable", mogulAll: n => n ? `See all (${n}) →` : "Mogul section →",
     mogulHere: "Installed on this computer", mogulRest: "Other Mogul fonts",
-    packLink: (n, mb) => `Download the free font pack · ${n} fonts · ${mb} MB`,
+    collGet: n => `Download these ${n} fonts`, collGetT: "Regular and Bold of each font, with the licenses, in one ZIP",
     fontPage: "Font page →", mogulPage: "More about this font →",
     footNavAria: "Pages", navFonts: "Fonts", navColl: "Collections", navGuides: "Guides", navMogul: "Mogul fonts",
     added: n => `Added ${n} font${n === 1 ? "" : "s"} to your shortlist`,
@@ -3238,7 +3240,7 @@ function resolveName(name, old) {
   return old && old.ghost === state.scanned ? old : Object.assign(buildGhostCard(name), { ghost: state.scanned });
 }
 
-// ---------- collections + starter pack ----------
+// ---------- collections ----------
 // Both load the first time the library shows. If a file is missing, its chips or link simply don't appear.
 const COLL = { list: null, bySlug: new Map(), p: null, lang: null };
 function loadCollections() {
@@ -3266,29 +3268,20 @@ function fillCollChips() {
   };
   $("#collSeg").replaceChildren(mk("all", t("collAll")), ...COLL.list.map(c => mk(c.slug, collText(c, "name") || c.slug)));
   setSeg("#collSeg", "s", state.coll && !state.q ? state.coll : "all");
+  const row = $("#collSeg"), on = state.coll && $("[aria-pressed=true]", row);   // a shared ?c= link: its chip may sit off to the right
+  if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
 }
 function setColl(slug) {
   state.coll = slug && slug !== "all" ? slug : null;
   setParam("c", state.coll);
   if (state.coll) track("collection-" + state.coll);
 }
-const PACK = { info: null, p: null };
-function loadPack() {
-  return PACK.p || (PACK.p = fetch("downloads/starter-pack.json")
-    .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
-    .then(d => {
-      if (!d || !d.file || !Array.isArray(d.families) || !d.families.length) return;
-      PACK.info = d;
-      $("#packLink").href = d.file;
-      showPack();
-    })
-    .catch(() => {}));
-}
-
-function showPack() {
-  const a = $("#packLink");
-  a.hidden = !PACK.info || state.view !== "lib" || !!state.q || !!state.coll || state.kind === "windows" || state.kind === "paid";
-  if (PACK.info) setText(a, t("packLink", PACK.info.families.length, (PACK.info.bytes / 1048576).toFixed(1)));
+// The fonts of the open collection in one ZIP: Regular and Bold of each (every weight would be up to 100 MB)
+const collSlugs = c => c.fonts.map(n => LIB_BY_NAME.get(n.toLowerCase())).filter(e => e && (e.kind === "free" || e.kind === "mn")).map(e => slugOf(e.family));
+function showCollGet() {
+  const a = $("#collGet"), c = state.view === "lib" && !state.q && activeColl(), n = c ? collSlugs(c).length : 0;
+  a.hidden = !n;
+  if (n && !a.hasAttribute("aria-busy")) setText(a, t("collGet", n));
 }
 
 // ---------- search ----------
@@ -3836,7 +3829,6 @@ function showParts() {
 // The library tab. One pass over the fonts gives both the list and every number on the filter buttons.
 function libView() {
   loadCollections();
-  loadPack();
   const q = state.q, coll = q ? null : activeColl(), kind = q ? state.qKind : state.kind, S = state;
   const found = q ? search(q) : null, n = { kind: { all: 0, free: 0, mn: 0, windows: 0 }, cat: { all: 0, S: 0, R: 0, D: 0, H: 0, M: 0 } };
   let list = [], all = 0;
@@ -3958,7 +3950,7 @@ function render() {
   clearTimeout(renderT); renderT = 0;
   const v = state.view;
   showParts();
-  showPack();
+  showCollGet();
   updateTabs(state.families.reduce((n, f) => n + (f.status === "mn"), 0));
   const { secs, status, shown, empty } = v === "lib" ? libView() : v === "mine" ? mineView() : v === "mogul" ? mogulView() : namesView(v);
   if (!state.scanning || v !== "mine") setText($("#status"), status);
@@ -4431,7 +4423,6 @@ segClick("#licSeg", "l", setLic);
 segClick("#kindSeg", "k", k => { if (state.q) state.qKind = k; else { if (state.coll) setColl(null); setKind(k); } });
 segClick("#catSeg", "c", c => { if (state.coll && !state.q) setColl(null); setCat(c); });
 segClick("#collSeg", "s", s => { if (state.q) { putQuery(""); syncUrl(); } setColl(s); });
-$("#packLink").addEventListener("click", () => track("starter-pack"));
 const searchIn = $("#search");
 searchIn.addEventListener("input", () => setQuery(searchIn.value));
 searchIn.addEventListener("focus", loadMogul, { once: true });
@@ -4472,19 +4463,29 @@ $("#fHide").addEventListener("change", e => { state.hideInstalled = e.target.che
 function shortSlugs() {
   return [...state.shortlist].map(n => LIB_BY_NAME.get(n.toLowerCase())).filter(e => e && e.kind !== "windows").map(e => slugOf(e.family));
 }
-$("#getAll").addEventListener("click", async ev => {
-  ev.preventDefault();
-  const a = ev.currentTarget;
+// Many fonts in one ZIP, with the progress in the link itself
+async function getMany(a, slugs, label, options) {
   if (a.hasAttribute("aria-busy")) return;
   a.setAttribute("aria-busy", "true");
   a.textContent = "0%";
-  track("get-shortlist");
   try {
-    const left = await MonGet.many(shortSlugs(), p => { a.textContent = Math.round(p * 100) + "%"; });
+    const left = await MonGet.many(slugs, p => { a.textContent = Math.round(p * 100) + "%"; }, options);
     if (left.length) toast(t("getLeft", LIB.filter(e => left.includes(slugOf(e.family))).map(e => e.family).join(", ")), 9000);
   } catch { toast(t("getFail")); }
   a.removeAttribute("aria-busy");
-  a.textContent = t("getAll");
+  a.textContent = label();
+}
+$("#getAll").addEventListener("click", ev => {
+  ev.preventDefault();
+  track("get-shortlist");
+  getMany(ev.currentTarget, shortSlugs(), () => t("getAll"));
+});
+$("#collGet").addEventListener("click", ev => {
+  ev.preventDefault();
+  const c = activeColl();
+  if (!c) return;
+  track("get-collection-" + c.slug);
+  getMany(ev.currentTarget, collSlugs(c), () => t("collGet", collSlugs(activeColl() || c).length), { basic: true, name: "MonFont-" + c.slug });
 });
 $("#copyNames").addEventListener("click", () => {
   const names = [...state.shortlist];

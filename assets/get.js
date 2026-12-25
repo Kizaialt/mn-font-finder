@@ -4,7 +4,7 @@
 
      <a data-get="lobster" href="source page">Татах</a>                the whole family
      <a data-file="Lobster-Regular.ttf" href="file url">Regular</a>    one file, saved under its real name
-     MonGet.many(slugs, progress)                                      several families in one ZIP
+     MonGet.many(slugs, progress, { basic, name })                     several families in one ZIP (basic: Regular and Bold)
 
    Without JavaScript, or when a download fails, the links still open the source. */
 (() => {
@@ -43,7 +43,23 @@
     return cache.get(slug);
   }
 
-  const read = (url, tick) => again(() => readOnce(url, tick));
+  // Most files live on GitHub's file server, which now and then refuses nearly everything it is asked from Mongolia
+  // (503 from its Hong Kong side). jsDelivr serves the same files, so the two take turns; the one that failed goes last.
+  const RAW = /^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/([^/]+)\/(.+)$/;
+  let rawDown = false;
+  function read(url, tick) {
+    const m = RAW.exec(url);
+    if (!m) return again(() => readOnce(url, tick));
+    const hosts = [url, `https://cdn.jsdelivr.net/gh/${m[1]}@${m[2]}/${m[3]}`];
+    if (rawDown) hosts.reverse();
+    let k = 0;
+    const next = async () => {
+      const u = hosts[k++ % 2];
+      try { return await readOnce(u, tick); }
+      catch (e) { if (u === url) rawDown = true; throw e; }
+    };
+    return next().catch(() => again(() => next().catch(e => { throw Object.assign(e, { final: false }); })));   // the other host at once, then again()
+  }
   async function readOnce(url, tick) {
     const r = must(await fetch(url, { referrerPolicy: "no-referrer" }));
     const total = +r.headers.get("content-length") || 0, reader = r.body.getReader(), parts = [];
@@ -153,15 +169,30 @@ https://monfont.space
     return true;
   }
 
-  // Several families, one folder each. Returns the names that could not go in and have to be downloaded on their own.
-  async function many(slugs, progress) {
-    const got = await Promise.all(slugs.map(s => info(s).catch(() => null)));
-    const inside = got.filter(d => d?.f), left = slugs.filter((s, i) => !got[i]?.f);
-    if (inside.length) {
-      const data = await readAll(inside.flatMap(d => d.f.map(x => x[1])), progress);
-      let at = 0;
-      save(zip(inside.flatMap(d => entries(d, data.slice(at, at += d.f.length), fileName(d.n) + "/"))), "MonFont.zip");
-    }
+  // Regular and Bold of a family; everything if it has neither (a single style, or only a variable file)
+  function basics(files) {
+    const pick = w => files.filter(f => styleOf(f[0]).split(" ").pop() === w && !/-(?!Regular|Bold\b(?!-)|VariableFont)[^/]*$/.test(f[0]))
+      .sort((a, b) => a[0].length - b[0].length)[0];   // not "X-Black-Italic", which styleOf() can only call Regular
+    const two = [pick("Regular"), pick("Bold")].filter(Boolean);
+    return two.length ? two : singles(files);
+  }
+
+  // Several families, one folder each. Returns the slugs that could not go in and have to be downloaded on their own.
+  async function many(slugs, progress, { basic = false, name = "MonFont" } = {}) {
+    const got = (await Promise.all(slugs.map(s => info(s).catch(() => null)))).map(d => basic && d?.f ? { ...d, f: basics(d.f) } : d);
+    const inside = got.filter(d => d?.f), left = slugs.filter((s, i) => !got[i]?.f), done = inside.map(() => 0), files = [];
+    // Three families at a time. One that will not come (a cut connection) is left out and named; the others still arrive.
+    let next = 0;
+    await Promise.all([1, 2, 3].map(async () => {
+      while (next < inside.length) {
+        const i = next++, d = inside[i];
+        const show = p => { done[i] = p; progress(done.reduce((a, b) => a + b, 0) / inside.length); };
+        try { files[i] = entries(d, await readAll(d.f.map(x => x[1]), show), fileName(d.n) + "/"); }
+        catch { left.push(slugs[got.indexOf(d)]); show(1); }
+      }
+    }));
+    if (inside.length && !files.some(Boolean)) throw new Error("nothing arrived");
+    if (inside.length) save(zip(files.filter(Boolean).flat()), name + ".zip");
     return left;
   }
 
