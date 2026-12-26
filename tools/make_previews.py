@@ -472,6 +472,13 @@ FILES = {
     "KhuchteiMN": "KhuchteiMN-Regular.ttf",
     "RoyaltyMonoMN": "RoyaltyMonoMN-Regular.ttf",
     "RuneMonoMN": "RuneMonoMN-Regular.ttf",
+    "ToordogMN": "ToordogMN-Regular.ttf",
+    "TsagaanSambarMN": "TsagaanSambarMN-Regular.ttf",
+    "ChalchaaMN": "ChalchaaMN-Regular.ttf",
+    "EngesegMN": "EngesegMN-Regular.ttf",
+    "TanhaiMN": "TanhaiMN-Regular.ttf",
+    "KhoshinMN": "KhoshinMN-Regular.ttf",
+    "LTCowboyMN": "LTCowboyMN-Regular.ttf",
 }
 # Basic Latin, Latin-1 punctuation, Cyrillic, the tugrik and numero signs, general punctuation, minus
 UNICODES = "U+0020-007E,U+00A0,U+00AB,U+00BB,U+0400-04FF,U+2010-2027,U+2030,U+20AE,U+2116,U+2212"
