@@ -249,7 +249,7 @@ function fontPage(e) {
   } else if (e.kind === "windows") {
     title = `${e.family} — Windows-тэй ирдэг, Ө, Ү үсэгтэй фонт | MonFont`;
     desc = `${e.family} фонт Windows-тэй ирдэг, Ө ө Ү ү үсэгтэй${tugTxt}; зар сурталчилгаа, лого, хэвлэл, видеонд ашиглаж болох ч вэб сайтад байршуулах, бусдад өгөхийг хориглоно.`;
-  } else if (e.note) {
+  } else if (e.note && e.lic === S.personal) {
     title = `${e.family} фонт татах — Ө, Ү үсэгтэй, гар бичмэл | MonFont`;
     desc = `${e.family}: яруу найрагч Бэгзийн Явуухулангийн гар бичмэлд үндэслэсэн, Ө ө Ү ү үсэгтэй${tugTxt} фонт. Зөвхөн хувийн хэрэглээнд үнэгүй.`;
   } else {
