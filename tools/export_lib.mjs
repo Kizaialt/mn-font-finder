@@ -3,7 +3,7 @@
 // Finds each `const NAME = …;` declaration the library needs, evaluates only those literals in node:vm,
 // and builds one record per font exactly like the app's LIB (index.html, "const LIB = [").
 // Also exports the app's own Mongolian wording that the static pages reuse (strings), so the pages
-// never drift from the app's words. Exits non-zero unless the counts are free 493, mn 469, windows 15.
+// never drift from the app's words. Exits non-zero unless the counts are free 493, mn 476, windows 15.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const EXPECT = { free: 493, mn: 469, windows: 15 };
+const EXPECT = { free: 493, mn: 476, windows: 15 };
 
 // Index just past the end of the statement that starts at `from` (the `;` at bracket depth 0),
 // skipping strings, template literals (with ${…}) and comments.
