@@ -291,6 +291,7 @@ SOURCES = {
     "SotyrFangsong": ("https://github.com/Hulenkius/sotyr/releases/download/v0.23-beta/SotyrFangsong-Regular.ttf", None, None),
     "TogeMaruGothic": ("https://okoneya.jp/font/TogeMaruGothic_v1.0.zip", "TogeMaruGothic_v1.0/TogeMaruGothic-900-Black.ttf", None),
     "TimemachineWa": ("https://modi.jpn.org/download/MODI_timemachine-wa_2017_0930.zip", "MODI_timemachine-wa_2017_0930/timemachine-wa.ttf", None),
+    "Charito": ("https://raw.githubusercontent.com/YasenVN/charito/HEAD/Charito.ttf", None, None),
     "PoetMN": ("https://raw.githubusercontent.com/Kizaialt/poet-font/HEAD/fonts/PoetMN-Regular.ttf", None, None),
     "YavuukhulanMN": ("https://raw.githubusercontent.com/Kizaialt/yavuukhulan-font/HEAD/YavuukhulanMN-Regular.ttf", None, None),
     "HussarPrint": ("https://fontlibrary.org/assets/downloads/hussar-print/1364bc7ab675e9d6cfc0afc73b3fec0e/hussar-print.zip", "HussarPrintA.otf", None),
