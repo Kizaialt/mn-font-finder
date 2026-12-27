@@ -206,7 +206,15 @@ function upload(folder) {
   const there = new Map(JSON.parse(gh("api", `repos/${REPO}/releases/tags/${TAG}`)).assets.map(a => [a.name, a.digest]));
   for (const f of want) {
     const same = there.get(path.basename(f)) === "sha256:" + sha("sha256", fs.readFileSync(f));
-    if (!same) gh("release", "upload", TAG, f, "-R", REPO, "--clobber");
+    if (!same) {   // under another name first, then swapped: the download works all the while
+      const name = path.basename(f), next = f + ".new";
+      fs.rmSync(next, { force: true }); fs.linkSync(f, next);
+      gh("release", "upload", TAG, next, "-R", REPO, "--clobber");
+      fs.rmSync(next);
+      const assets = JSON.parse(gh("api", `repos/${REPO}/releases/tags/${TAG}`)).assets, id = n => assets.find(x => x.name === n)?.id;
+      if (id(name)) gh("api", "-X", "DELETE", `repos/${REPO}/releases/assets/${id(name)}`);
+      gh("api", "-X", "PATCH", `repos/${REPO}/releases/assets/${id(name + ".new")}`, "-f", `name=${name}`);
+    }
     console.log(path.basename(f), same ? "unchanged" : "uploaded");
   }
 }

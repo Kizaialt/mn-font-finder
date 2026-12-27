@@ -5,8 +5,8 @@
   "url": "https://github.com/Kizaialt/mn-font-finder/releases/download/bundles/MonFont-Sans-serif.zip"
  },
  "D": {
-  "n": 332,
-  "size": 96371208,
+  "n": 333,
+  "size": 96860157,
   "url": "https://github.com/Kizaialt/mn-font-finder/releases/download/bundles/MonFont-Display.zip"
  },
  "R": {
@@ -25,9 +25,9 @@
   "url": "https://github.com/Kizaialt/mn-font-finder/releases/download/bundles/MonFont-Monospace.zip"
  },
  "all": {
-  "n": 875,
+  "n": 876,
   "left": 98,
-  "size": 558143647,
+  "size": 558632644,
   "url": "https://github.com/Kizaialt/mn-font-finder/releases/download/bundles/MonFont-All.zip"
  }
 }

@@ -297,6 +297,7 @@ SOURCES = {
     "EinsteinNotes": ("https://raw.githubusercontent.com/Kizaialt/monfont-hands/HEAD/fonts/EinsteinNotes-Regular.ttf", None, None),
     "MongolBichmel": ("https://raw.githubusercontent.com/Kizaialt/monfont-hands/HEAD/fonts/MongolBichmel-Regular.ttf", None, None),
     "MongolBekh": ("https://raw.githubusercontent.com/Kizaialt/monfont-hands/HEAD/fonts/MongolBekh-Regular.ttf", None, None),
+    "ZevteiMN": ("https://raw.githubusercontent.com/Kizaialt/monfont-hands/HEAD/fonts/ZevteiMN-Regular.ttf", None, None),
     "PoetMN": ("https://raw.githubusercontent.com/Kizaialt/poet-font/HEAD/fonts/PoetMN-Regular.ttf", None, None),
     "YavuukhulanMN": ("https://raw.githubusercontent.com/Kizaialt/yavuukhulan-font/HEAD/YavuukhulanMN-Regular.ttf", None, None),
     "HussarPrint": ("https://fontlibrary.org/assets/downloads/hussar-print/1364bc7ab675e9d6cfc0afc73b3fec0e/hussar-print.zip", "HussarPrintA.otf", None),
