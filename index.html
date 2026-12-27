@@ -150,7 +150,7 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 .controls::before { content: ""; order: 4; flex-basis: 100%; margin-top: -10px; }   /* the count starts a new line */
 .listhead > *, .listhead > .link { order: 5; font-size: 13px; }
 .chks { order: 7; display: flex; gap: 6px 14px; flex-wrap: wrap; }
-.listhead .coll-get { order: 6; }
+.listhead .coll-get, .listhead #packBtn { order: 6; }
 .listhead .sort { order: 8; }
 .listhead .spacer { flex: 1; }
 .listhead .lh-text { margin: 0; color: var(--ink-3); max-width: 84ch; min-height: 20px; }
@@ -411,6 +411,27 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60; max-width: calc(100vw - 32px); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* What is starred so far, with its size and the download: stays in view, like a shopping basket */
+.pick { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 7; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 24px); padding: 7px 7px 7px 16px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); box-shadow: 0 10px 34px rgb(0 0 0 / .18); }
+.pick[hidden] { display: none; }
+.pick-n { display: flex; align-items: baseline; gap: 6px; margin-right: 6px; white-space: nowrap; font-size: 14px; font-weight: 700; }
+.pick-n i { font-style: normal; color: var(--star); }
+.pick-n small { font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.pick #pickGet { min-width: 84px; }
+.pick .icon-btn { flex: none; }
+.picking .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+.picking .foot { padding-bottom: 96px; }
+@media (max-width: 760px) { .picking .to-top { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Ready-made bundles */
+#packDlg { width: min(560px, calc(100vw - 32px)); }
+.pack-tip { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
+.packs { margin: 0 0 14px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.packs li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.packs strong { font-size: 15px; }
+.packs span { color: var(--ink-3); font-size: 13px; }
+.packs .size { min-width: 58px; text-align: right; font-variant-numeric: tabular-nums; }
+
 @media (max-width: 920px) {
   .nav { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
   .top-actions { order: 2; }
@@ -448,7 +469,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   .filters .seg, #collSeg { margin-right: -16px; max-width: calc(100% + 16px); border-top-right-radius: 0; border-bottom-right-radius: 0; }
   .listhead { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; width: 100%; }
   .listhead .lh-text { flex: 1 1 0; }
-  .listhead:has(.coll-get:not([hidden])) .lh-text { flex-basis: 100%; }
+  .listhead:has(.coll-get:not([hidden]), #packBtn:not([hidden])) .lh-text { flex-basis: 100%; }
   .listhead .coll-get { margin-right: auto; padding-block: 6px; }
   .listhead .spacer { display: none; }
   .chks .sr, #cLib { display: none; }
@@ -462,6 +483,12 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   .styles li { grid-template-columns: 1fr auto; }
   .st-spec { grid-column: 1 / -1; }
   .d-head { flex-direction: column; }
+  .pick { width: calc(100vw - 24px); justify-content: flex-end; }
+  .pick-n { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 0; line-height: 1.2; }
+  .pick-n small { white-space: normal; font-size: 12px; }
+  .pick .btn { flex: none; padding: 0 12px; }
+  .packs li { column-gap: 12px; }
+  .packs li div span { display: block; }
   .lic-fields { grid-template-columns: 1fr; }
   .lic-fields dd { margin-bottom: 6px; }
 }
@@ -569,9 +596,11 @@ var VIEW = { w: innerWidth, h: innerHeight }; if (matchMedia("(pointer: coarse)"
   <details class="licnote" id="licNote" data-views="lib"><summary data-i18n="licInfo">Лиценз</summary><p id="licNoteText"></p></details>
   <span class="spacer"></span>
   <a id="collGet" class="link coll-get" href="#" role="button" data-i18n-title="collGetT" hidden></a>
+  <button id="packBtn" class="link" type="button" data-views="lib" data-i18n="packBtn">Багцаар татах</button>
   <a id="getAll" class="link" href="#" role="button" data-views="short" hidden></a>
   <button id="copyNames" class="link" type="button" data-views="short" data-i18n="copyNames" hidden>Нэрсийг хуулах</button>
   <button id="copyLink" class="link" type="button" data-views="short" data-i18n="copyLink" hidden>Холбоос хуулах</button>
+  <button id="clearList" class="link" type="button" data-views="short" hidden></button>
   <label class="sort" data-views="lib"><span class="sr" data-i18n="sortAria">Эрэмбэ</span><select id="sort">
     <option value="best" data-i18n="sortBest">Санал болгосон</option>
     <option value="new" data-i18n="sortNew">Шинэ нь эхэнд</option>
@@ -679,6 +708,23 @@ var VIEW = { w: innerWidth, h: innerHeight }; if (matchMedia("(pointer: coarse)"
   </div>
 </dialog>
 
+<dialog id="packDlg" aria-labelledby="packTitle">
+  <div class="d-in">
+    <button id="packClose" class="icon-btn g-close" type="button" data-i18n-aria="close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <h2 class="dlg-h" id="packTitle" data-i18n="packTitle"></h2>
+    <p class="pack-tip" data-i18n="packTip"></p>
+    <ul id="packs" class="packs"></ul>
+    <p class="dl-note" id="packNote"></p>
+  </div>
+</dialog>
+
+<div id="pick" class="pick" role="region" data-i18n-aria="pickAria" hidden>
+  <span class="pick-n" aria-live="polite"><span><i aria-hidden="true">★</i> <span id="pickN"></span></span><small id="pickSize"></small></span>
+  <button id="pickSee" class="btn" type="button" data-i18n="pickSee"></button>
+  <a id="pickGet" class="btn primary" href="#" role="button"></a>
+  <button id="pickClose" class="icon-btn" type="button" data-i18n-aria="pickHide" data-i18n-title="pickHide"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div>
+
 <div id="drop" class="drop" hidden data-i18n="drop"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -714,7 +760,7 @@ const PREVIEWS = { letters: " !\"#$%&'()*+,-./0123456789:;=?@ABCDEFGHIJKLMNOPQRS
   ["07e6bdf8c9", "arboryx-mono!GWec bubble-sans.i7qX cmu-classical-serif.mqyr cmu-sans-serif-demi-condensed.Bx7S cmu-serif-upright-italic.cCer cmu-typewriter-text-variable-width.dxgI d2coding.GQCd departure-mono.WBVC dindot!YUbC dinish-condensed!cEww dinish-expanded!cjo1 dinsical!mDCh dotmatrix-code.72KG dotmatrix-mono.-7AX dotmatrix-sans.S1O4 easytype-focus.fADd easytype-sans.X3pN easytype-steady.T4ne garamontio.TH9G goeist!RKZb goeist-mono.dPEw hasklig.VJLT heuristica.rPMU ioskeley-mono.5Bz6 juliamono.vRNz katagami-mono.NJ8x katagami-round.Q35V katagami-sans.PCq3 katagami-serif.JytU katagami-text.YYqm kibernetyk-mono!shLG landui-pro._bWL lavasciuga.JmxG leraw!Ru9E medeo-mono.u4r2 medeo-sans.Abic medeo-serif.Cq2O miracode!Vz6j monocraft.3zVS nini-mono!_2k8 nini-sans!Fw28 obvia!a-CY obvia-mono!LMDh planetaire-mono-text.Ojg4 pocketgull.swZG pocketgull-inline.aKhJ"],
   ["cff4b49fac", "pocketgull-mono.e3Fd pocketgull-slab.hTbk pretendard-std.ShbD remedy-sans!z1MS remedy-sans-ui!OFX7 solvik.DxkK traveller-screen.ic77 unageo!xw6J vigil-serif.t5aG xiaolai.sgZt xiaolai-mono.SgZ8 yantar.d4XJ clickuper.k67D crosterian.9Ad0 hussar-bold.YiqV liora-chip-10x12._jBR mahone-sans.gjHy alco-sans.wViI fairfax.LCk8 local-mono.oPpF horta.W7-Q natural-mono.r2R3 dehuti.d1-L draughtsman-a.IYNk consola-mono.anjq monaspace-argon.mQsy monaspace-neon.M2uc monaspace-xenon.BciR monaspace-radon.syvd monaspace-krypton.m7ee iosevka-aile.lHFA iosevka-etoile.a4Kr cozette.ra4n ark-pixel.yrvm fusion-pixel.X47U m0-ink.CWRW m0-ink-punkt.W-gn monixend.h-Lz common-serif.w2s9 fasila-sans.js0K fasila-serif.PlDj fasila-round.Ey6d fasila-mono.hDjR fixel-display.RwhQ fixel-text.Va5X pico-8.21Wd tic-80.vVYA stykhiia-text.wic9 arpic-sans.M2Zm bitig-monument.1O7k bitig-orkhon.vG1Q bitig-ui.cTLq"],
   ["77728dc98e", "acari-sans.6BH4 terminus-pixel.NN1l tiny5-mono.D1NM qazaq-grotesk.-sJn overused-grotesk!_cg0 phlatt-grotesk!qPZ_ maoken-assorted-sans-lite.6Ajr howling-eqhi-sans-lite!sIXQ tekitoupoem.wRN5 lentariso.knTs yftoowhy.hhAt kytoon-one.c5_K haunted-bevel.-cUo bloxwap-sans.Nh7G samaano.V6c3 thickmarker.H7Rw ultlf.z2FC russolo!RMvC isamiri-display!RbVX overdoze-sans.h1g_ geist-pixel!o8o7 scripbook.5OHM edwin.4mR0 walleye!0RsY outpost-mono.tJrx nevermind.Yl7m nevermind-slab.NgbU savraska.pHRL chilldin!jx2- amstelvar!etgV hovr-datum.AVm2 hovr-folio.PI63 hovr-relay.qdnr rekha!ucVQ ritsa!giV_ kitblock!9gC4 hovr-novelette.VJlb hovr-toos.Jm1Y hovr-togloom.rYwx hovr-ayan.2nPI hovr-khev.rQQZ cakra.06Q7"],
-  ["217dc5e44d", "consettro.pKYB ffwd-sans.-EaS ffwd-mono!3adK io-termina.Y605 level.rdp2 munson.sZ6c nmilana-de.2I7T rundum!nyIU s-tricky._LYx smack-dab.7q7s starlight-hearts-v2.L-tR talha-mono.etC3 tequila.A5IC very-peri-serif!8mVU yon-mono-fude.SNwr yon-mono-mincho.NG3g zelles-serif.6-OA science-gothic-mono.qb27 garamontio-sans.GhL_ lesca!8r1Y ueberschriften!XWLr torchlette-sans.2MUN codescopix!F9Hi fifteen.GJt2 sevenish.5dSC myanmar-pauklay!ramE boecklins-universe!olhG cat-linz.VOoe eirik-raude!p-OB fette-bauersche-antiqua-unz-pro.rI5P isar-cat.Uo8M proletarsk!37sh tgl12096-01.Plxv zyxali!Sf1j chunkfive-ex.OBWL cooldown-sans.rldM rosalind-serif.wotc trulle-mono-slab.A6hl primavera.dAWG wladi-sans.qNIL ukij-elipbe!Xxnu ukij-elipbe-bold!61gj ukij-elipbe-chekitlik!FfHX ukij-elipbe-chekitlik-bold!NkAT lato.Q28G nebula-sans!ivgW zhuque-fangsong.lTkl kawkab-mono!AT5Z monoid!f7KT myna.47lV fairfax-hd.KjI_ greybeard.hpn1 eldur.J3MG b2-hana.dD6Q"],
+  ["e1291a1a58", "consettro.pKYB ffwd-sans.-EaS ffwd-mono!3adK io-termina.Y605 level.rdp2 munson.sZ6c nmilana-de.2I7T s-tricky._LYx smack-dab.7q7s starlight-hearts-v2.L-tR talha-mono.etC3 tequila.A5IC very-peri-serif!8mVU yon-mono-fude.SNwr yon-mono-mincho.NG3g zelles-serif.6-OA science-gothic-mono.qb27 garamontio-sans.GhL_ lesca!8r1Y ueberschriften!XWLr torchlette-sans.2MUN codescopix!F9Hi fifteen.GJt2 sevenish.5dSC myanmar-pauklay!ramE boecklins-universe!olhG cat-linz.VOoe eirik-raude!p-OB fette-bauersche-antiqua-unz-pro.rI5P isar-cat.Uo8M proletarsk!37sh tgl12096-01.Plxv zyxali!Sf1j chunkfive-ex.OBWL cooldown-sans.rldM rosalind-serif.wotc trulle-mono-slab.A6hl primavera.dAWG wladi-sans.qNIL ukij-elipbe!Xxnu ukij-elipbe-bold!61gj ukij-elipbe-chekitlik!FfHX ukij-elipbe-chekitlik-bold!NkAT lato.Q28G nebula-sans!ivgW zhuque-fangsong.lTkl kawkab-mono!AT5Z monoid!f7KT myna.47lV fairfax-hd.KjI_ greybeard.hpn1 eldur.J3MG b2-hana.dD6Q"],
   ["673a00774f", "octal-titan.e1nI arcticons-sans!jha3 myia-didot!oDQM voto-serif-gx-extended.yQL2 voto-serif-gx-condensed.ctdj buena-mono.Lt8C groef-sans.AaFQ mona-10x12.YelU mona-8x12.RAGr aukera-cyrillic!RtEN jaro-cyrillic!afep colatemta!Ld_C xarrovv.ew1a wimzik!DNp3 dimica!U_8t chill-huokai.V90D sotyr-fangsong.Hyg0 toge-maru-gothic.Y948 timemachine-wa.O1kv charito.K7u5 kafka-hand.eXe_ stalin-pencil.Vbnq marker-caps-mn.AZNr einstein-notes.rExQ mongol-bichmel.RhZ0 mongol-bekh.XuLi poet-mn.zBA2 yavuukhulan-mn!F4w_ hussar-print.nQdo hussar-szturm.WgGN sztylet.qY03 babelstone-modern.wFfV vegesignes.Wa8b kaligrafica.L25c achieve.YYaZ batumi-sans.flPe batumi-sans-rounded.Gkdk"],
   ["5b10ce6b14", "bukvotron.UPFj cactus-classical-serif.VktW chocolate-classical-sans.brAk dense-display.Crh1 giphurs.V4od giphurs-extrablack.Vo-6 guidy.97hQ hovr-selvedge.ioV3 lytkin.F7w0 medeo-pixel.HaDJ octahedron.IWOr piaro-serif.UtQ3 picks-display.6_xJ playfair-display-sc.Fz04 ruda.Lv1z spritulo.hIV8 talyn-brush.ZMvN tethera-mono.OOAe"],
   ["432ac7b86a", "sofia-sans-mn.veY1 sofia-sans-semi-condensed-mn.4W-- sofia-sans-condensed-mn.V-mz yanone-kaffeesatz-mn.5Daj jura-mn.LJv_ alumni-sans-mn.9QHB alumni-sans-sc-mn.UGCo alumni-sans-pinstripe-mn!I6xw wix-madefor-text-mn.m5Sy murecho-mn.l6wn bona-nova-mn.kwns bona-nova-sc-mn.XL7p orangerie-mn!B28Q alto-sans-mn!TPJm gidole-mn!5tD3 el-messiri-mn.mnyh plain-one-mn!L8EL selenge-sans-mn!9Ly_ khuree-one-mn!jfZq reggae-one-mn.PSxy rubik-mono-one-mn!V1Jz seymour-one-mn!EJ70 udur-one-mn!3cT- dotgothic16-mn.hjwR stick-mn.1wl2 hachi-maru-pop-mn!gOrU yuji-boku-mn.gzpY pattaya-mn!PTIq dogshin-mn!rWKg kherlen-slab-mn!1tto bellota-mn.lGce kaisei-decol-mn.JKF7 ulaan-one-mn!3BoU kharankhui-mn.qWlf mogoi-mn!bNud shivnee-mn.fXp7 sinistre-mn.OpP_ ava-mn!Z8ZB shugam-mn!atXP yomogi-mn.Fdox khurts-mn!hYef baatar-mn!sxM6 triod-postnaja-mn.GvmG nariin-mn!Fe-9"],
@@ -1391,7 +1437,6 @@ const EXTRA_FREE = [
   ["Level", "D", 1, "OFL", "https://github.com/AWikia/Level", "Level", "HM100"],
   ["Munson", "R", 1, "OFL", "https://github.com/PJMiller/Munson", "Munson", "Paul James Miller"],
   ["NMilana dE", "D", 1, "OFL", "https://github.com/PROMAN-11/NMilana", "NMilanadE", "Roman Potrimba"],
-  ["Rundum", "D", 1, "OFL", "https://github.com/examHQ/Rundum", "Rundum", "examHQ, Rubik Project"],
   ["S Tricky", "S", 0, "OFL", "https://github.com/michaelsfonts/S-Tricky", "STricky", "Michael Seh, URW++"],
   ["Smack Dab", "D", 1, "OFL", "https://github.com/ZorinOS/smack-dab", "SmackDab", "Zorin OS, Anton and Oswald Projects"],
   ["Starlight Hearts V2", "D", 1, "OFL", "https://github.com/xlqtv/starlight-hearts-font", "StarlightHeartsV2", "xlqtv, Nunito Project"],
@@ -2173,6 +2218,12 @@ const I18N = {
     mogulGroup: "Mogul фонтууд · татах боломжгүй", mogulAll: n => n ? `Бүгдийг харах (${n}) →` : "Mogul хэсэг рүү →",
     mogulHere: "Энэ компьютерт суулгасан", mogulRest: "Бусад Mogul фонт",
     collGet: n => `Энэ ${n} фонтыг татах`, collGetT: "Фонт бүрийн энгийн, тод хувилбар нь лицензтэйгээ нэг ZIP файлд орно",
+    packBtn: "Багцаар татах", packTitle: "Багцаар татах",
+    packTip: "Хэрэгтэй фонтоо ★ дараад татахыг зөвлөе. Олон зуун фонт суулгавал Word, Photoshop удааширна.",
+    packAll: "Бүх фонт", packN: n => `${n} фонт`, packFail: "Багцын жагсаалт ачаалсангүй. Дахин оролдоно уу.",
+    packNote: n => `Фонт бүрийн энгийн, тод хувилбар лицензтэйгээ, бүгд зар сурталчилгаанд үнэгүй.${n ? ` ${n} фонтыг зөвхөн эх сурвалжаас нь татна, холбоос нь ZIP дотор бий.` : ""}`,
+    pickAria: "Сонгосон фонтууд", pickN: n => `${n} фонт`, pickSee: "Харах", pickHide: "Нуух", pickBasic: "энгийн, тод",
+    clearList: "Цэвэрлэх", undoClear: "Буцаах",
     fontPage: "Фонтын хуудас →", mogulPage: "Дэлгэрэнгүй →",
     footNavAria: "Хуудсууд", navFonts: "Фонтууд", navColl: "Цуглуулга", navGuides: "Заавар", navMogul: "Mogul фонтууд",
     added: n => `${n} фонт жагсаалтад нэмэгдлээ`,
@@ -2202,7 +2253,7 @@ const I18N = {
 <article class="rule ok"><h3><span>✓</span> Windows-тэй хамт ирдэг фонт</h3><p>Зар сурталчилгаа, лого, постер, хэвлэмэл бүтээгдэхүүн, видеонд ашиглаж болно. Харин фонтын файлыг бусдад өгөх, вэб сайтад байршуулах, апп-д оруулахыг хориглоно. Office-ийн «Home &amp; Student» зэрэг арилжааны бус хувилбараар хийсэн ажилд энэ эрх хамаарахгүй.</p></article>
 <article class="rule info"><h3><span>✓</span> Төлбөртэй фонт</h3><p>Лицензийн төрлөө шалгаарай: компьютерт (хэвлэл, зураг), вэбэд, апп-д тус тусад нь зардаг. Хэдэн хүн, хэдэн компьютерт ашиглахыг ч лицензэд заадаг.</p></article>
 <article class="rule bad"><h3><span>✗</span> «Personal use», «Demo», «Trial» фонт</h3><p>Зөвхөн хувийн хэрэглээнд. Зар сурталчилгаа, лого, захиалгат ажилд ашиглаж болохгүй. Үнэгүй фонтын сайтуудаас татсан гоё фонтуудын ихэнх нь ийм байдаг.</p></article>
-<article class="rule bad"><h3><span>✗</span> Олон зуун фонттой багц, архив</h3><p>500, 1000 гаруй фонттой архив, Google Drive-ын багц, файл зардаг сайтаас авсан фонтууд ихэвчлэн лицензгүй. Архивыг мөнгөөр худалдаж авсан ч фонтын лиценз авсан гэсэн үг биш.</p></article>
+<article class="rule bad"><h3><span>✗</span> Олон зуун фонттой багц, архив</h3><p>500, 1000 гаруй фонттой архив, Google Drive-ын багц, файл зардаг сайтаас авсан фонтууд ихэвчлэн лицензгүй. Архивыг мөнгөөр худалдаж авсан ч фонтын лиценз авсан гэсэн үг биш. MonFont-ын багцад зөвхөн нээлттэй лицензтэй фонт орсон.</p></article>
 <article class="rule bad"><h3><span>✗</span> Нэрийг нь сольсон хуулбар</h3><p>Arial, Times New Roman зэрэг фонтод Монгол үсэг нэмж, нэрийг нь сольсон хуулбарыг ашиглах эрхгүй. Microsoft нь Windows-ын фонтыг өөрчлөхийг зөвшөөрдөггүй. Mogul багцын фонтууд ч мөн ийм хуулбар.</p></article>
 <article class="rule bad"><h3><span>✗</span> Хуучин кодчиллын фонт</h3><p>Юникодоос өмнөх зарим фонт Ө, Ү-г өөр тэмдэгтийн оронд суулгасан байдаг. Ийм фонтоор бичсэн текст өөр фонт руу шилжихэд эвдэрнэ. MonFont ийм фонтыг «Үсэг дутуу» эсвэл «Кирилл үсэггүй» гэж харуулна.</p></article>
 </div>
@@ -2324,7 +2375,13 @@ const I18N = {
     tryWords: ["Handwriting", "Logo", "Invitation", "Pixel", "Serif"],
     mogulGroup: "Mogul fonts · not downloadable", mogulAll: n => n ? `See all (${n}) →` : "Mogul section →",
     mogulHere: "Installed on this computer", mogulRest: "Other Mogul fonts",
-    collGet: n => `Download these ${n} fonts`, collGetT: "Regular and Bold of each font, with the licenses, in one ZIP",
+    collGet: n => `Download ${n === 1 ? "this font" : `these ${n} fonts`}`, collGetT: "Regular and Bold of each font, with the licenses, in one ZIP",
+    packBtn: "Download a bundle", packTitle: "Download a bundle",
+    packTip: "Better: ★ the fonts you like and download just those. Installing hundreds slows down Word and Photoshop.",
+    packAll: "All fonts", packN: n => `${n} fonts`, packFail: "The bundles didn't load. Please try again.",
+    packNote: n => `Regular and Bold of each font with its license, all free to use in ads.${n ? ` ${n} fonts download only from their makers; the ZIP has the links.` : ""}`,
+    pickAria: "Selected fonts", pickN: n => `${n} font${n === 1 ? "" : "s"}`, pickSee: "View", pickHide: "Hide", pickBasic: "Regular and Bold",
+    clearList: "Clear list", undoClear: "Undo",
     fontPage: "Font page →", mogulPage: "More about this font →",
     footNavAria: "Pages", navFonts: "Fonts", navColl: "Collections", navGuides: "Guides", navMogul: "Mogul fonts",
     added: n => `Added ${n} font${n === 1 ? "" : "s"} to your shortlist`,
@@ -2354,7 +2411,7 @@ const I18N = {
 <article class="rule ok"><h3><span>✓</span> Fonts that come with Windows</h3><p>OK for ads, logos, posters, printed products and video captions. You may not give the font files to others, host them on your website or put them in an app. These rights don't apply to work made with software licensed for non-commercial use, such as Home &amp; Student editions.</p></article>
 <article class="rule info"><h3><span>✓</span> Paid fonts</h3><p>Check which license you bought: desktop (print and images), web and app licenses are sold separately, and licenses also limit how many people or computers can use the font.</p></article>
 <article class="rule bad"><h3><span>✗</span> "Personal use", "Demo", "Trial" fonts</h3><p>Personal use only. Not for ads, logos or client work. Most of the eye-catching fonts on free-font sites are like this.</p></article>
-<article class="rule bad"><h3><span>✗</span> Packs of hundreds of fonts</h3><p>Archives with 500 or 1,000+ fonts, Google Drive bundles and fonts resold on file-sharing sites usually come with no license. Paying for the archive doesn't give you a font license.</p></article>
+<article class="rule bad"><h3><span>✗</span> Packs of hundreds of fonts</h3><p>Archives with 500 or 1,000+ fonts, Google Drive bundles and fonts resold on file-sharing sites usually come with no license. Paying for the archive doesn't give you a font license. MonFont's own bundles hold only openly licensed fonts.</p></article>
 <article class="rule bad"><h3><span>✗</span> Renamed copies</h3><p>Copies of fonts like Arial or Times New Roman with Mongolian letters added and a new name aren't licensed. Microsoft doesn't allow modifying Windows fonts.</p></article>
 <article class="rule bad"><h3><span>✗</span> Old pre-Unicode fonts</h3><p>Some older fonts put Ө and Ү in place of other characters. Text typed in them breaks as soon as you switch fonts. This tool shows these as "Partial" or "No Cyrillic".</p></article>
 </div>
@@ -3380,10 +3437,70 @@ function setColl(slug) {
 }
 // The fonts of the open collection in one ZIP: Regular and Bold of each (every weight would be up to 100 MB)
 const collSlugs = c => c.fonts.map(n => LIB_BY_NAME.get(n.toLowerCase())).filter(e => e && (e.kind === "free" || e.kind === "mn")).map(e => slugOf(e.family));
+// The same for a search or filters, while the result is small enough to put together in the browser
+const HAND_MAX = 150, SIZE_MAX = 100 * 1048576;   // fonts, bytes; above that there are the ready-made bundles
+let foundSlugs = [], foundLabel = "";
 function showCollGet() {
-  const a = $("#collGet"), c = state.view === "lib" && !state.q && activeColl(), n = c ? collSlugs(c).length : 0;
-  a.hidden = !n;
-  if (n && !a.hasAttribute("aria-busy")) setText(a, t("collGet", n));
+  const a = $("#collGet"), c = state.view === "lib" && !state.q && activeColl();
+  foundSlugs = c ? collSlugs(c) : state.view === "lib" && state.found
+    ? state.found.filter(e => (e.kind === "free" || e.kind === "mn") && e.lic !== "Personal use only").map(e => slugOf(e.family)) : [];
+  const n = foundSlugs.length, size = n && n <= HAND_MAX ? sizeOf(foundSlugs, 0) : 0;
+  a.hidden = !n || (!c && (n > HAND_MAX || size > SIZE_MAX));
+  foundLabel = t("collGet", n) + (size ? " · " + mb(size) : "");
+  if (!a.hidden && !a.hasAttribute("aria-busy")) setText(a, foundLabel);
+}
+
+// ---------- sizes, the bar with the starred fonts, bundles ----------
+// data/sizes.json: {slug: [Regular and Bold, every style]} in bytes (tools/make_bundles.mjs). Without it, no size is shown.
+let SIZES = null, sizesAsked = false;
+function loadSizes() {
+  if (sizesAsked) return;
+  sizesAsked = true;
+  fetch("data/sizes.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => { SIZES = d; showCollGet(); showPick(); }).catch(() => { sizesAsked = false; });
+}
+const mb = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n < 10 * 1048576 ? (n / 1048576).toFixed(1) : Math.round(n / 1048576)) + " MB";
+function sizeOf(slugs, k) {
+  if (!SIZES) { loadSizes(); return 0; }
+  return slugs.reduce((a, s) => a + (SIZES[s]?.[k] || 0), 0);
+}
+// Every style of the starred fonts; Regular and Bold when that would be too much for a browser
+function pickPlan() {
+  const slugs = shortSlugs(), all = sizeOf(slugs, 1), basic = all > SIZE_MAX;
+  return { slugs, basic, size: basic ? sizeOf(slugs, 0) : all };
+}
+let pickHidden = false;
+function showPick() {
+  const n = state.shortlist.size, on = n > 0 && !pickHidden && (state.view === "lib" || state.view === "mogul"), a = $("#pickGet");
+  $("#pick").hidden = !on;
+  document.body.classList.toggle("picking", on);
+  if (!on && state.view !== "short") return;
+  const { slugs, basic, size } = pickPlan(), text = [size && mb(size), size && basic && t("pickBasic")].filter(Boolean).join(" · ");
+  setText($("#pickN"), t("pickN", n));
+  setText($("#pickSize"), text);
+  a.hidden = !slugs.length;
+  if (!a.hasAttribute("aria-busy")) setText(a, t("getFont"));
+  const all = $("#getAll");
+  if (!all.hasAttribute("aria-busy")) setText(all, t("getAll") + (text ? " · " + text : ""));
+}
+let PACKS = null;
+async function openPacks() {
+  const box = $("#packs"), note = $("#packNote");
+  $("#packDlg").showModal();
+  track("bundles-open");
+  try {
+    PACKS = PACKS || await fetch("data/bundles.json").then(r => r.ok ? r.json() : Promise.reject());
+    note.textContent = t("packNote", PACKS.all.left);
+    box.replaceChildren(...["S", "D", "R", "H", "M", "all"].map(k => {
+      const p = PACKS[k], li = document.createElement("li"), name = document.createElement("div"), size = document.createElement("span"), a = document.createElement("a");
+      const h = document.createElement("strong"), n = document.createElement("span"), title = k === "all" ? t("packAll") : t(CAT_KEY[k]);
+      h.textContent = title; n.textContent = t("packN", p.n); name.append(h, " ", n);
+      size.className = "size"; size.textContent = mb(p.size);
+      a.className = "btn small"; a.href = p.url; a.rel = "noopener"; a.textContent = t("getFont"); a.setAttribute("aria-label", `${t("getFont")}: ${title}, ${mb(p.size)}`);
+      a.addEventListener("click", () => track("get-bundle-" + k));
+      li.append(name, size, a);
+      return li;
+    }));
+  } catch { box.replaceChildren(); note.textContent = t("packFail"); }
 }
 
 // ---------- search ----------
@@ -3931,6 +4048,7 @@ function showParts() {
 // The library tab. One pass over the fonts gives both the list and every number on the filter buttons.
 function libView() {
   loadCollections();
+  state.found = null;   // what a search or filters left over, for the download link
   const q = state.q, coll = q ? null : activeColl(), kind = q ? state.qKind : state.kind, S = state;
   const found = q ? search(q) : null, n = { kind: { all: 0, free: 0, mn: 0, windows: 0 }, cat: { all: 0, S: 0, R: 0, D: 0, H: 0, M: 0 } };
   let list = [], all = 0;
@@ -3964,6 +4082,7 @@ function libView() {
     out.shown = [];
     return out;
   }
+  if (q || active) S.found = list;
   secs.push({ key: "lib", h: "spec", items: list, make: e => e.el || (e.el = buildLibCard(e)), dress: dressLibCard });
   if (coll) out.status = (collText(coll, "blurb") + " · " + t("libCount", list.length)).replace(/^ · /, "");
   else if (q) out.status = t("foundCount", list.length) + (active && all > list.length ? " · " + t("foundMore", all) : "");
@@ -4037,7 +4156,8 @@ function namesView(v) {
     if (!state.q) empty = [t("emptyShort")];
     $("#copyNames").hidden = $("#copyLink").hidden = !state.shortlist.size;
     $("#getAll").hidden = !shortSlugs().length;
-    if (!$("#getAll").hasAttribute("aria-busy")) $("#getAll").textContent = t("getAll");
+    $("#clearList").hidden = !state.shortlist.size && !cleared;
+    $("#clearList").textContent = t(cleared ? "undoClear" : "clearList");
   } else {
     const all = state.shared || [], have = all.filter(n => state.installed.has(n.toLowerCase())).length;
     $("#shTitle").textContent = t("sharedTitle", all.length);
@@ -4052,9 +4172,10 @@ function render() {
   clearTimeout(renderT); renderT = 0;
   const v = state.view;
   showParts();
-  showCollGet();
   updateTabs(state.families.reduce((n, f) => n + (f.status === "mn"), 0));
   const { secs, status, shown, empty } = v === "lib" ? libView() : v === "mine" ? mineView() : v === "mogul" ? mogulView() : namesView(v);
+  showCollGet();
+  showPick();
   if (!state.scanning || v !== "mine") setText($("#status"), status);
   $(".sample-box").hidden = $("#tools").hidden = v === "mogul" && !secs.some(s => s.h === "spec");   // no previews, no sample text
   if (v !== "mine") { $("#bar").hidden = true; setText($("#status2"), ""); }
@@ -4091,11 +4212,13 @@ function setLic(l) { state.lic = l; setSeg("#licSeg", "l", l); }
 function setKind(k) { state.kind = k; setSeg("#kindSeg", "k", k); }
 function setCat(c) { state.cat = c; setSeg("#catSeg", "c", c); }
 
+let cleared = null;   // the list as it was before "Clear", for "Undo"
 function toggleStar(name) {
+  cleared = null; pickHidden = false;
   if (state.shortlist.has(name)) state.shortlist.delete(name); else state.shortlist.add(name);
   store.set("shortlist", [...state.shortlist]);
   for (const b of $$(".star")) if (b.dataset.name === name) setStar(b, name);
-  if (state.view === "short") render(); else updateTabs($("#cMine").textContent);
+  if (state.view === "short") render(); else { updateTabs($("#cMine").textContent); showPick(); }
 }
 
 function shareLink(names) {
@@ -4585,14 +4708,33 @@ async function getMany(a, slugs, label, options) {
 $("#getAll").addEventListener("click", ev => {
   ev.preventDefault();
   track("get-shortlist");
-  getMany(ev.currentTarget, shortSlugs(), () => t("getAll"));
+  const { slugs, basic } = pickPlan();
+  getMany(ev.currentTarget, slugs, () => t("getAll"), { basic }).then(showPick);
 });
+$("#pickGet").addEventListener("click", ev => {
+  ev.preventDefault();
+  track("get-picked");
+  const { slugs, basic } = pickPlan();
+  getMany(ev.currentTarget, slugs, () => t("getFont"), { basic });
+});
+$("#pickSee").addEventListener("click", () => { setView("short"); window.scrollTo(0, 0); });
+$("#pickClose").addEventListener("click", () => { pickHidden = true; showPick(); });
+$("#clearList").addEventListener("click", () => {
+  if (cleared) { state.shortlist = new Set(cleared); cleared = null; }
+  else { cleared = [...state.shortlist]; state.shortlist = new Set(); }
+  store.set("shortlist", [...state.shortlist]);
+  for (const b of $$(".star")) if (b.dataset.name) setStar(b, b.dataset.name);
+  render();
+});
+$("#packBtn").addEventListener("click", openPacks);
+$("#packClose").addEventListener("click", () => $("#packDlg").close());
+$("#packDlg").addEventListener("click", e => { if (e.target === $("#packDlg")) $("#packDlg").close(); });
 $("#collGet").addEventListener("click", ev => {
   ev.preventDefault();
-  const c = activeColl();
-  if (!c) return;
-  track("get-collection-" + c.slug);
-  getMany(ev.currentTarget, collSlugs(c), () => t("collGet", collSlugs(activeColl() || c).length), { basic: true, name: "MonFont-" + c.slug });
+  const c = !state.q && activeColl();
+  if (!foundSlugs.length) return;
+  track(c ? "get-collection-" + c.slug : "get-found");
+  getMany(ev.currentTarget, foundSlugs, () => foundLabel, { basic: true, name: "MonFont-" + (c ? c.slug : state.q.replace(/[^\p{L}\p{N}]+/gu, "-") || "fonts") });
 });
 $("#copyNames").addEventListener("click", () => {
   const names = [...state.shortlist];

@@ -225,7 +225,6 @@ SOURCES = {
     "Level": ("https://raw.githubusercontent.com/AWikia/Level/HEAD/Level-Regular.ttf", None, None),
     "Munson": ("https://raw.githubusercontent.com/PJMiller/Munson/HEAD/Munson_Bold.otf", None, None),
     "NMilanadE": ("https://raw.githubusercontent.com/PROMAN-11/NMilana/HEAD/NMilana_dE.ttf", None, None),
-    "Rundum": ("https://raw.githubusercontent.com/examHQ/Rundum/HEAD/fonts/ttf/Rundum-Bold.ttf", None, None),
     "STricky": ("https://raw.githubusercontent.com/michaelsfonts/S-Tricky/HEAD/STricky-Regular.ttf", None, None),
     "SmackDab": ("https://raw.githubusercontent.com/ZorinOS/smack-dab/HEAD/fonts/SmackDab-Regular.ttf", None, None),
     "StarlightHeartsV2": ("https://raw.githubusercontent.com/xlqtv/starlight-hearts-font/HEAD/StarlightHeartsV2.ttf", None, None),

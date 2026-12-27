@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const EXPECT = { free: 499, mn: 476, windows: 15 };
+const EXPECT = { free: 498, mn: 476, windows: 15 };
 
 // Index just past the end of the statement that starts at `from` (the `;` at bracket depth 0),
 // skipping strings, template literals (with ${…}) and comments.

@@ -1,0 +1,33 @@
+{
+ "S": {
+  "n": 242,
+  "size": 190748361,
+  "url": "https://github.com/Kizaialt/mn-font-finder/releases/download/bundles/MonFont-Sans-serif.zip"
+ },
+ "D": {
+  "n": 332,
+  "size": 96371208,
+  "url": "https://github.com/Kizaialt/mn-font-finder/releases/download/bundles/MonFont-Display.zip"
+ },
+ "R": {
+  "n": 121,
+  "size": 142398198,
+  "url": "https://github.com/Kizaialt/mn-font-finder/releases/download/bundles/MonFont-Serif.zip"
+ },
+ "H": {
+  "n": 88,
+  "size": 77131148,
+  "url": "https://github.com/Kizaialt/mn-font-finder/releases/download/bundles/MonFont-Handwriting.zip"
+ },
+ "M": {
+  "n": 92,
+  "size": 51443177,
+  "url": "https://github.com/Kizaialt/mn-font-finder/releases/download/bundles/MonFont-Monospace.zip"
+ },
+ "all": {
+  "n": 875,
+  "left": 98,
+  "size": 558143647,
+  "url": "https://github.com/Kizaialt/mn-font-finder/releases/download/bundles/MonFont-All.zip"
+ }
+}

@@ -249,5 +249,5 @@ https://monfont.space
     return files.filter(f => variable(f) || group(f) === main);
   }
 
-  window.MonGet = { info, many, styleOf, singles };
+  window.MonGet = { info, many, styleOf, singles, basics, fileName, readme };
 })();
