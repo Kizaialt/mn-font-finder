@@ -35,7 +35,7 @@ const mnText = v => v == null ? "" : typeof v === "string" ? v : (v.mn ?? "");
 const byName = (a, b) => a.localeCompare(b, "en", { sensitivity: "base" });
 const ext = (href, text, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 const uniqChars = s => [...new Set([...s])].join("");
-const LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#c4261d"/><path d="M15.625 87.5V15.625H84.375V87.5M50 15.625V87.5M38 40.625H62Q71.875 40.625 71.875 50.5V62Q71.875 71.875 62 71.875H38Q28.125 71.875 28.125 62V50.5Q28.125 40.625 38 40.625Z" fill="none" stroke="#fff6e6" stroke-width="6.25"/></svg>';
+const LOGO = '<svg viewBox="0 0 35 35" aria-hidden="true"><path fill="#fff6e6" d="M1 1H34V34H1Z"/><path fill="#c4261d" fill-rule="evenodd" d="M35 0H0V35H35ZM33 17V33H2V17ZM25 3V8H24V4H23V9H30V4H29V8H28V3H31V16H28V11H29V15H30V10H23V15H24V11H25V16H22V3ZM14 3H21V16H14ZM13 16H12V4H9V13H10V7H11V14H6V7H7V13H8V4H5V16H4V3H13ZM26 23H27V19H28V31H29V19H30V23H31V18H26ZM21 25H24V31H25V18H24V24H21V18H20V31H21ZM20 4H15V15H20ZM16 5H19V14H16ZM14 31H19V18H14ZM15 30V19H18V30ZM18 6H17V13H18ZM17 20H16V29H17ZM8 20H4V29H8V31H9V29H13V20H9V18H8ZM9 28V21H12V28ZM8 28H5V21H8ZM10 27H11V22H10ZM7 22H6V27H7Z"/></svg>';
 const FAVICON = (() => { const m = /<link rel="icon" href="([^"]+)">/.exec(fs.readFileSync(path.join(ROOT, "index.html"), "utf8")); if (!m) throw new Error("favicon not found in index.html"); return m[1]; })();
 const NAV = [["/font/", "Фонтууд"], ["/collection/", "Цуглуулга"], ["/guide/", "Заавар"], ["/mogul/", "Mogul фонтууд"]];
 const SENTENCE = PRESETS.sentence;
@@ -79,7 +79,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:image" content="${SITE}/og.png?v=2">
+<meta property="og:image" content="${SITE}/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
