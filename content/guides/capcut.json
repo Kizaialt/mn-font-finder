@@ -1,36 +1,36 @@
 {
   "slug": "capcut",
   "title": {"mn": "CapCut-д фонт нэмэх", "en": "Add a font in CapCut"},
-  "description": {"mn": "CapCut-д өөрийн фонт нэмэх боломж, текстийн фонт сонгох, Ө, Ү үсгийг шалгах арга."},
+  "description": {"mn": "CapCut-д өөрийн фонт нэмэх боломж, текстийн фонт сонгох, Ө, Ү үсгийг шалгах арга.", "en": "Whether you can add your own font to CapCut, how to choose a font for text, and how to check the letters Ө and Ү."},
   "updated": "2026-12-06",
-  "intro": {"mn": "CapCut-ийн тусламжийн төвд (Help Center) өөрийн фонт файл (.ttf, .otf) оруулах заавар одоогоор алга. Энд CapCut-д байгаа фонтоо сонгох арга болон CapCut-ийн өөрийн нийтлэлд юу гэж бичсэнийг товч орууллаа."},
+  "intro": {"mn": "CapCut-ийн тусламжийн төвд (Help Center) өөрийн фонт файл (.ttf, .otf) оруулах заавар одоогоор алга. Энд CapCut-д байгаа фонтоо сонгох арга болон CapCut-ийн өөрийн нийтлэлд юу гэж бичсэнийг товч орууллаа.", "en": "CapCut's Help Center currently has no instructions for importing your own font file (.ttf, .otf). This guide shows how to choose a font that is already in CapCut and sums up what CapCut's own article says."},
   "sections": [
     {
-      "heading": {"mn": "Утсан дээр (iPhone, Android)"},
+      "heading": {"mn": "Утсан дээр (iPhone, Android)", "en": "On a phone (iPhone, Android)"},
       "steps": [
-        {"mn": "Төслөө нээнэ."},
-        {"mn": "\"Text\"-ийг дарна."},
-        {"mn": "\"Add text\"-ийг сонгоод текстээ бичнэ."},
-        {"mn": "\"Font\"-ыг дарж фонтын жагсаалтыг нээнэ."},
-        {"mn": "Жагсаалтаас фонтоо сонгоно.", "note": {"mn": "Хүссэн фонт олдохгүй бол \"Favorites\" хэсгээ шалгана. Мөн CapCut-аа хамгийн сүүлийн хувилбар руу шинэчилнэ."}}
+        {"mn": "Төслөө нээнэ.", "en": "Open your project."},
+        {"mn": "\"Text\"-ийг дарна.", "en": "Tap \"Text\"."},
+        {"mn": "\"Add text\"-ийг сонгоод текстээ бичнэ.", "en": "Select \"Add text\" and type your text."},
+        {"mn": "\"Font\"-ыг дарж фонтын жагсаалтыг нээнэ.", "en": "Tap \"Font\" to open the font list."},
+        {"mn": "Жагсаалтаас фонтоо сонгоно.", "en": "Choose a font from the list.", "note": {"mn": "Хүссэн фонт олдохгүй бол \"Favorites\" хэсгээ шалгана. Мөн CapCut-аа хамгийн сүүлийн хувилбар руу шинэчилнэ.", "en": "If you can't find the font you want, check \"Favorites\". Also update CapCut to the latest version."}}
       ],
-      "note": {"mn": "Утсан дээр өөрийн фонт файл оруулах заавар CapCut-ийн тусламжийн төвд байхгүй. CapCut-ийн нэг нийтлэлд Android дээр фонт сонгох хэсэгт файл оруулах товч байж болно гэж бичсэн ч товчны нэрийг заагаагүй. Таны CapCut-д ийм товч байвал MonFont-оос татсан .ttf файлаа сонгож үзээрэй."}
+      "note": {"mn": "Утсан дээр өөрийн фонт файл оруулах заавар CapCut-ийн тусламжийн төвд байхгүй. CapCut-ийн нэг нийтлэлд Android дээр фонт сонгох хэсэгт файл оруулах товч байж болно гэж бичсэн ч товчны нэрийг заагаагүй. Таны CapCut-д ийм товч байвал MonFont-оос татсан .ttf файлаа сонгож үзээрэй.", "en": "CapCut's Help Center has no instructions for importing your own font file on a phone. One CapCut article says that on Android there may be a button for importing files in the font section, but doesn't name the button. If your CapCut has one, try selecting a .ttf file you downloaded from MonFont."}
     },
     {
-      "heading": {"mn": "Компьютер дээр (Windows, Mac)"},
+      "heading": {"mn": "Компьютер дээр (Windows, Mac)", "en": "On a computer (Windows, Mac)"},
       "steps": [
-        {"mn": "Төслөө нээнэ."},
-        {"mn": "\"Text\" хэрэгслийг дарж текст нэмнэ."},
-        {"mn": "Текстээ сонгоод \"Font\" хэсгээс фонтоо нэрээр нь хайж сонгоно."}
+        {"mn": "Төслөө нээнэ.", "en": "Open your project."},
+        {"mn": "\"Text\" хэрэгслийг дарж текст нэмнэ.", "en": "Click the \"Text\" tool and add text."},
+        {"mn": "Текстээ сонгоод \"Font\" хэсгээс фонтоо нэрээр нь хайж сонгоно.", "en": "Select the text and search for a font by name under \"Font\"."}
       ],
-      "note": {"mn": "CapCut-ийн нийтлэлд компьютерийн CapCut-д нэвтэрч, \"Space\" хэсгийн \"Fonts\"-оос \"Upload font\"-оор TTF, OTF файл байршуулж болно гэж бичсэн. Гэхдээ зарим бүртгэлд энэ товч гардаггүй гэсэн бөгөөд тусламжийн төвд энэ заавар алга. Товч байвал MonFont-оос татсан фонтоо ингэж байршуулж болно."}
+      "note": {"mn": "CapCut-ийн нийтлэлд компьютерийн CapCut-д нэвтэрч, \"Space\" хэсгийн \"Fonts\"-оос \"Upload font\"-оор TTF, OTF файл байршуулж болно гэж бичсэн. Гэхдээ зарим бүртгэлд энэ товч гардаггүй гэсэн бөгөөд тусламжийн төвд энэ заавар алга. Товч байвал MonFont-оос татсан фонтоо ингэж байршуулж болно.", "en": "A CapCut article says that in CapCut for desktop you can sign in and upload TTF and OTF files with \"Upload font\" under \"Fonts\" in \"Space\". It also says that some accounts don't show this button, and the Help Center has no such instructions. If you have the button, you can upload a font from MonFont this way."}
     },
     {
-      "heading": {"mn": "Монгол үсгээ шалгах"},
+      "heading": {"mn": "Монгол үсгээ шалгах", "en": "Check the Mongolian letters"},
       "steps": [
-        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ."},
-        {"mn": "Үсгүүдийг хооронд нь харьцуулна."},
-        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, апп түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг."}}
+        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ.", "en": "Select the font and type “Өө Үү ₮”."},
+        {"mn": "Үсгүүдийг хооронд нь харьцуулна.", "en": "Compare the letters with each other."},
+        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "en": "If one of them has a different shape from the rest, choose another font with Ө and Ү on monfont.space.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, апп түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг.", "en": "A letter that looks different is missing from that font, and the app is showing it in another font instead."}}
       ]
     }
   ],

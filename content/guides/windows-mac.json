@@ -1,35 +1,35 @@
 {
   "slug": "windows-mac",
   "title": {"mn": "Windows, Mac-д фонт суулгах", "en": "Install fonts on Windows and Mac"},
-  "description": {"mn": "Windows болон Mac компьютерт фонт суулгах алхмууд, суулгасны дараа Ө, Ү, ₮ үсгийг шалгах арга."},
+  "description": {"mn": "Windows болон Mac компьютерт фонт суулгах алхмууд, суулгасны дараа Ө, Ү, ₮ үсгийг шалгах арга.", "en": "Steps for installing a font on a Windows or Mac computer, and how to check the letters Ө, Ү and the ₮ sign afterwards."},
   "updated": "2026-12-06",
-  "intro": {"mn": "Фонтыг компьютерт нэг удаа суулгахад Word, Photoshop зэрэг програм бүрт гарч ирнэ. Доорх алхмуудаар MonFont-оос татсан фонтоо суулгаарай."},
+  "intro": {"mn": "Фонтыг компьютерт нэг удаа суулгахад Word, Photoshop зэрэг програм бүрт гарч ирнэ. Доорх алхмуудаар MonFont-оос татсан фонтоо суулгаарай.", "en": "Install a font once and it appears in every program, such as Word and Photoshop. Follow the steps below to install a font you downloaded from MonFont."},
   "sections": [
     {
-      "heading": {"mn": "Windows"},
+      "heading": {"mn": "Windows", "en": "Windows"},
       "steps": [
-        {"mn": "Фонт файл .zip дотор байвал .zip файл дээр хулганы баруун товчийг дараад \"Extract\"-ийг сонгоно."},
-        {"mn": "Задалсан .ttf эсвэл .otf файл дээр хулганы баруун товчийг дарна."},
-        {"mn": "\"Install for all users\"-ийг сонгоно.", "note": {"mn": "\"Install\" нь фонтыг зөвхөн таны бүртгэлд суулгана. \"Install for all users\" нь компьютерийн бүх хэрэглэгчид суулгадаг тул үүнийг сонгохыг зөвлөж байна."}},
-        {"mn": "Өөрчлөлт хийхийг зөвшөөрөх эсэхийг асуувал \"Yes\"-ийг дарна.", "note": {"mn": "Зөвхөн итгэлтэй эх сурвалжаас татсан фонт суулгаарай."}},
-        {"mn": "Суулгасан фонтоо \"Settings\" › \"Personalization\" › \"Fonts\" хэсгээс харна."}
+        {"mn": "Фонт файл .zip дотор байвал .zip файл дээр хулганы баруун товчийг дараад \"Extract\"-ийг сонгоно.", "en": "If the font is in a .zip file, right-click the .zip file and select \"Extract\"."},
+        {"mn": "Задалсан .ttf эсвэл .otf файл дээр хулганы баруун товчийг дарна.", "en": "Right-click the extracted .ttf or .otf file."},
+        {"mn": "\"Install for all users\"-ийг сонгоно.", "en": "Select \"Install for all users\".", "note": {"mn": "\"Install\" нь фонтыг зөвхөн таны бүртгэлд суулгана. \"Install for all users\" нь компьютерийн бүх хэрэглэгчид суулгадаг тул үүнийг сонгохыг зөвлөж байна.", "en": "\"Install\" adds the font only for your account. \"Install for all users\" adds it for everyone who uses the computer, so we recommend this one."}},
+        {"mn": "Өөрчлөлт хийхийг зөвшөөрөх эсэхийг асуувал \"Yes\"-ийг дарна.", "en": "If Windows asks whether to allow changes, click \"Yes\".", "note": {"mn": "Зөвхөн итгэлтэй эх сурвалжаас татсан фонт суулгаарай.", "en": "Only install fonts from sources you trust."}},
+        {"mn": "Суулгасан фонтоо \"Settings\" › \"Personalization\" › \"Fonts\" хэсгээс харна.", "en": "See your installed fonts under \"Settings\" › \"Personalization\" › \"Fonts\"."}
       ]
     },
     {
-      "heading": {"mn": "Mac"},
+      "heading": {"mn": "Mac", "en": "Mac"},
       "steps": [
-        {"mn": "Finder дотор фонт файлаа (.ttf, .otf) хоёр товшиж нээнэ."},
-        {"mn": "Гарч ирсэн цонхны \"Install\"-ийг дарна.", "note": {"mn": "Эсвэл Font Book апп-аа нээгээд \"File\" › \"Add Fonts to Current User\"-ийг сонгож файлаа нэмж болно."}},
-        {"mn": "Font Book фонтыг алдаатай эсэх, давхардсан эсэхийг өөрөө шалгана. Анхааруулга гарвал уншаад шийднэ."}
+        {"mn": "Finder дотор фонт файлаа (.ttf, .otf) хоёр товшиж нээнэ.", "en": "Double-click the font file (.ttf, .otf) in Finder."},
+        {"mn": "Гарч ирсэн цонхны \"Install\"-ийг дарна.", "en": "Click \"Install\" in the window that opens.", "note": {"mn": "Эсвэл Font Book апп-аа нээгээд \"File\" › \"Add Fonts to Current User\"-ийг сонгож файлаа нэмж болно.", "en": "Or open the Font Book app and choose \"File\" › \"Add Fonts to Current User\" to add the file."}},
+        {"mn": "Font Book фонтыг алдаатай эсэх, давхардсан эсэхийг өөрөө шалгана. Анхааруулга гарвал уншаад шийднэ.", "en": "Font Book checks the font for errors and duplicates by itself. If you see a warning, read it before you decide."}
       ]
     },
     {
-      "heading": {"mn": "Монгол үсгээ шалгах"},
+      "heading": {"mn": "Монгол үсгээ шалгах", "en": "Check the Mongolian letters"},
       "steps": [
-        {"mn": "Word-оо нээгээд шинэ фонтоо сонгоно.", "note": {"mn": "Word нээлттэй байсан бол хаагаад дахин нээнэ."}},
-        {"mn": "«Өө Үү ₮» гэж бичнэ."},
-        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, програм түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг."}},
-        {"mn": "Суулгасан бүх фонтоо нэг дор шалгах бол Chrome эсвэл Edge-ээр monfont.space-ийг нээгээд «Фонтоо шалгах» товчийг дарна.", "note": {"mn": "Хөтөч нэг удаа зөвшөөрөл асууна. Firefox, Safari болон утсан дээр энэ боломж ажиллахгүй."}}
+        {"mn": "Word-оо нээгээд шинэ фонтоо сонгоно.", "en": "Open Word and select the new font.", "note": {"mn": "Word нээлттэй байсан бол хаагаад дахин нээнэ.", "en": "If Word was open, close it and open it again."}},
+        {"mn": "«Өө Үү ₮» гэж бичнэ.", "en": "Type “Өө Үү ₮”."},
+        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "en": "If one of them has a different shape from the rest, choose another font with Ө and Ү on monfont.space.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, програм түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг.", "en": "A letter that looks different is missing from that font, and the program is showing it in another font instead."}},
+        {"mn": "Суулгасан бүх фонтоо нэг дор шалгах бол Chrome эсвэл Edge-ээр monfont.space-ийг нээгээд «Фонтоо шалгах» товчийг дарна.", "en": "To check all your installed fonts at once, open monfont.space in Chrome or Edge and click “Scan my fonts”.", "note": {"mn": "Хөтөч нэг удаа зөвшөөрөл асууна. Firefox, Safari болон утсан дээр энэ боломж ажиллахгүй.", "en": "The browser asks for permission once. This doesn't work in Firefox, in Safari or on a phone."}}
       ]
     }
   ],
