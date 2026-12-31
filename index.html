@@ -365,6 +365,7 @@ dialog { border: 0; padding: 0; border-radius: 18px; background: var(--surface);
 dialog::backdrop { background: rgb(10 10 12 / .5); }
 .d-in { padding: 22px clamp(16px, 3vw, 32px) 32px; }
 .d-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.d-head .fact { white-space: normal; }
 .d-head h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .d-actions { display: flex; gap: 6px; align-items: center; flex: none; flex-wrap: wrap; }
 .icon-btn { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); display: grid; place-items: center; padding: 0; }
@@ -386,7 +387,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 .info-btn { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink-3); background: none; color: var(--ink-3); font: italic 700 12px/1 Georgia, serif; padding: 0; display: grid; place-items: center; }
 .info-btn:hover { color: var(--ink); border-color: var(--ink); }
 .lic-verdict { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; }
-.lic-verdict p { margin: 0; color: var(--ink); }
+.lic-verdict p { margin: 0; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
 .lic-fields { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 13px; }
 .lic-fields dt { color: var(--ink-3); }
 .lic-fields dd { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
