@@ -1,7 +1,7 @@
 // Build MonFont's static, indexable pages (built-in modules only):
 //   node tools/build_pages.mjs [--date YYYY-MM-DD] [--collections FILE] [--pairings FILE] [--guides DIR]
 // Reads data/library.json (tools/export_lib.mjs), mogul.json, and when present data/collections.json and
-// content/guides/*.json. Deletes and rewrites only what it owns: font/, mogul/, collection/, guide/,
+// content/guides/*.json. Deletes and rewrites only what it owns: font/, mogul/, collection/, guide/, en/,
 // sitemap.xml, robots.txt, 404.html. The only date is --date (default today), for pages that are new or changed since the last build.
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -24,7 +24,13 @@ const LIBRARY = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "library.json
 const MOGUL = JSON.parse(fs.readFileSync(path.join(ROOT, "mogul.json"), "utf8"));
 const K = LIBRARY.constants, PRESETS = K.PRESETS;
 // The language being built: T has the words of these pages, S those of the app
-const L = "mn", T = TEXT[L], S = LIBRARY.strings;
+let L, T, S;
+function useLang(lang) { L = lang; T = TEXT[L]; S = L === "mn" ? LIBRARY.strings : { ...LIBRARY.strings, ...LIBRARY.strings[L] }; }
+// English pages live under /en/ and link to each other; where there is none (the app, Mogul), the link opens the app in English
+const at = path => L === "mn" ? path : `/${L}${path}`;
+const app = (query = "") => { const q = [L !== "mn" && `lang=${L}`, query].filter(Boolean).join("&"); return "/" + (q && "?" + q); };
+const translated = x => !x || typeof x !== "object" || (!("mn" in x) || !!x[L]) && Object.entries(x).every(([k, v]) => k === "sample" || translated(v));
+const mnSample = () => L === "mn" ? "" : ' lang="mn"';   // the samples stay Mongolian on every page
 const readJson = (file, what) => {
   if (!fs.existsSync(file)) { console.log(`note: ${what} not found (${path.relative(ROOT, file)}), skipping those pages`); return null; }
   return JSON.parse(fs.readFileSync(file, "utf8"));
@@ -40,7 +46,7 @@ const ext = (href, text, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="$
 const uniqChars = s => [...new Set([...s])].join("");
 const LOGO = '<svg viewBox="0 0 35 35" aria-hidden="true"><path fill="#fff6e6" d="M1 1H34V34H1Z"/><path fill="#c4261d" fill-rule="evenodd" d="M35 0H0V35H35ZM33 17V33H2V17ZM25 3V8H24V4H23V9H30V4H29V8H28V3H31V16H28V11H29V15H30V10H23V15H24V11H25V16H22V3ZM14 3H21V16H14ZM13 16H12V4H9V13H10V7H11V14H6V7H7V13H8V4H5V16H4V3H13ZM26 23H27V19H28V31H29V19H30V23H31V18H26ZM21 25H24V31H25V18H24V24H21V18H20V31H21ZM20 4H15V15H20ZM16 5H19V14H16ZM14 31H19V18H14ZM15 30V19H18V30ZM18 6H17V13H18ZM17 20H16V29H17ZM8 20H4V29H8V31H9V29H13V20H9V18H8ZM9 28V21H12V28ZM8 28H5V21H8ZM10 27H11V22H10ZM7 22H6V27H7Z"/></svg>';
 const FAVICON = (() => { const m = /<link rel="icon" href="([^"]+)">/.exec(fs.readFileSync(path.join(ROOT, "index.html"), "utf8")); if (!m) throw new Error("favicon not found in index.html"); return m[1]; })();
-const NAV = [["/font/", T.fonts], ["/collection/", T.collections], ["/guide/", T.guides], ["/mogul/", T.mogul]];
+const nav = () => [[at("/font/"), T.fonts], [at("/collection/"), T.collections], [at("/guide/"), T.guides], [L === "mn" ? "/mogul/" : app() + "#mogul", T.mogul]];
 const SENTENCE = PRESETS.sentence;
 
 // What the download button gets (tools/make_downloads.py); null when only the source page is known
@@ -89,16 +95,16 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical
 <meta name="theme-color" content="#141416">
 <link rel="icon" href="${FAVICON}">
 <link rel="stylesheet" href="/assets/pages.css?v=${CSS_V}">
-<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/font/*","/collection/*","/guide/*","/mogul/*"]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":${L === "mn" ? '["/font/*","/collection/*","/guide/*","/mogul/*"]' : `["/${L}/*"]`}},"eagerness":"moderate"}]}</script>
 ${head}${ld ? `<script type="application/ld+json">${ld}</script>\n` : ""}</head>
 <body>
-<header class="site"><div class="wrap"><a class="mark" href="/" aria-label="${T.home}">${LOGO}<span class="wm">MonFont</span></a>
-<nav aria-label="${T.sections}">${NAV.map(([h, t]) => `<a href="${h}"${section === h ? ' aria-current="true"' : ""}>${t}</a>`).join("")}</nav></div></header>
+<header class="site"><div class="wrap"><a class="mark" href="${app()}" aria-label="${T.home}">${LOGO}<span class="wm">MonFont</span></a>
+<nav aria-label="${T.sections}">${nav().map(([h, t]) => `<a href="${h}"${at(section) === h ? ' aria-current="true"' : ""}>${t}</a>`).join("")}</nav></div></header>
 <main class="wrap">
 ${crumbs && crumbs.length ? `<nav class="crumbs" aria-label="${T.crumbs}"><ol>${crumbs.map(([name, href], i) => i === crumbs.length - 1 ? `<li aria-current="page">${esc(name)}</li>` : `<li><a href="${href}">${esc(name)}</a></li>`).join("")}</ol></nav>\n` : ""}${body}
 </main>
 <footer><div class="wrap">
-<nav aria-label="${T.links}"><a href="/">MonFont</a><a href="/font/">${T.allFonts}</a><a href="/collection/">${T.collections}</a><a href="/guide/">${T.guides}</a><a href="/mogul/">${T.mogul}</a></nav>
+<nav aria-label="${T.links}"><a href="${app()}">MonFont</a>${nav().map(([h, t], i) => `<a href="${h}">${i ? t : T.allFonts}</a>`).join("")}</nav>
 <p>${T.footer}</p>
 </div></footer>
 ${script ? SCRIPT + "\n" : ""}${section === "/font/" && script ? `<script src="/assets/get.js" defer></script>\n` : ""}${SW}</body>
@@ -107,7 +113,7 @@ ${script ? SCRIPT + "\n" : ""}${section === "/font/" && script ? `<script src="/
 }
 
 // ---------- output ----------
-const OWNED_DIRS = ["font", "mogul", "collection", "guide"];
+const OWNED_DIRS = ["font", "mogul", "collection", "guide", "en"];
 // A page keeps its date in the sitemap until its content changes. What counts is the page as it lies here from the last build,
 // without the versions of the files it loads (?v=) and its tab icon: those change every page and nothing a reader sees.
 const SITEMAP = path.join(ROOT, "sitemap.xml"), lastMap = fs.existsSync(SITEMAP) ? fs.readFileSync(SITEMAP, "utf8") : "";
@@ -117,7 +123,7 @@ const before = new Map();      // address -> the content of the last build
 for (const d of OWNED_DIRS) if (fs.existsSync(path.join(ROOT, d))) for (const f of fs.readdirSync(path.join(ROOT, d), { recursive: true }))
   if (path.basename(f) === "index.html") before.set("/" + path.join(d, path.dirname(f), "/").split(path.sep).join("/"), content(fs.readFileSync(path.join(ROOT, d, f), "utf8")));
 for (const d of OWNED_DIRS) fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
-const written = { font: 0, mogul: 0, collection: 0, guide: 0, other: 0 };
+const written = { font: 0, mogul: 0, collection: 0, guide: 0, en: 0, other: 0 };
 let bytes = 0;
 const HOME = content(fs.readFileSync(path.join(ROOT, "index.html"), "utf8"));      // the app itself is not built here: the sitemap notes which version its date belongs to
 const sitemap = [{ loc: SITE + "/", lastmod: lastMap.includes(`<!-- index.html ${HOME} -->`) && lastDates.get(SITE + "/") || DATE }];
@@ -143,7 +149,7 @@ for (const e of LIBRARY.fonts) {
 }
 const LIB = [...pages.values()].map(p => Object.assign(p.e, { alsoWindows: p.alsoWindows }));
 const LIB_BY_NAME = new Map(LIB.map(e => [e.family.toLowerCase(), e]));
-const fontUrl = e => `/font/${e.slug}/`;
+const fontUrl = e => at(`/font/${e.slug}/`);
 const CAT_ORDER = ["S", "R", "D", "H", "M"];
 const catWord = c => text(S.cat[c]) || c;
 
@@ -156,7 +162,7 @@ for (const r of MOGUL_ROWS) {
   if (mogulSlugs.has(s)) throw new Error(`mogul slug clash: ${r[0]} / ${mogulSlugs.get(s)[0]}`);
   mogulSlugs.set(s, r);
 }
-const mogulUrl = r => `/mogul/${slugOf(r[0])}/`;
+const mogulUrl = r => L === "mn" ? `/mogul/${slugOf(r[0])}/` : pages.has(slugOf(r[0])) ? app("q=" + slugOf(r[0])) + "#mogul" : app("font=" + slugOf(r[0]));   // ?font= opens the library's own Verdana
 const mogulAlts = new Map();   // library family (lower) -> mogul rows it replaces
 for (const r of MOGUL_ROWS) if (r[7]) { const k = r[7].toLowerCase(); if (!mogulAlts.has(k)) mogulAlts.set(k, []); mogulAlts.get(k).push(r); }
 
@@ -226,14 +232,14 @@ function previewBlock(e, stack, { bold, localName } = {}) {
   const st = `style="font-family:${esc(stack.css)}"`;
   return `<section class="preview"${stack.local ? ` data-local="${esc(localName || e.family)}"` : ""} aria-label="${T.sample}">
 <input id="try" type="text" placeholder="${T.tryIt}" aria-label="${T.sampleText}" autocomplete="off">
-<p class="big" ${st} data-pv="${esc(SENTENCE)}">${esc(SENTENCE)}</p>
-${bold ? `<p class="bold" style="font-family:${esc(stack.bold)}" data-pv="${esc(SENTENCE)}">${esc(SENTENCE)}</p>\n` : ""}<p class="full" ${st}>${esc(PRESETS.full)}</p>
+<p class="big"${mnSample()} ${st} data-pv="${esc(SENTENCE)}">${esc(SENTENCE)}</p>
+${bold ? `<p class="bold"${mnSample()} style="font-family:${esc(stack.bold)}" data-pv="${esc(SENTENCE)}">${esc(SENTENCE)}</p>\n` : ""}<p class="full"${mnSample()} ${st}>${esc(PRESETS.full)}</p>
 ${stack.local ? `<p class="note">${esc(localName ? T.onComputer : localNote(e))}</p>\n` : ""}</section>`;
 }
 // live: the page's text box may change the sample (only where the full font is loaded, not just the tiny file)
 const fontCard = (e, sampleText, extra = "", live = false) => {
   const stack = fontStack(e);
-  const sample = stack.local ? "" : `<span class="s" style="font-family:${esc(stack.small)}"${live ? ` data-pv="${esc(sampleText)}" data-f="${esc(stack.css)}"` : ""}>${esc(sampleText)}</span>`;
+  const sample = stack.local ? "" : `<span class="s"${mnSample()} style="font-family:${esc(stack.small)}"${live ? ` data-pv="${esc(sampleText)}" data-f="${esc(stack.css)}"` : ""}>${esc(sampleText)}</span>`;
   return `<li><a href="${fontUrl(e)}"><span class="n">${esc(e.family)}</span>${sample}${extra || (stack.local ? `<span class="d">${esc(e.kind === "windows" ? T.withWindows : catWord(e.cat))}</span>` : "")}</a></li>`;
 };
 const kindOrder = { free: 0, mn: 1, windows: 2 };
@@ -292,7 +298,7 @@ function fontPage(e) {
   if (dl) get = `<a class="btn primary" data-get="${e.slug}" href="${esc(e.url)}" target="_blank" rel="noopener">${T.get}</a>`;
   else if (e.kind === "windows") get = ext(e.url, T.seeMicrosoft, "btn primary");
   else get = ext(e.url, /^https:\/\/fonts\.google\.com\//.test(e.url) ? T.getGoogle : T.getSource, "btn primary");
-  const open = `<a class="btn" href="/?font=${e.slug}">${T.openIn}</a>`;
+  const open = `<a class="btn" href="${esc(app("font=" + e.slug))}">${T.openIn}</a>`;
 
   // Licence
   let lic;
@@ -323,9 +329,9 @@ ${dl.f ? `<h3>${esc(S.filesH)}</h3>\n<ul class="files">${singles(dl.f).map(([nam
   const moguls = (mogulAlts.get(e.family.toLowerCase()) || []).slice().sort((a, b) => byName(a[0], b[0]));
   const mogulSec = moguls.length ? `<section><h2>${esc(S.mfReplaces)}</h2>
 <p>${esc(T.replaces(e.family))}</p>
-<ul class="links">${moguls.map(r => `<li><a href="${mogulUrl(r)}">Mogul ${esc(r[0])}</a></li>`).join("")}</ul></section>\n` : "";
+<ul class="links">${moguls.map(r => `<li><a href="${esc(mogulUrl(r))}">Mogul ${esc(r[0])}</a></li>`).join("")}</ul></section>\n` : "";
 
-  const crumbs = [["MonFont", "/"], [T.fonts, "/font/"], [e.family, fontUrl(e)]];
+  const crumbs = [["MonFont", app()], [T.fonts, at("/font/")], [e.family, fontUrl(e)]];
   const body = `<h1>${esc(e.family)}</h1>
 <p class="lead">${esc(desc)}</p>
 <ul class="meta">${chips.join("")}</ul>
@@ -338,11 +344,9 @@ ${mogulSec}<section><h2>${T.similar}</h2>
 <ul class="cards">${similar.map(x => fontCard(x, SENTENCE)).join("")}</ul></section>`;
   write(fontUrl(e), page({ url: fontUrl(e), title, desc, crumbs, head, body, section: "/font/", script: true }));
 }
-for (const e of LIB) fontPage(e);
-if (unlisted.length) console.log(`note: no complete list of similar fonts for ${unlisted.length} (${unlisted.slice(0, 5).join(", ")}${unlisted.length > 5 ? " …" : ""}): run tools/make_similar.py`);
 
 // font index
-{
+function fontIndex() {
   const free = LIB.filter(e => e.kind === "free"), mnE = LIB.filter(e => e.kind === "mn");
   const win = LIBRARY.fonts.filter(e => e.kind === "windows").map(e => LIB_BY_NAME.get(e.family.toLowerCase()));
   const group = (h, status, list) => `<section><h2>${esc(h)} <span class="muted">${list.length}</span></h2>
@@ -357,16 +361,16 @@ ${CAT_ORDER.map(c => { const l = list.filter(e => e.cat === c).sort((a, b) => by
 <div id="free">${group(S.libFree, S.libFreeStatus.trim(), free)}</div>
 <div id="mn">${group(T.mnEditions, S.libMnStatus, mnE)}</div>
 <div id="windows">${group(S.libWin, S.libWinStatus, win)}</div>`;
-  write("/font/", page({ url: "/font/", title: `${T.indexTitle} | MonFont`, desc, crumbs: [["MonFont", "/"], [T.fonts, "/font/"]], body, section: "/font/" }));
+  write(at("/font/"), page({ url: at("/font/"), title: `${T.indexTitle} | MonFont`, desc, crumbs: [["MonFont", app()], [T.fonts, at("/font/")]], body, section: "/font/" }));
 }
 
-// ---------- Mogul pages ----------
+// ---------- Mogul pages (Mongolian only) ----------
 const realShort = r => r[9] || r[1];
 const mogulLicClass = c => c === "fc" || c === "o" ? "ok" : c === "w" ? "info" : c === "c" || c === "fp" ? "warn" : "";
 const WINDOWS_FAMS = new Map(LIBRARY.fonts.filter(e => e.kind === "windows").map(e => [e.family.toLowerCase(), e]));
 const bySameOriginal = new Map();
 for (const r of MOGUL_ROWS) { const k = realShort(r).toLowerCase(); if (!bySameOriginal.has(k)) bySameOriginal.set(k, []); bySameOriginal.get(k).push(r); }
-for (const r of MOGUL_ROWS) {
+function mogulPage(r) {
   const name = "Mogul " + r[0], url = mogulUrl(r), real = realShort(r), guess = r[8] === "l";
   const licWord = S.mLic[r[4]] || S.mLic.u;
   const alt = r[7] ? LIB_BY_NAME.get(r[7].toLowerCase()) : null;
@@ -410,7 +414,7 @@ ${alt ? `<section><h2>${esc(S.mfAlt)}</h2>
   }));
 }
 // Mogul index, A–Z
-{
+function mogulIndex() {
   const sorted = MOGUL_ROWS.slice().sort((a, b) => byName(a[0], b[0]));
   const letter = r => /^[a-z]/i.test(r[0]) ? r[0][0].toUpperCase() : "0–9";
   const groups = new Map();
@@ -430,9 +434,9 @@ ${keys.map(l => `<section id="${anchor(l)}"><h2>${l}</h2>
 }
 
 // ---------- collections ----------
-{
+function collectionPages() {
   const data = readJson(COLLECTIONS, "collections");
-  const cols = data && Array.isArray(data.collections) ? data.collections : [];
+  const cols = data && Array.isArray(data.collections) ? data.collections.filter(translated) : [];
   const done = [];
   for (const c of cols) {
     const slug = slugOf(c.slug || text(c.name) || "");
@@ -446,27 +450,28 @@ ${keys.map(l => `<section id="${anchor(l)}"><h2>${l}</h2>
     }
     const sample = text(c.sample) || SENTENCE;
     const blurb = text(c.blurb);
-    const url = `/collection/${slug}/`;
+    const url = at(`/collection/${slug}/`);
     const desc = blurb || T.collDesc(name, fonts.length);
     const body = `<h1>${esc(name)}</h1>
 ${blurb ? `<p class="lead">${esc(blurb)}</p>\n` : ""}<section class="preview" aria-label="${T.sampleText}"><input id="try" type="text" placeholder="${T.tryIt}" aria-label="${T.sampleText}" autocomplete="off"><p class="note">${T.collNote(fonts.length)}</p></section>
 <ul class="cards">${fonts.map(e => fontCard(e, sample, fontStack(e).local ? `<span class="d">${esc(localNote(e))}</span>` : "", true)).join("")}</ul>`;
-    write(url, page({ url, title: `${T.collTitle(name)} | MonFont`, desc, crumbs: [["MonFont", "/"], [T.collections, "/collection/"], [name, url]], head: fontsHead(fonts), body, section: "/collection/", script: true }));
+    write(url, page({ url, title: `${T.collTitle(name)} | MonFont`, desc, crumbs: [["MonFont", app()], [T.collections, at("/collection/")], [name, url]], head: fontsHead(fonts), body, section: "/collection/", script: true }));
     done.push({ slug, name, blurb, n: fonts.length });
   }
   const body = `<h1>${T.collsH}</h1>
 <p class="lead">${T.collsLead}</p>
-${done.length ? `<ul class="cards">${done.map(d => `<li><a href="/collection/${d.slug}/"><span class="s">${esc(d.name)}</span>${d.blurb ? `<span class="d">${esc(d.blurb)}</span>` : ""}<span class="n">${T.nFonts(d.n)}</span></a></li>`).join("")}</ul>` : `<p>${T.soon}</p>`}`;
-  write("/collection/", page({ url: "/collection/", title: `${T.collsTitle} | MonFont`, desc: T.collsDesc, crumbs: [["MonFont", "/"], [T.collections, "/collection/"]], body, section: "/collection/", noindex: !done.length }), { sitemap: done.length > 0 });
+${done.length ? `<ul class="cards">${done.map(d => `<li><a href="${at(`/collection/${d.slug}/`)}"><span class="s">${esc(d.name)}</span>${d.blurb ? `<span class="d">${esc(d.blurb)}</span>` : ""}<span class="n">${T.nFonts(d.n)}</span></a></li>`).join("")}</ul>` : `<p>${T.soon}</p>`}`;
+  write(at("/collection/"), page({ url: at("/collection/"), title: `${T.collsTitle} | MonFont`, desc: T.collsDesc, crumbs: [["MonFont", app()], [T.collections, at("/collection/")]], body, section: "/collection/", noindex: !done.length }), { sitemap: done.length > 0 });
 }
 
 // ---------- guides ----------
-{
+function guidePages() {
   const files = fs.existsSync(GUIDES) ? fs.readdirSync(GUIDES).filter(f => f.endsWith(".json")).sort() : [];
   if (!files.length) console.log(`note: no guides in ${path.relative(ROOT, GUIDES)}, skipping guide pages`);
   const done = [];
   for (const f of files) {
     const g = JSON.parse(fs.readFileSync(path.join(GUIDES, f), "utf8"));
+    if (!translated(g)) { console.log(`note: guide ${f} is not all in "${L}", no page in that language`); continue; }
     const slug = slugOf(g.slug || f.replace(/\.json$/, ""));
     const title = text(g.title);
     if (!slug || !title) { console.log(`note: guide ${f} has no slug or title, skipped`); continue; }
@@ -483,20 +488,32 @@ ${done.length ? `<ul class="cards">${done.map(d => `<li><a href="/collection/${d
 ${body ? paras(body) + "\n" : ""}${steps.length ? `<ol class="steps">${steps.join("")}</ol>\n` : ""}${text(s.note) ? `<p class="section-note">${esc(text(s.note))}</p>\n` : ""}</section>`;
     }).join("\n");
     const sources = (g.sources || []).filter(s => s && /^https?:\/\//.test(s.url || ""));
-    const url = `/guide/${slug}/`;
+    const url = at(`/guide/${slug}/`);
     const body = `<h1>${esc(title)}</h1>
 <p class="muted">${T.updated}: ${esc(updated)}</p>
 ${intro ? `<div class="lead">${paras(intro)}</div>\n` : ""}${sections}
-${sources.length ? `<section><h2>${T.sources}</h2>\n<ul class="sources">${sources.map(s => `<li>${ext(s.url, s.title || s.url)}</li>`).join("")}</ul></section>\n` : ""}<div class="btns"><a class="btn primary" href="/font/">${T.findFont}</a><a class="btn" href="/">${T.openApp}</a></div>`;
-    write(url, page({ url, title: `${title} | MonFont`, desc, crumbs: [["MonFont", "/"], [T.guides, "/guide/"], [title, url]], body, section: "/guide/" }), { lastmod: updated });
+${sources.length ? `<section><h2>${T.sources}</h2>\n<ul class="sources">${sources.map(s => `<li>${ext(s.url, s.title || s.url)}</li>`).join("")}</ul></section>\n` : ""}<div class="btns"><a class="btn primary" href="${at("/font/")}">${T.findFont}</a><a class="btn" href="${app()}">${T.openApp}</a></div>`;
+    write(url, page({ url, title: `${title} | MonFont`, desc, crumbs: [["MonFont", app()], [T.guides, at("/guide/")], [title, url]], body, section: "/guide/" }), { lastmod: L === "mn" && updated });
     done.push({ slug, title, desc });
   }
   done.sort((a, b) => byName(a.title, b.title));
   const body = `<h1>${T.guides}</h1>
 <p class="lead">${T.guidesLead}</p>
-${done.length ? `<ul class="cards">${done.map(d => `<li><a href="/guide/${d.slug}/"><span class="s">${esc(d.title)}</span><span class="d">${esc(d.desc)}</span></a></li>`).join("")}</ul>` : `<p>${T.soon}</p>`}`;
-  write("/guide/", page({ url: "/guide/", title: `${T.guidesTitle} | MonFont`, desc: T.guidesLead, crumbs: [["MonFont", "/"], [T.guides, "/guide/"]], body, section: "/guide/", noindex: !done.length }), { sitemap: done.length > 0 });
+${done.length ? `<ul class="cards">${done.map(d => `<li><a href="${at(`/guide/${d.slug}/`)}"><span class="s">${esc(d.title)}</span><span class="d">${esc(d.desc)}</span></a></li>`).join("")}</ul>` : `<p>${T.soon}</p>`}`;
+  write(at("/guide/"), page({ url: at("/guide/"), title: `${T.guidesTitle} | MonFont`, desc: T.guidesLead, crumbs: [["MonFont", app()], [T.guides, at("/guide/")]], body, section: "/guide/", noindex: !done.length }), { sitemap: done.length > 0 });
 }
+
+// ---------- write them all ----------
+for (const lang of ["mn", "en"]) {
+  useLang(lang);
+  LIB.forEach(fontPage);
+  if (L === "mn" && unlisted.length) console.log(`note: no complete list of similar fonts for ${unlisted.length} (${unlisted.slice(0, 5).join(", ")}${unlisted.length > 5 ? " …" : ""}): run tools/make_similar.py`);
+  fontIndex();
+  if (L === "mn") { MOGUL_ROWS.forEach(mogulPage); mogulIndex(); }
+  collectionPages();
+  guidePages();
+}
+useLang("mn");
 
 // ---------- 404, robots, sitemap ----------
 write("/404.html", page({
@@ -514,6 +531,6 @@ ${sitemap.map(u => `<url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod>
 `;
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), xml);
 
-const total = written.font + written.mogul + written.collection + written.guide + written.other;
-console.log(`pages: font ${written.font}, mogul ${written.mogul}, collection ${written.collection}, guide ${written.guide}, other ${written.other} (total ${total}, ${(bytes / 1048576).toFixed(2)} MB)`);
+const total = Object.values(written).reduce((a, b) => a + b);
+console.log(`pages: font ${written.font}, mogul ${written.mogul}, collection ${written.collection}, guide ${written.guide}, en ${written.en}, other ${written.other} (total ${total}, ${(bytes / 1048576).toFixed(2)} MB)`);
 console.log(`sitemap: ${sitemap.length} URLs, ${sitemap.filter(u => u.lastmod === DATE).length} dated ${DATE}, the others keep their date`);

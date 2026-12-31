@@ -1,6 +1,6 @@
 // Check that every site-absolute link in the built pages resolves to a file in the repo.
 //   node tools/check_links.mjs
-// Crawls index.html, 404.html and every .html under font/, mogul/, collection/, guide/; checks each href/src
+// Crawls index.html, 404.html and every .html under font/, mogul/, collection/, guide/, en/; checks each href/src
 // that starts with "/" (not "//"), plus every <loc> in sitemap.xml. "/?font=…" and other query links count
 // when their path exists. Exits non-zero on any broken link.
 import fs from "node:fs";
@@ -16,7 +16,7 @@ const walk = dir => {
     if (d.isDirectory()) walk(rel); else if (d.name.endsWith(".html")) files.push(rel);
   }
 };
-for (const d of ["font", "mogul", "collection", "guide"]) if (fs.existsSync(path.join(ROOT, d))) walk(d);
+for (const d of ["font", "mogul", "collection", "guide", "en"]) if (fs.existsSync(path.join(ROOT, d))) walk(d);
 
 const exists = new Map();
 function resolves(url) {

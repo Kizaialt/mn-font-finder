@@ -43,18 +43,20 @@ The first one also refreshes `data/library.json`, rebuilds only what changed, wr
 
 ## Static pages, guides and the starter pack
 
-Besides the app, the site has plain HTML pages so search engines can find each font: `font/<slug>/` (every free, MN and Windows font), `mogul/<slug>/` (traced Mogul fonts, information only, no downloads), `collection/<slug>/` (fonts grouped by job, from `data/collections.json`), `guide/<slug>/` (app guides, from `content/guides/*.json`), plus `sitemap.xml`, `robots.txt` and `404.html`. They are generated files: after changing the font lists in `index.html`, `mogul.json`, the collections or a guide, rebuild them all:
+Besides the app, the site has plain HTML pages so search engines can find each font: `font/<slug>/` (every free, MN and Windows font), `mogul/<slug>/` (traced Mogul fonts, information only, no downloads), `collection/<slug>/` (fonts grouped by job, from `data/collections.json`), `guide/<slug>/` (app guides, from `content/guides/*.json`), the English versions of all but the Mogul pages under `en/`, plus `sitemap.xml`, `robots.txt` and `404.html`. They are generated files: after changing the font lists in `index.html`, `mogul.json`, the collections or a guide, rebuild them all:
 
 ```bash
 node tools/export_lib.mjs    # font lists in index.html -> data/library.json
 python -X utf8 tools/make_small_previews.py   # previews of new or changed fonts, and their list in index.html
 python tools/make_downloads.py [slug ...]   # new fonts -> data/get/<slug>.json, what the download button gets
 python -X utf8 tools/make_similar.py   # new or changed fonts -> data/similar.json, «Төстэй фонтууд» on the font pages (about a minute; pip install fonttools brotli numpy pillow)
-node tools/build_pages.mjs   # -> font/ mogul/ collection/ guide/ sitemap.xml
+node tools/build_pages.mjs   # -> font/ mogul/ collection/ guide/ en/ sitemap.xml
 node tools/check_links.mjs   # every internal link and sitemap URL must resolve
 ```
 
 A page keeps its date in `sitemap.xml` until its content changes: the build compares each new page with the one from the last build (not counting `?v=` versions and the tab icon), so build on top of the committed pages and commit both together.
+
+The pages' own words are in `tools/page_text.mjs`, Mongolian and English side by side; licence sentences and categories come from the app. A guide or collection gets an English page once every text in its file has `"en"` (sample texts stay Mongolian).
 
 Slugs are the name in lower case with every run of other characters turned into `-` (Unbounded MN → `unbounded-mn`; Mogul pages drop the "Mogul " prefix). The app uses the same rule for its links: `?font=<slug>` opens a font, `?c=<slug>` opens a collection, `?t=<text>` sets the sample text.
 
