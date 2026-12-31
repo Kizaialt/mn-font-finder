@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MonFont","alternateName":"Монгол фонт","url":"https://monfont.space/","inLanguage":["mn","en"]}</script>
 <meta name="theme-color" content="#141416">
-<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/font/*","/collection/*","/guide/*","/mogul/*"]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/font/*","/collection/*","/guide/*","/mogul/*","/en/*"]},"eagerness":"moderate"}]}</script>
 <!-- previews-head -->
 <link rel="preload" href="/previews/p/5d1d2e143e.bin" as="fetch" crossorigin>
 <!-- /previews-head -->
@@ -4486,7 +4486,7 @@ function pageFor(f) {
     return r && r[1] ? { href: "/mogul/" + slugOf(r[0]) + "/", key: "mogulPage" } : null;
   }
   const e = LIB_BY_NAME.get(f.name.toLowerCase());
-  return e && (e.kind === "free" || e.kind === "mn" || e.kind === "windows") ? { href: "/font/" + slugOf(e.family) + "/", key: "fontPage" } : null;
+  return e && (e.kind === "free" || e.kind === "mn" || e.kind === "windows") ? { href: (state.lang === "en" ? "/en" : "") + "/font/" + slugOf(e.family) + "/", key: "fontPage" } : null;
 }
 
 function openDetail(f) {
@@ -4584,6 +4584,7 @@ function applyLang() {
   document.title = t("docTitle");
   $('meta[name="description"]').content = t("docDesc", ALL_COUNT);
   for (const el of $$("[data-i18n]")) el.textContent = t(el.dataset.i18n);
+  for (const a of $$(".foot-nav a:not([href^='/mogul/'])")) a.setAttribute("href", a.getAttribute("href").replace(/^(\/en)?/, state.lang === "en" ? "/en" : ""));
   for (const el of $$("[data-i18n-html]")) if (el.id !== "guide") el.innerHTML = t(el.dataset.i18nHtml, ALL_COUNT);
   if (guideDlg.open) fillGuide();
   for (const el of $$("[data-i18n-title]")) el.title = t(el.dataset.i18nTitle);
