@@ -3612,9 +3612,9 @@ function distance(q, x, max) {
 }
 
 // Words that describe fonts rather than name them. Each points at a category (S R D H M), a collection (slug),
-// a type of font (mn, windows, any) or a pattern in the names.
+// a type of font (mn, windows, any; tug: has ₮) or a pattern in the names.
 const WORDS = [
-  ["S", "sans serif|sans|grotesk|grotesque|санс сериф|санс|гротеск|хөлгүй|энгийн"],
+  ["S", "sans serif|sans|grotesk|grotesque|modern|minimal|санс сериф|санс|гротеск|хөлгүй|энгийн|орчин үеийн|минимал|минималист"],
   ["R", "serif|antiqua|roman|сериф|антиква|хөлтэй|сонгодог"],
   ["D", "display|decorative|headline|title|fancy|чимэглэлтэй|чимэглэл|чимэглэсэн|гоёмсог|гоё|гарчиг|гарчгийн|декоратив|дисплей|хөгжилтэй"],
   ["H", "handwriting|handwritten|hand|script|cursive|calligraphy|brush|гар бичмэл|гараар бичсэн|гар|бичмэл|каллиграф|бийр|уран бичлэг|тэмдэглэл|курсив"],
@@ -3623,17 +3623,22 @@ const WORDS = [
   ["captions", "caption|captions|subtitle|subtitles|video|tiktok|reels|видео|хадмал|субтитр|рийл|тикток"],
   ["posters", "poster|banner|ad|ads|advertising|постер|баннер|зарын самбар|зар|сурталчилгаа|зар сурталчилгаа|реклам"],
   ["logos", "logo|logotype|brand|branding|лого|брэнд|бренд"],
-  ["invitations", "invitation|invitations|greeting|card|wedding|birthday|урилга|мэндчилгээ|хурим|хуримын урилга|төрсөн өдөр|ил захидал"],
-  ["menus", "menu|price|price list|restaurant|меню|цэс|хоолны цэс|үнэ|үнийн жагсаалт|ресторан|кафе"],
-  ["school", "school|presentation|slides|essay|book|сургууль|илтгэл|реферат|дипломын ажил|презентаци|ном|хичээл"],
+  ["invitations", "invitation|invitations|greeting|card|wedding|birthday|new year|elegant|luxury|урилга|мэндчилгээ|хурим|хуримын урилга|төрсөн өдөр|ил захидал|шинэ жил|цагаан сар|цагаан сарын мэндчилгээ|наадам|баяр|тансаг|дэгжин"],
+  ["menus", "menu|price|price list|restaurant|cafe|coffee shop|меню|цэс|хоолны цэс|үнэ|үнийн жагсаалт|ресторан|кафе|кофе|кофе шоп"],
+  ["school", "school|presentation|slides|essay|book|сургууль|илтгэл|реферат|дипломын ажил|презентаци|ном|хичээл|document|report|албан бичиг|тайлан|бие даалт|бие даалтын ажил"],
   ["web", "web|website|app|ui|вэб|веб|сайт|апп"],
   ["avant-garde", "avant garde|weird|odd|experimental|авангард|хачин|сонин"],
   ["pixel", "retro|game|8 bit|8bit|ретро|тоглоом|8 бит"],
   [/pixel|bitmap|\bdot|matrix|8bit|8x|9x9|7x7|galmuri|tiny5|press start|bit\b|bits\b/i, "pixel|пиксел|пиксель|цэгэн"],
-  [/round|maru|comfortaa|nunito|toirog/i, "round|rounded|дугуй|бөөрөнхий|мохоо"],
+  [/round|maru|comfortaa|nunito|toirog/i, "round|rounded|cute|kids|дугуй|бөөрөнхий|мохоо|хөөрхөн|хүүхэд|хүүхдийн"],
   [/condensed|narrow|compressed|bebas|oswald|nariin/i, "condensed|narrow|нарийн|шахсан|шахмал"],
   [/black|heavy|\bbold|unbounded|dela gothic|tuul|\bbuduun|\bkhund|climate/i, "bold|heavy|thick|бүдүүн|зузаан|тод"],
   [/slab|kelly|kherlen/i, "slab|слаб"],
+  [/tektur|handjet|exo 2|science gothic|jura|xolonium/i, "futuristic|tech|sci fi|футурист|техно"],
+  [/spray|marker/i, "graffiti|граффити|маркер"],
+  [/block|brick|boxfont/i, "blocky|square|дөрвөлжин"],
+  [/old standard|zen antique|zen old|old timey/i, "vintage|хуучны|хуучин|эртний"],
+  ["tug", "₮|tugrik|төгрөг|төгрөгийн тэмдэг"],
   ["mn", "mn хувилбар|монгол хувилбар|mongolian edition|mongolian editions|mn edition|mn editions"],
   ["windows", "windows|windows тэй ирдэг|microsoft|майкрософт|виндовс"],
   ["any", "free|mongolian|cyrillic|үнэгүй|монгол|монгол фонт|кирилл|крилл|кирил"],
@@ -3689,7 +3694,7 @@ function rate(x, Q) {
   let p = q ? place(x.name, q) : -1;
   why = null;
   if (p >= 0) return p;
-  if (q.length < 2) return 99;   // one letter: names only
+  if (q.length < 2 && q !== "₮") return 99;   // one letter: names only
   best = 99;
   if (Q.cyr) {
     if (sound.length > 1 && (p = place(x.sound, sound)) >= 0 && (p < 3 || sound.length > 3)) take(p + .3, null);
@@ -3706,6 +3711,7 @@ function rate(x, Q) {
   const M = Q.means, w = Q.cyr ? (M.exact ? 1.2 : 3.4) : 7;   // a Mongolian describing word beats names that only sound like it
   if (M.to.length) {
     if (M.to.includes(x.e.cat)) take(w, "cat");
+    if (x.e.tug && M.to.includes("tug")) take(w + .3, null);
     if (M.to.includes(x.e.kind) || (x.e.kind !== "windows" && M.to.includes("any"))) take(w + .3, null);
     for (const re of M.shapes) if (re.test(x.e.family) || (x.e.basedOn && re.test(x.e.basedOn))) take(w + .1, null);
   }
