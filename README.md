@@ -9,7 +9,8 @@ A free tool that finds which fonts on your computer really contain the Mongolian
 - **My fonts:** scans installed fonts (Chrome / Edge on a computer, via the Local Font Access API). Sorts them by Mongolian support (ready / partial / no Cyrillic), checks every style (so a family that breaks only in, say, Narrow is flagged), and labels each font's license from what the file says: open license, comes with Windows, license required, personal/demo, or unknown.
 - **Check font files:** drop `.ttf`, `.otf` or `.ttc` files to check them before installing. Works in any modern browser.
 - **Font library:** fonts verified to contain every Mongolian letter:
-  - **Free:** open-license fonts from Google Fonts plus DejaVu and Liberation, each with its license and official download link.
+  - **Free:** open-license fonts from Google Fonts, GitHub, Font Library and their makers' own sites, each with its license, source and download. The one font that is free for personal use only is marked as such.
+  - **MN editions:** open-license fonts that lacked Ө ө Ү ү ₮, with those letters added by MonFont ([mn-font-editions](https://github.com/Kizaialt/mn-font-editions)).
   - **Comes with Windows:** Windows fonts that pass the check, usable in ads, logos and print under Microsoft's font terms.
   - **Paid:** places to buy fonts with Mongolian support, plus a way for designers to suggest their fonts.
   - Click any library font for the same detail view as installed fonts: every style, variable-axis sliders, the Mongolian alphabet and its license (designer, license text link, source).
@@ -27,7 +28,7 @@ python tools/update_gallery.py
 
 The script checks every Google Font with an extended-Cyrillic subset against the full Mongolian alphabet, looks up each family's license in the google/fonts repository, and rewrites the list in `index.html`. The non-Google free fonts, the Windows list and the paid sources are maintained by hand in `index.html` (`EXTRA_FREE`, `WINDOWS_LIB`, `PAID_LIB`). Card previews for `EXTRA_FREE` come from `previews/`; rebuild them with `python tools/make_extra_previews.py` after adding a font there.
 
-Cards never wait for a font file of their own. `tools/make_small_previews.py` cuts every font down to the letters of the default sentence and packs ~50 fonts into one file (`previews/p/<hash>.bin`, 18 files, 1.9 MB for the whole library). The first 16 cards' fonts are written into `index.html` itself; the packs follow in the background right after the first paint. For a visitor's own text and the details view there is one ~12 KB file per font with the whole Mongolian alphabet, Latin, digits and everyday signs (`previews/m/<slug>.woff2`, or the full preview when it is hardly bigger), fetched ahead for the cards on screen. Rare letters and other weights come from the full preview or Google Fonts. With data saver on, or on a 2G line, nothing is fetched ahead.
+Cards never wait for a font file of their own. `tools/make_small_previews.py` cuts every font down to the letters of the default sentence and packs ~50 fonts into one file (`previews/p/<hash>.bin`, 22 files, 2.2 MB for the whole library). The first 16 cards' fonts are written into `index.html` itself; the packs follow in the background right after the first paint. For a visitor's own text and the details view there is one ~12 KB file per font with the whole Mongolian alphabet, Latin, digits and everyday signs (`previews/m/<slug>.woff2`, or the full preview when it is hardly bigger), fetched ahead for the cards on screen. Rare letters and other weights come from the full preview or Google Fonts. With data saver on, or on a 2G line, nothing is fetched ahead.
 
 After any change to the font lists, `previews/`, the default sentence or a collection's sample text, run
 
