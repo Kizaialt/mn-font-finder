@@ -275,7 +275,7 @@ function fontPage(e) {
   const chips = [`<li>${esc(catWord(e.cat))}</li>`];
   if (e.designers) chips.push(`<li>${esc(e.kind === "mn" ? `${e.designers} · ${S.mnAdditions}` : e.designers)}</li>`);
   chips.push(`<li class="ok">Ө ө Ү ү ✓</li>`);
-  if (e.tug) chips.push(`<li>₮ байгаа</li>`);
+  if (e.tug) chips.push(`<li>₮ тэмдэгтэй</li>`);
   if (e.lic === S.personal) chips.push(`<li>${esc(S.licPersonal)}</li>`);
   if (e.axes.length) chips.push(`<li>Variable</li>`);
   if (e.kind === "mn") chips.push(`<li>MN хувилбар</li>`, `<li>${esc(e.basedOn)} фонт дээр суурилсан</li>`);
