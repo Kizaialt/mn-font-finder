@@ -54,6 +54,8 @@ node tools/build_pages.mjs   # -> font/ mogul/ collection/ guide/ sitemap.xml
 node tools/check_links.mjs   # every internal link and sitemap URL must resolve
 ```
 
+A page keeps its date in `sitemap.xml` until its content changes: the build compares each new page with the one from the last build (not counting `?v=` versions and the tab icon), so build on top of the committed pages and commit both together.
+
 Slugs are the name in lower case with every run of other characters turned into `-` (Unbounded MN → `unbounded-mn`; Mogul pages drop the "Mogul " prefix). The app uses the same rule for its links: `?font=<slug>` opens a font, `?c=<slug>` opens a collection, `?t=<text>` sets the sample text.
 
 The «Багцаар татах» dialog reads `data/bundles.json`, and below the ZIPs it lists the free fonts that are in none of them, as links to their sources. That list needs no file of its own: it is every free and MN font without an entry in `data/sizes.json`. Both files come from `tools/make_bundles.mjs`; after adding fonts run its `sizes`, `zips` and `upload` steps (described at the top of the script).

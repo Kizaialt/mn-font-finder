@@ -2,7 +2,7 @@
 //   node tools/build_pages.mjs [--date YYYY-MM-DD] [--collections FILE] [--pairings FILE] [--guides DIR]
 // Reads data/library.json (tools/export_lib.mjs), mogul.json, and when present data/collections.json and
 // content/guides/*.json. Deletes and rewrites only what it owns: font/, mogul/, collection/, guide/,
-// sitemap.xml, robots.txt, 404.html. Output is deterministic: the only date is --date (default today).
+// sitemap.xml, robots.txt, 404.html. The only date is --date (default today), for pages that are new or changed since the last build.
 import fs from "node:fs";
 import crypto from "node:crypto";
 import path from "node:path";
@@ -105,11 +105,20 @@ ${script ? SCRIPT + "\n" : ""}${section === "/font/" && script ? `<script src="/
 
 // ---------- output ----------
 const OWNED_DIRS = ["font", "mogul", "collection", "guide"];
+// A page keeps its date in the sitemap until its content changes. What counts is the page as it lies here from the last build,
+// without the versions of the files it loads (?v=) and its tab icon: those change every page and nothing a reader sees.
+const SITEMAP = path.join(ROOT, "sitemap.xml"), lastMap = fs.existsSync(SITEMAP) ? fs.readFileSync(SITEMAP, "utf8") : "";
+const lastDates = new Map([...lastMap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map(m => [m[1], m[2]]));
+const content = html => crypto.createHash("sha256").update(html.replace(/\r/g, "").replace(/<link rel="icon"[^>]*>/g, "").replace(/\?v=[\w-]+/g, "")).digest("hex").slice(0, 12);
+const before = new Map();      // address -> the content of the last build
+for (const d of OWNED_DIRS) if (fs.existsSync(path.join(ROOT, d))) for (const f of fs.readdirSync(path.join(ROOT, d), { recursive: true }))
+  if (path.basename(f) === "index.html") before.set("/" + path.join(d, path.dirname(f), "/").split(path.sep).join("/"), content(fs.readFileSync(path.join(ROOT, d, f), "utf8")));
 for (const d of OWNED_DIRS) fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
 const written = { font: 0, mogul: 0, collection: 0, guide: 0, other: 0 };
 let bytes = 0;
-const sitemap = [{ loc: SITE + "/", lastmod: DATE }];
-function write(url, html, { sitemap: inMap = true, lastmod = DATE } = {}) {
+const HOME = content(fs.readFileSync(path.join(ROOT, "index.html"), "utf8"));      // the app itself is not built here: the sitemap notes which version its date belongs to
+const sitemap = [{ loc: SITE + "/", lastmod: lastMap.includes(`<!-- index.html ${HOME} -->`) && lastDates.get(SITE + "/") || DATE }];
+function write(url, html, { sitemap: inMap = true, lastmod } = {}) {
   const rel = url.endsWith("/") ? url + "index.html" : url;
   const file = path.join(ROOT, ...rel.split("/").filter(Boolean));
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -117,7 +126,7 @@ function write(url, html, { sitemap: inMap = true, lastmod = DATE } = {}) {
   bytes += Buffer.byteLength(html);
   const top = rel.split("/")[1];
   written[top in written ? top : "other"]++;
-  if (inMap) sitemap.push({ loc: SITE + url, lastmod });
+  if (inMap) sitemap.push({ loc: SITE + url, lastmod: lastmod || before.get(url) === content(html) && lastDates.get(SITE + url) || DATE });
 }
 
 // ---------- library ----------
@@ -493,6 +502,7 @@ write("/404.html", page({
 }), { sitemap: false });
 fs.writeFileSync(path.join(ROOT, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://monfont.space/sitemap.xml\n");
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!-- index.html ${HOME} -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap.map(u => `<url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}
 </urlset>
@@ -501,4 +511,4 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"), xml);
 
 const total = written.font + written.mogul + written.collection + written.guide + written.other;
 console.log(`pages: font ${written.font}, mogul ${written.mogul}, collection ${written.collection}, guide ${written.guide}, other ${written.other} (total ${total}, ${(bytes / 1048576).toFixed(2)} MB)`);
-console.log(`sitemap: ${sitemap.length} URLs, lastmod ${DATE}`);
+console.log(`sitemap: ${sitemap.length} URLs, ${sitemap.filter(u => u.lastmod === DATE).length} dated ${DATE}, the others keep their date`);
