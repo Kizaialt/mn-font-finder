@@ -400,7 +400,7 @@ ${alt ? `<section><h2>${esc(S.mfAlt)}</h2>
   const groups = new Map();
   for (const r of sorted) { const l = letter(r); if (!groups.has(l)) groups.set(l, []); groups.get(l).push(r); }
   const keys = [...groups.keys()].sort((a, b) => (a === "0–9") - (b === "0–9") || a.localeCompare(b));
-  const anchor = l => l === "0–9" ? "n" : l.toLowerCase();
+  const anchor = l => l === "0–9" ? "num" : l.toLowerCase();
   const intro = S.libMogulNote.split(/(?<=\.)\s+/).slice(0, 2).join(" ");
   const desc = `Mogul багцад ${MOGUL.rows.length} фонт бий. Үүнээс ${MOGUL_ROWS.length} фонтын жинхэнэ нэр, эх фонтын лицензийг энд харуулна.`;
   const body = `<h1>Mogul фонтууд</h1>
