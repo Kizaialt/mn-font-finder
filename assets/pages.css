@@ -41,6 +41,10 @@ a:hover { color: var(--ink-2); }
 .site nav { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: auto; font-size: 14px; font-weight: 600; }
 .site nav a { color: var(--ink-2); text-decoration: none; }
 .site nav a:hover, .site nav a[aria-current] { color: var(--ink); }
+.lang { display: inline-flex; gap: 2px; margin: 0; padding: 2px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.lang > * { min-width: 38px; padding: 0 10px; border-radius: 999px; line-height: 28px; text-align: center; text-decoration: none; color: var(--ink-3); }
+.lang [aria-current] { background: var(--accent); color: var(--accent-ink); }
+@media (max-width: 639px) { .lang { margin-left: auto; } .site nav { order: 1; width: 100%; } }
 
 /* Breadcrumbs */
 .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 18px 0 6px; padding: 0; font-size: 13px; color: var(--ink-3); }
