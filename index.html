@@ -2879,6 +2879,7 @@ function fillBadges(box, f, noLic) {
   else if (f.status === "none") badge(box, t("noCyr"), "bad");
   else badge(box, t("unreadable"));
   if (f.badStyles && f.badStyles.length) badge(box, t("badStyles", f.badStyles.length, f.faces.length), "warn", t("badStylesT", f.badStyles.join(", ")));
+  if (f.source === "lib" && f.licInfo?.kind === "personal") badge(box, t("licPersonal"), "bad", t("licPersonalT"));   // next to the download button, not only in the closed licence section
   if (f.tugrik) fact(box, "₮", t("tugT"));
   const ax = (f.axes || []).filter(a => !a.hidden);
   if (ax.length) fact(box, "Variable · " + ax.map(a => a.tag).join(" "), t("varT"));
@@ -2889,6 +2890,7 @@ function fillBadges(box, f, noLic) {
 function fillLibBadges(box, e) {
   box.replaceChildren();
   if (e.kind === "paid") { badge(box, t("notVerified"), "warn"); return; }
+  if (e.lic === PERSONAL) badge(box, t("licPersonal"), "bad", t("licPersonalT"));
   if (e.tug) fact(box, "₮", t("tugT"));
   if (e.axes.length) fact(box, "Variable · " + e.axes.map(a => a.tag).join(" "), t("varT"));
   if (state.installed.has(e.family.toLowerCase())) badge(box, t("installed"), "have", t("installedT"));
