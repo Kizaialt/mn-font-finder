@@ -2225,7 +2225,7 @@ const I18N = {
     libAllStatus: n => `Монгол үсэг бүрэн ${n} фонт. Бүгд үнэгүй, бараг бүгдийг нь зар сурталчилгаанд ч ашиглаж болно.`,
     libAllShort: n => `${n} фонт, бүгд үнэгүй`,
     foundCount: n => `${n} фонт олдлоо`, foundMore: n => `Шүүлтүүргүй бол ${n}`,
-    whyBase: b => [b, " дээр суурилсан"], whyColl: c => ["«" + c + "»", " цуглуулгад бий"], whyAlt: n => [n, " фонтыг орлоно"],
+    whyBase: b => [b, " дээр суурилсан"], whyColl: c => ["«" + c + "»", " цуглуулгад бий"], whyAlt: n => [n, " фонтыг орлоно"], whyItalic: w => [w, " хувилбартай"], italicWord: "Налуу",
     nothing: q => `«${q}» гэсэн фонт олдсонгүй`, nothingHint: "Нэрийг нь англиар ч, кириллээр ч бичиж болно. Эсвэл эндээс сонгоод үзээрэй:",
     nothingHere: n => `Сонгосон шүүлтүүрт таарахгүй байна. Шүүлтүүргүй бол ${n} фонт бий.`, clearFilters: "Шүүлтүүрийг арилгах",
     tryWords: ["Гар бичмэл", "Лого", "Урилга", "Пиксел", "Serif"],
@@ -2384,7 +2384,7 @@ const I18N = {
     libAllStatus: n => `${n} fonts with every Mongolian letter. All free, nearly all also for ads.`,
     libAllShort: n => `${n} fonts, all free`,
     foundCount: n => `${n} font${n === 1 ? "" : "s"} found`, foundMore: n => `${n} without filters`,
-    whyBase: b => ["Based on ", b], whyColl: c => ["In the collection ", "“" + c + "”"], whyAlt: n => ["Can replace ", n],
+    whyBase: b => ["Based on ", b], whyColl: c => ["In the collection ", "“" + c + "”"], whyAlt: n => ["Can replace ", n], whyItalic: w => ["Has an ", w], italicWord: "italic",
     nothing: q => `No fonts found for “${q}”`, nothingHint: "Latin or Cyrillic spelling both work. Or try one of these:",
     nothingHere: n => `Nothing fits the chosen filters. Without them there ${n === 1 ? "is 1 font" : "are " + n + " fonts"}.`, clearFilters: "Clear filters",
     tryWords: ["Handwriting", "Logo", "Invitation", "Pixel", "Serif"],
@@ -3383,8 +3383,8 @@ function dressLibCard(el, e) {
   if (why && why.k === "maker") {
     const rest = makersOf(e).filter(x => x !== why.n).join(", ");
     line.replaceChildren(mark(why.n), rest && ", " + rest);
-  } else if (why && (why.k === "base" || why.k === "coll" || why.k === "alt")) {
-    const key = { base: "whyBase", coll: "whyColl", alt: "whyAlt" }[why.k];
+  } else if (why && (why.k === "base" || why.k === "coll" || why.k === "alt" || why.k === "italic")) {
+    const key = { base: "whyBase", coll: "whyColl", alt: "whyAlt", italic: "whyItalic" }[why.k];
     line.replaceChildren(...t(key, why.n).map(x => x.includes(why.n) ? mark(x) : x));
   } else line.textContent = e.kind === "mn" ? t("whyBase", e.basedOn).join("") : e.kind === "windows" ? "Microsoft · " + t("libWin") : e.designers || "";
   line.title = line.textContent;
@@ -3474,7 +3474,15 @@ let SIZES = null, sizesAsked = false;
 function loadSizes() {
   if (sizesAsked) return;
   sizesAsked = true;
-  fetch("data/sizes.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => { SIZES = d; showCollGet(); showPick(); showOutside(); }).catch(() => { sizesAsked = false; });
+  fetch("data/sizes.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    SIZES = d; showCollGet(); showPick(); showOutside();
+    if (state.q && question(state.q).means.to.concat(...(question(state.q).parts || []).map(p => p.means.to)).includes("italic")) { FIND.last = null; render(); }   // «налуу» was typed before this file was here
+  }).catch(() => { sizesAsked = false; });
+}
+// Has an italic with the Mongolian letters (checked by tools/make_bundles.mjs), or can be slanted with a slider
+function hasItalic(e) {
+  if (!SIZES) loadSizes();
+  return !!(SIZES && SIZES[slugOf(e.family)]?.[3]) || e.axes.some(a => a.tag === "slnt" || a.tag === "ital");
 }
 const mb = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n < 10 * 1048576 ? (n / 1048576).toFixed(1) : Math.round(n / 1048576)) + " MB";
 function sizeOf(slugs, k) {
@@ -3613,7 +3621,7 @@ function distance(q, x, max) {
 }
 
 // Words that describe fonts rather than name them. Each points at a category (S R D H M), a collection (slug),
-// a type of font (mn, windows, any; tug: has ₮) or a pattern in the names.
+// a type of font (mn, windows, any; tug: has ₮; italic: has an italic) or a pattern in the names.
 const WORDS = [
   ["S", "sans serif|sans|grotesk|grotesque|modern|minimal|санс сериф|санс|гротеск|хөлгүй|энгийн|орчин үеийн|минимал|минималист"],
   ["R", "serif|antiqua|roman|сериф|антиква|хөлтэй|сонгодог"],
@@ -3640,10 +3648,16 @@ const WORDS = [
   [/block|brick|boxfont/i, "blocky|square|дөрвөлжин"],
   [/old standard|zen antique|zen old|old timey/i, "vintage|хуучны|хуучин|эртний"],
   ["tug", "₮|tugrik|төгрөг|төгрөгийн тэмдэг"],
+  ["italic", "italic|italics|oblique|slanted|налуу"],
   ["mn", "mn хувилбар|монгол хувилбар|mongolian edition|mongolian editions|mn edition|mn editions"],
   ["windows", "windows|windows тэй ирдэг|microsoft|майкрософт|виндовс"],
   ["any", "free|mongolian|cyrillic|үнэгүй|монгол|монгол фонт|кирилл|крилл|кирил"],
 ].map(([to, words]) => ({ to, words: words.split("|").map(w => plain(w).replace(/ /g, "")) }));
+// Do these words make one describing phrase, «орчин үеийн» or «цагаан сарын»? «орчин үеийн лого» does not: the last word has to be part of it.
+const isPhrase = words => {
+  const q = words.join(""), rest = q.length - words[words.length - 1].length;
+  return WORDS.some(w => w.words.some(x => x === q || (IS_CYR.test(q) && x.length > 3 && x.length > rest && q.startsWith(x) && q.length - x.length < 5)));
+};
 const FILLER = new Set(["font", "fonts", "фонт", "фонтууд", "фонтын", "үсэг", "шрифт"]);
 
 const FIND = { list: [], rows: 0, why: new Map(), last: null, out: null };
@@ -3676,12 +3690,12 @@ function buildIndex(ms = 1e9) {
 }
 function indexLater() { spare(() => { if (!buildIndex(6)) indexLater(); }); }
 // Which describing words does q mean? An exact word wins over words that only begin like it.
-function meaning(q) {
+function meaning(q, whole = true) {   // whole: q is one word or one phrase, so it may have an ending
   const cyr = IS_CYR.test(q), hit = [];
   for (const w of WORDS) if (w.words.includes(q)) hit.push(w.to);
   const exact = hit.length > 0;
   if (!exact && q.length > 2) for (const w of WORDS)
-    if (w.words.some(x => x.startsWith(q) || (cyr && x.length > 3 && q.startsWith(x) && q.length - x.length < 5))) hit.push(w.to);   // «урилганд», «логонд»
+    if (w.words.some(x => x.startsWith(q) || (whole && cyr && x.length > 3 && q.startsWith(x) && q.length - x.length < 5))) hit.push(w.to);   // «урилганд», «логонд»
   const colls = new Map();
   if (COLL.list) for (const c of COLL.list)
     if (hit.includes(c.slug) || (q.length > 3 && [c.name.mn, c.name.en].some(n => n && place(spell(n), q) >= 0 && place(spell(n), q) < 3))) for (const n of c.fonts) if (!colls.has(n)) colls.set(n, c);
@@ -3713,6 +3727,7 @@ function rate(x, Q) {
   if (M.to.length) {
     if (M.to.includes(x.e.cat)) take(w, "cat");
     if (x.e.tug && M.to.includes("tug")) take(w + .3, null);
+    if (M.to.includes("italic") && hasItalic(x.e)) take(w + .3, "italic", t("italicWord"));
     if (M.to.includes(x.e.kind) || (x.e.kind !== "windows" && M.to.includes("any"))) take(w + .3, null);
     for (const re of M.shapes) if (re.test(x.e.family) || (x.e.basedOn && re.test(x.e.basedOn))) take(w + .1, null);
   }
@@ -3726,13 +3741,18 @@ const swapKeys = s => [...s].map(ch => { const i = MN_KEYS.indexOf(ch), j = EN_K
 
 function question(raw) {
   const words = plain(raw).split(" "), kept = words.length > 1 ? words.filter(w => !FILLER.has(w)) : words, text = (kept.length ? kept : words).join(" ");
-  const make = t => {
+  const make = (t, whole) => {
     const q = t.replace(/ /g, ""), cyr = IS_CYR.test(q), alt = q.replace(/^(mogul|могул)/, "");
     const sound = t.split(" ").map(soundWord).join("");
-    return { q, cyr, sound, alt, altSound: sound.replace(/^mogul/, ""), isMogul: alt !== q, means: meaning(q), keys: "" };
+    return { q, cyr, sound, alt, altSound: sound.replace(/^mogul/, ""), isMogul: alt !== q, means: meaning(q, whole), keys: "" };
   };
-  const Q = make(text), parts = text.split(" ");
-  Q.parts = parts.length > 1 ? parts.map(make) : null;
+  const parts = [], all = text.split(" ");
+  for (let i = 0, n; i < all.length; i += n) {   // the longest phrase first, then single words
+    for (n = all.length - i; n > 1 && !isPhrase(all.slice(i, i + n)); n--);
+    parts.push(all.slice(i, i + n).join(" "));
+  }
+  const Q = make(text, parts.length === 1);
+  Q.parts = parts.length > 1 ? parts.map(p => make(p, true)) : null;
   if (Q.cyr) Q.keys = plain(swapKeys(raw.toLowerCase())).replace(/ /g, "");
   return Q;
 }
@@ -3755,6 +3775,7 @@ function search(raw) {
     }
   };
   if (Q.q) pass();
+  if (!hits.length && Q.parts) { Q.means = meaning(Q.q); pass(); }   // no font is all of it («гар бичмэл лого»): then what the phrase begins with
   if (Q.q && !hits.length && !Q.cyr) {   // Mongolian typed on the English layout
     const other = question(swapKeys(raw.toLowerCase()));
     if (other.cyr) { const mine = Q; Q = other; Q.keys = ""; pass(); if (!hits.length) Q = mine; }

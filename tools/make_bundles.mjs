@@ -1,7 +1,8 @@
 /* The ready-made category bundles, and the sizes the site shows before a download. After adding fonts
    (tools/make_downloads.py), run all three; each does only what is new:
 
-     node tools/make_bundles.mjs sizes             data/sizes.json: {slug: [Regular and Bold, every style, files id]} in bytes
+     node tools/make_bundles.mjs sizes             data/sizes.json: {slug: [Regular and Bold, every style, files id]} in bytes,
+                                                   and a 1 behind them when the font has an italic with Ө ө Ү ү (0: its italic lacks them)
      node tools/make_bundles.mjs zips <folder>     <folder>/MonFont-*.zip and data/bundles.json (font files are kept in <folder>/cache)
      node tools/make_bundles.mjs upload <folder>   puts the ZIPs that changed on the GitHub release; then push the site
 
@@ -81,8 +82,13 @@ async function sizes() {
     if (old[e.slug]?.[2] === e.id) out[e.slug] = old[e.slug];
     else if (e.get.f.every(f => size.has(f[1]))) out[e.slug] = [sum(basics(e.get.f)), sum(e.get.f), e.id];
   }
+  // Search finds fonts with an italic; the plainest italic file is opened to see that it has the letters
+  const italic = f => /italic|oblique/i.test(f[0].split("/").pop()), plainest = (a, b) => /\[|VF|variable/i.test(a[0]) - /\[|VF|variable/i.test(b[0]) || a[0].length - b[0].length;
+  await pool(all.filter(e => out[e.slug] && out[e.slug][3] === undefined && e.get.f.some(italic)), 16, async e => {
+    try { out[e.slug][3] = +hasLetters(await ask(e.get.f.filter(italic).sort(plainest)[0][1], async r => Buffer.from(await r.arrayBuffer()))); } catch (err) { bad.push(err.message); }
+  });
   fs.writeFileSync(file, JSON.stringify(out) + "\n");
-  console.log(`${fresh.length} new or changed fonts, ${urls.length} files; ${Object.keys(out).length} of ${all.length} fonts have a size`);
+  console.log(`${fresh.length} new or changed fonts, ${urls.length} files; ${Object.keys(out).length} of ${all.length} fonts have a size, ${Object.values(out).filter(x => x[3]).length} an italic`);
   if (bad.length) console.log("GONE:", bad.join("\n"));
 }
 
