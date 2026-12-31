@@ -49,6 +49,7 @@ Besides the app, the site has plain HTML pages so search engines can find each f
 node tools/export_lib.mjs    # font lists in index.html -> data/library.json
 python -X utf8 tools/make_small_previews.py   # previews of new or changed fonts, and their list in index.html
 python tools/make_downloads.py [slug ...]   # new fonts -> data/get/<slug>.json, what the download button gets
+python -X utf8 tools/make_similar.py   # new or changed fonts -> data/similar.json, «Төстэй фонтууд» on the font pages (about a minute; pip install fonttools brotli numpy pillow)
 node tools/build_pages.mjs   # -> font/ mogul/ collection/ guide/ sitemap.xml
 node tools/check_links.mjs   # every internal link and sitemap URL must resolve
 ```

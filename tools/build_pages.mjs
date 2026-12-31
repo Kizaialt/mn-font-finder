@@ -227,14 +227,15 @@ const fontCard = (e, sampleText, extra = "", live = false) => {
 const kindOrder = { free: 0, mn: 1, windows: 2 };
 
 // ---------- font pages ----------
+// The six that look most like it, closest first (tools/make_similar.py). A font that is not in the list yet gets others of its category.
+const SIMILAR = readJson(path.join(ROOT, "data/similar.json"), "similar fonts") || {}, unlisted = [];
 function similarFonts(e) {
-  // 6 others of the same category: same kind first, then the rest, each walked from just after this font (deterministic)
-  const same = LIB.filter(x => x.cat === e.cat && x !== e);
-  const rot = arr => { const s = arr.slice().sort((a, b) => byName(a.family, b.family)); const i = s.findIndex(x => byName(x.family, e.family) > 0); return i < 0 ? s : [...s.slice(i), ...s.slice(0, i)]; };
-  const pick = [...rot(same.filter(x => x.kind === e.kind)), ...rot(same.filter(x => x.kind !== e.kind))];
-  // a preview we can show beats a local-only one
-  const shown = pick.filter(x => !fontStack(x).local), local = pick.filter(x => fontStack(x).local);
-  return [...shown, ...local].slice(0, 6);
+  const near = (SIMILAR[e.slug] || []).map(s => pages.get(s)?.e).filter(Boolean);
+  if (near.length >= 6) return near.slice(0, 6);
+  unlisted.push(e.family);
+  const same = LIB.filter(x => x.cat === e.cat && x !== e && !near.includes(x) && x.lic !== S.personal).sort((a, b) => byName(a.family, b.family)), i = same.findIndex(x => byName(x.family, e.family) > 0);
+  const next = i < 0 ? same : [...same.slice(i), ...same.slice(0, i)];
+  return [...near, ...next.filter(smallUrl), ...next.filter(x => !smallUrl(x))].slice(0, 6);   // a preview we can show beats a local-only one
 }
 
 // an address written so that simple address collectors do not find it
@@ -324,6 +325,7 @@ ${mogulSec}<section><h2>Төстэй фонтууд</h2>
   write(fontUrl(e), page({ url: fontUrl(e), title, desc, crumbs, head, body, section: "/font/", script: true }));
 }
 for (const e of LIB) fontPage(e);
+if (unlisted.length) console.log(`note: no complete list of similar fonts for ${unlisted.length} (${unlisted.slice(0, 5).join(", ")}${unlisted.length > 5 ? " …" : ""}): run tools/make_similar.py`);
 
 // font index
 {
