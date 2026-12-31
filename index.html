@@ -431,6 +431,12 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 .packs strong { font-size: 15px; }
 .packs span { color: var(--ink-3); font-size: 13px; }
 .packs .size { min-width: 58px; text-align: right; font-variant-numeric: tabular-nums; }
+#packOut { margin: 0; }
+#packOut .dl-note { margin: 6px 0 0; }
+#packOut h3 { margin: 14px 0 2px; font-size: 13px; color: var(--ink-3); }
+#packOut ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); column-gap: 16px; }
+#packOut li a { display: block; padding: 7px 0; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+#packOut li a:hover { text-decoration-color: currentColor; }
 
 @media (max-width: 920px) {
   .nav { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
@@ -715,6 +721,10 @@ var VIEW = { w: innerWidth, h: innerHeight }; if (matchMedia("(pointer: coarse)"
     <p class="pack-tip" data-i18n="packTip"></p>
     <ul id="packs" class="packs"></ul>
     <p class="dl-note" id="packNote"></p>
+    <details id="packOut" class="lic-box" hidden>
+      <summary id="packOutSum"></summary>
+      <div><p class="dl-note" data-i18n="packOutTip"></p><div id="packOutList"></div></div>
+    </details>
   </div>
 </dialog>
 
@@ -2223,6 +2233,7 @@ const I18N = {
     packTip: "Хэрэгтэй фонтоо ★ дараад татахыг зөвлөе. Олон зуун фонт суулгавал Word, Photoshop удааширна.",
     packAll: "Бүх фонт", packN: n => `${n} фонт`, packFail: "Багцын жагсаалт ачаалсангүй. Дахин оролдоно уу.",
     packNote: n => `Фонт бүрийн энгийн, тод хувилбар лицензтэйгээ, бүгд зар сурталчилгаанд үнэгүй.${n ? ` ${n} фонтыг зөвхөн эх сурвалжаас нь татна, холбоос нь ZIP дотор бий.` : ""}`,
+    packOut: n => `${n} фонтыг зөвхөн эх сурвалжаас нь татна`, packOutTip: "Нэр дээр нь дарвал эх сурвалж нь шинэ цонхонд нээгдэнэ. Эдгээр нь ZIP дотор ороогүй.",
     pickAria: "Сонгосон фонтууд", pickN: n => `${n} фонт`, pickSee: "Харах", pickHide: "Нуух", pickBasic: "энгийн, тод",
     clearList: "Цэвэрлэх", undoClear: "Буцаах",
     fontPage: "Фонтын хуудас →", mogulPage: "Дэлгэрэнгүй →",
@@ -2381,6 +2392,7 @@ const I18N = {
     packTip: "Better: ★ the fonts you like and download just those. Installing hundreds slows down Word and Photoshop.",
     packAll: "All fonts", packN: n => `${n} fonts`, packFail: "The bundles didn't load. Please try again.",
     packNote: n => `Regular and Bold of each font with its license, all free to use in ads.${n ? ` ${n} fonts download only from their makers; the ZIP has the links.` : ""}`,
+    packOut: n => `${n} fonts download only from their makers`, packOutTip: "Click a name to open its source in a new tab. These are not in the ZIP files.",
     pickAria: "Selected fonts", pickN: n => `${n} font${n === 1 ? "" : "s"}`, pickSee: "View", pickHide: "Hide", pickBasic: "Regular and Bold",
     clearList: "Clear list", undoClear: "Undo",
     fontPage: "Font page →", mogulPage: "More about this font →",
@@ -3457,7 +3469,7 @@ let SIZES = null, sizesAsked = false;
 function loadSizes() {
   if (sizesAsked) return;
   sizesAsked = true;
-  fetch("data/sizes.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => { SIZES = d; showCollGet(); showPick(); }).catch(() => { sizesAsked = false; });
+  fetch("data/sizes.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => { SIZES = d; showCollGet(); showPick(); showOutside(); }).catch(() => { sizesAsked = false; });
 }
 const mb = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n < 10 * 1048576 ? (n / 1048576).toFixed(1) : Math.round(n / 1048576)) + " MB";
 function sizeOf(slugs, k) {
@@ -3484,6 +3496,25 @@ function showPick() {
   if (!all.hasAttribute("aria-busy")) setText(all, t("getAll") + (text ? " · " + text : ""));
 }
 let PACKS = null;
+// The fonts no bundle has: free to use, but without files of their own in data/sizes.json. Links to where they come from, by category
+function showOutside() {
+  if (!PACKS || !SIZES) { loadSizes(); return; }   // comes back here when the sizes are in; until then the note names the number
+  const out = LIB.filter(e => (e.kind === "free" || e.kind === "mn") && e.lic !== "Personal use only" && e.url && !SIZES[slugOf(e.family)]).sort((a, b) => a.family.localeCompare(b.family, "en"));
+  $("#packOut").hidden = !out.length;
+  $("#packNote").textContent = t("packNote", 0);
+  $("#packOutSum").textContent = t("packOut", out.length);
+  $("#packOutList").replaceChildren(...["S", "D", "R", "H", "M"].filter(k => out.some(e => e.cat === k)).flatMap(k => {
+    const h = document.createElement("h3"), ul = document.createElement("ul");
+    h.textContent = t(CAT_KEY[k]);
+    ul.append(...out.filter(e => e.cat === k).map(e => {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = e.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = e.family; a.title = new URL(e.url).hostname.replace(/^www\./, "");
+      li.append(a);
+      return li;
+    }));
+    return [h, ul];
+  }));
+}
 async function openPacks() {
   const box = $("#packs"), note = $("#packNote");
   $("#packDlg").showModal();
@@ -3491,6 +3522,7 @@ async function openPacks() {
   try {
     PACKS = PACKS || await fetch("data/bundles.json").then(r => r.ok ? r.json() : Promise.reject());
     note.textContent = t("packNote", PACKS.all.left);
+    showOutside();
     box.replaceChildren(...["S", "D", "R", "H", "M", "all"].map(k => {
       const p = PACKS[k], li = document.createElement("li"), name = document.createElement("div"), size = document.createElement("span"), a = document.createElement("a");
       const h = document.createElement("strong"), n = document.createElement("span"), title = k === "all" ? t("packAll") : t(CAT_KEY[k]);
