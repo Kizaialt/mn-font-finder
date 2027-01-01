@@ -3043,8 +3043,9 @@ function altButton(name) {
 function openAlt(name) {
   const e = LIB_BY_NAME.get(name.toLowerCase());
   if (!e) return;
-  if ($("#detail").open) $("#detail").close();
-  openLibDetail(e);
+  const swap = $("#detail").open;
+  if (swap) $("#detail").close();
+  openLibDetail(e, swap ? "swap" : "step");
 }
 function mogulLicBadge(box, r) {
   if (r[1]) badge(box, t("mLic")[r[4]], r[4] === "fc" || r[4] === "o" ? "lic-free" : r[4] === "fp" ? "bad" : r[4] === "c" ? "warn" : r[4] === "w" ? "info" : "");
@@ -3084,11 +3085,11 @@ function mogulFoot(el, r) {
   $(".card-f", el).append(lic);
   cardRef.set(el, { kind: "moglib", r });
 }
-function openMogulDetail(r) {
+function openMogulDetail(r, how) {
   const name = "Mogul " + r[0];
   if (r.local === undefined) r.local = !PHONE && hasLocalFont(name);
   const scanned = state.families.find(f => f.source === "installed" && f.status !== "pending" && f.name.toLowerCase() === name.toLowerCase());
-  if (scanned) { openDetail(scanned); return; }
+  if (scanned) { openDetail(scanned, how); return; }
   const css = r.local ? cssStr(name) : null;
   const result = { status: "mn", missing: [], has: null };
   openDetail({
@@ -3096,7 +3097,7 @@ function openMogulDetail(r) {
     faces: [{ style: styleLabel(400, false), css, weight: 400, italic: false, result }],
     licInfo: { kind: "rights", mogul: true, owner: "Mogul" },
     libLicense: { designer: r[2], license: t("mLic")[r[4]], source: r[5] }, licNoteKey: "mogulLicNote",
-  });
+  }, how);
 }
 // Detail view: what a Mogul font really is, or which Mogul fonts a library font can replace
 function fillMogul(f) {
@@ -4485,10 +4486,10 @@ const aim = (ev, wait) => {
 $("#grid").addEventListener("pointerover", ev => { if (ev.pointerType === "mouse") aim(ev, 90); });
 $("#grid").addEventListener("pointerdown", ev => aim(ev, 0));
 
-function openLibDetail(e) {
+function openLibDetail(e, how) {
   // Fonts we can only preview from this computer: show the real installed copy if we have it.
   const local = state.families.find(f => f.source === "installed" && f.status !== "pending" && f.name.toLowerCase() === e.family.toLowerCase());
-  if (local && e.preview === "local") { openDetail(local); return; }
+  if (local && e.preview === "local") { openDetail(local, how); return; }
   const has = cp => cp !== 0x20AE || e.tug;
   const result = { status: "mn", missing: [], has };
   let css, styles;
@@ -4514,7 +4515,7 @@ function openLibDetail(e) {
       : e.kind === "mn"
       ? { designer: `${e.designers} · ${t("mnAdditions")}`, license: e.lic, licenseUrl: LICENSE_URLS[e.lic], source: MN_REPO }
       : { designer: e.designers, license: e.lic === PERSONAL ? t("licPersonal") : e.lic, licenseUrl: LICENSE_URLS[e.lic], source: e.url },
-  });
+  }, how);
 }
 
 function fillLicense(box, f) {
@@ -4614,7 +4615,31 @@ function pageFor(f) {
   return e && (e.kind === "free" || e.kind === "mn" || e.kind === "windows") ? { href: (state.lang === "en" ? "/en" : "") + "/font/" + slugOf(e.family) + "/", key: "fontPage" } : null;
 }
 
-function openDetail(f) {
+// An open font is a step of the browser's Back button, with ?font= in the address when the font has one.
+// how: "step" adds it, "swap" is another font in the same step, "keep" means the address already says so.
+function detailStep(f, how) {
+  if (how === "keep") return;
+  if (how === "step") { clearTimeout(urlT); syncUrl(); }   // a search typed a moment ago belongs to the step before
+  const u = new URL(location.href), page = state.view !== "shared" && pageFor(f);
+  if (page) u.searchParams.set("font", page.href.split("/").at(-2)); else u.searchParams.delete("font");
+  const to = u.pathname + u.search + u.hash;
+  if (how === "step") history.pushState({ font: f.name }, "", to); else history.replaceState(history.state && { font: f.name }, "", to);
+}
+// After Back or Forward: the font this step is about, or none
+async function routeDetail() {
+  const name = history.state && history.state.font, slug = new URLSearchParams(location.search).get("font"), page = cur && pageFor(cur);
+  if (dlg.open && cur && (name ? cur.name === name : slug && page && page.href.split("/").at(-2) === slugOf(slug))) return;
+  if (dlg.open) dlg.close();
+  if (!name) { if (slug && state.view !== "shared") openFontParam(slug); return; }
+  const own = state.view === "mine" && state.families.find(f => f.name === name), e = !own && LIB_BY_NAME.get(name.toLowerCase());
+  if (own) { openDetail(own, "keep"); return; }
+  if (e) { openLibDetail(e, "keep"); return; }
+  if (isMogulName(name)) await loadMogul();
+  const r = mogulFor(name);
+  if (r && !dlg.open && history.state && history.state.font === name) openMogulDetail(r, "keep");
+}
+
+function openDetail(f, how = "step") {
   cur = f;
   const text = sampleText();
   $("#dTitle").textContent = f.name;
@@ -4688,6 +4713,7 @@ function openDetail(f) {
     face.li = { st, sp };
   }
   $("#detail").showModal();
+  detailStep(f, how);
 
   pool(f.faces, 3, async face => {
     let r = null;
@@ -4956,6 +4982,7 @@ function onRoute() {
   const was = [state.view, state.q, state.coll, (state.shared || []).join()].join("|");
   readRoute();
   if (was !== [state.view, state.q, state.coll, (state.shared || []).join()].join("|")) render();
+  routeDetail();
 }
 addEventListener("popstate", onRoute);
 addEventListener("hashchange", onRoute);
@@ -4986,7 +5013,12 @@ $("#grid").addEventListener("click", e => {
 const dlg = $("#detail");
 $("#dClose").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-dlg.addEventListener("close", () => { if (cur) for (const face of cur.faces) face.li = null; cur = null; });
+dlg.addEventListener("close", () => {
+  if (dlg.open) return;   // already showing the next font
+  if (cur) for (const face of cur.faces) face.li = null;
+  cur = null;
+  if (history.state && history.state.font) history.back(); else setParam("font", null);
+});
 $("#dStar").addEventListener("click", () => cur && toggleStar(cur.name));
 $("#dMogul").addEventListener("click", e => { const a = e.target.closest(".alt"); if (a) openAlt(a.dataset.alt); });
 
@@ -5045,21 +5077,19 @@ window.addEventListener("drop", e => {
   addFiles(e.dataTransfer.files);
 });
 
-// ?font=<slug>: open that font's detail (library first, then Mogul). Closing it drops the param.
+// ?font=<slug>: open that font's detail (library first, then Mogul)
 async function openFontParam(value) {
   const slug = slugOf(value);
-  const dropOnClose = () => dlg.addEventListener("close", () => setParam("font", null), { once: true });
   const e = slug && LIB.find(x => (x.kind === "free" || x.kind === "mn" || x.kind === "windows") && slugOf(x.family) === slug);
   if (e) {
-    openLibDetail(e);
-    dropOnClose();
+    openLibDetail(e, "keep");
     return;
   }
   if (slug) await loadMogul();
   const r = slug && MOGUL.rows && MOGUL.rows.find(x => slugOf(x[0]) === slug);
   if (r) {
     setView("mogul", false);
-    if (!dlg.open) { openMogulDetail(r); dropOnClose(); }
+    if (!dlg.open) openMogulDetail(r, "keep");
     return;
   }
   setParam("font", null);
@@ -5110,6 +5140,7 @@ if (backTo && backTo.y) {
 }
 if (location.hash === "#guide") openGuide();
 if (wantFont && state.view !== "shared") openFontParam(wantFont);
+else if (history.state && history.state.font) history.replaceState(null, "");   // reloaded with a font open that only this computer has
 // The rest waits until the first cards are on screen
 indexLater();
 spare(loadMogul);
