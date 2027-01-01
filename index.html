@@ -304,6 +304,7 @@ button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 #grid[data-view="lib"] .lic-dot { display: none; }
 .card-h .lic-dot { margin-left: 2px; }
 .badge { display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; background: var(--muted-bg); color: var(--ink-2); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.card .badge:first-child { flex: none; }   /* the verdict stays whole; the file name beside it can be cut */
 .badge.ok { background: var(--ok-bg); color: var(--ok); }
 .badge.warn { background: var(--warn-bg); color: var(--warn); }
 .badge.bad { background: var(--bad-bg); color: var(--bad); }
