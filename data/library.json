@@ -6523,7 +6523,7 @@
    "family": "Argentum Sans",
    "slug": "argentum-sans",
    "cat": "S",
-   "tug": true,
+   "tug": false,
    "axes": [],
    "lic": "OFL",
    "designers": "Julieta Ulanovsky (Montserrat), Cristiano Sobral",
