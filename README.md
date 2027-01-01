@@ -50,6 +50,7 @@ node tools/export_lib.mjs    # font lists in index.html -> data/library.json
 python -X utf8 tools/make_small_previews.py   # previews of new or changed fonts, and their list in index.html
 python tools/make_downloads.py [slug ...]   # new fonts -> data/get/<slug>.json, what the download button gets
 python -X utf8 tools/make_similar.py   # new or changed fonts -> data/similar.json, «Төстэй фонтууд» on the font pages (about a minute; pip install fonttools brotli numpy pillow)
+python -X utf8 tools/make_langs.py <folder>  # new or changed font files -> data/langs.json, which fonts also have every letter of Kazakh, Buryat, Tuvan, Kalmyk, Kyrgyz and Tatar (seconds, once the files are in <folder>/cache; pip install fonttools)
 node tools/build_pages.mjs   # -> font/ mogul/ collection/ guide/ en/ sitemap.xml
 node tools/check_links.mjs   # every internal link and sitemap URL must resolve
 ```
