@@ -25,7 +25,8 @@ const MOGUL = JSON.parse(fs.readFileSync(path.join(ROOT, "mogul.json"), "utf8"))
 const K = LIBRARY.constants, PRESETS = K.PRESETS;
 // The language being built: T has the words of these pages, S those of the app
 let L, T, S;
-function useLang(lang) { L = lang; T = TEXT[L]; S = L === "mn" ? LIBRARY.strings : { ...LIBRARY.strings, ...LIBRARY.strings[L] }; }
+const HTML = {};   // <html> for assets/get.js, which has some words of its own
+function useLang(lang) { L = HTML.lang = lang; T = TEXT[L]; S = L === "mn" ? LIBRARY.strings : { ...LIBRARY.strings, ...LIBRARY.strings[L] }; }
 // English pages live under /en/ and link to each other; where there is none (the app, Mogul), the link opens the app in English
 const at = path => L === "mn" ? path : `/${L}${path}`;
 const app = (query = "") => { const q = [L !== "mn" && `lang=${L}`, query].filter(Boolean).join("&"); return "/" + (q && "?" + q); };
@@ -55,8 +56,8 @@ function downloads(slug) {
   return d.f || d.z ? d : null;
 }
 // The rules for the single-file list live in assets/get.js; the pages use the same ones
-const { styleOf, singles, basics } = vm.runInNewContext("window.MonGet", (() => {
-  const c = { window: {}, document: { addEventListener() {}, documentElement: {} }, matchMedia: () => ({ matches: false }), Uint32Array, Map };
+const { styleOf, singles, basics, lacks, lacksIn, lackWords } = vm.runInNewContext("window.MonGet", (() => {
+  const c = { window: {}, document: { addEventListener() {}, documentElement: HTML }, matchMedia: () => ({ matches: false }), Uint32Array, Map };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/get.js"), "utf8"), c);
   return c;
 })());
@@ -272,6 +273,8 @@ function similarFonts(e) {
 // an address written so that simple address collectors do not find it
 const mail = a => { const m = [...a].map(c => `&#${c.charCodeAt(0)};`).join(""); return `<a href="&#109;ailto:${m}">${m}</a>`; };
 
+const lackOf = (m, file) => { const w = lacksIn(m, styleOf(file)); return w ? ` <small>${esc(lackWords(w))}</small>` : ""; };
+
 function fontPage(e) {
   const tug = e.tug ? T.tug : "";
   let title, desc;
@@ -290,7 +293,8 @@ function fontPage(e) {
   }
   title += " | MonFont";
   const stack = fontStack(e);
-  const bold = e.preview === "gf" && !!gfWeights(e).bold;
+  const m = e.kind !== "windows" && downloads(e.slug)?.m;   // styles that lack letters (tools/make_styles.py)
+  const bold = e.preview === "gf" && !!gfWeights(e).bold && !/Ө|mn/.test(lacksIn(m, "Bold"));
   const similar = similarFonts(e);
   let head = fontHead(e);
   head += smallHead(similar.filter(x => x !== e));
@@ -334,7 +338,7 @@ function fontPage(e) {
       : dl.f ? T.zipAll : T.zipSource;
     files = `<section class="box" id="download"><h2>${T.get}</h2>
 <p>${T.pressGet} ${zipNote}</p>
-${dl.f ? `<h3>${esc(S.filesH)}</h3>\n<ul class="files">${singles(dl.f).map(([name, url]) => `<li><a href="${esc(url)}" data-file="${esc(name.split("/").pop())}" rel="noopener">${esc(styleOf(name))}</a></li>`).join("")}</ul>\n<p class="muted">${esc(S.filesNote)}</p>` : ""}
+${dl.f ? `<h3>${esc(S.filesH)}</h3>\n<ul class="files">${singles(dl.f).map(([name, url]) => `<li><a href="${esc(url)}" data-file="${esc(name.split("/").pop())}" rel="noopener">${esc(styleOf(name))}</a>${lackOf(m, name)}</li>`).join("")}</ul>\n<p class="muted">${esc(S.filesNote)}</p>` : ""}
 <p class="muted">${T.source}: ${ext(e.url, e.url.replace(/^https?:\/\//, ""))}</p>
 </section>\n`;
   }
@@ -348,7 +352,7 @@ ${dl.f ? `<h3>${esc(S.filesH)}</h3>\n<ul class="files">${singles(dl.f).map(([nam
   const body = `<h1>${esc(e.family)}</h1>
 <p class="lead">${esc(desc)}</p>
 <ul class="meta">${chips.join("")}</ul>
-${LANGS.get(e.slug)?.length ? `<p class="muted also">${T.also(LANGS.get(e.slug).map(k => T.langs[k]))}</p>\n` : ""}${previewBlock(e, stack, { bold })}
+${m ? `<p class="lacks">${esc(lacks(m))}</p>\n` : ""}${LANGS.get(e.slug)?.length ? `<p class="muted also">${T.also(LANGS.get(e.slug).map(k => T.langs[k]))}</p>\n` : ""}${previewBlock(e, stack, { bold })}
 <div class="btns">${get}${open}</div>
 ${files}<section class="box"><h2>${T.licence}</h2>
 ${lic}

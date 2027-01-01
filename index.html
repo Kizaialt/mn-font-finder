@@ -209,6 +209,7 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 .foot .foot-nav .link:hover { color: var(--ink); }
 .d-page { margin: 8px 0 0; font-size: 13px; }
 .d-also { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); }
+.d-lacks { margin: 8px 0 0; font-size: 13px; color: var(--warn); }
 
 /* Intro + notes */
 .intro { padding-top: 24px; padding-bottom: 48px; }
@@ -349,6 +350,7 @@ mark { background: color-mix(in srgb, var(--star) 32%, transparent); color: var(
 .dl-list a { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); font-size: 13px; font-weight: 600; text-decoration: none; }
 .dl-list a:hover { border-color: var(--ink-3); }
 .dl-list a::after { content: "\2193"; color: var(--ink-3); }
+.dl-list small { font-weight: 400; font-size: 12px; color: var(--warn); }
 #supportDlg { width: min(760px, calc(100vw - 32px)); }
 .sup-rows { display: grid; grid-template-columns: max-content 1fr auto; gap: 8px 16px; align-items: center; margin: 18px 0; }
 .sup-rows dt { color: var(--ink-3); font-size: 13px; }
@@ -692,6 +694,7 @@ var VIEW = { w: innerWidth, h: innerHeight }; if (matchMedia("(pointer: coarse)"
       <div>
         <h2 id="dTitle"></h2>
         <div id="dBadges" class="badges"></div>
+        <p id="dLacks" class="d-lacks" hidden></p>
         <p id="dAlso" class="d-also" hidden></p>
         <p id="dPageP" class="d-page" hidden><a id="dPage" class="link"></a></p>
       </div>
@@ -4583,7 +4586,7 @@ function fillLicense(box, f) {
 function fillFiles(f) {
   const ul = $("#dFilesList"), box = $("#dFiles"), get = $("#dGet");
   ul.replaceChildren();
-  box.hidden = true;
+  box.hidden = $("#dLacks").hidden = true;
   const fresh = get.cloneNode();   // drops a progress state left by the previous font
   fresh.hidden = !f.get;
   fresh.textContent = t("getFont");
@@ -4595,13 +4598,19 @@ function fillFiles(f) {
   fresh.dataset.get = f.get;
   fresh.href = f.libLicense.source;
   getReady.then(() => MonGet.info(f.get)).then(d => {
-    if (cur !== f || !d.f) return;
+    if (cur !== f) return;
+    const m = MonGet.lacks && d.m;   // styles without some letters (tools/make_styles.py)
+    $("#dLacks").hidden = !m;
+    if (m) $("#dLacks").textContent = MonGet.lacks(m);
+    if (!d.f) return;
     for (const [name, url] of MonGet.singles(d.f)) {
       const li = document.createElement("li"), a = document.createElement("a");
       a.href = url;
       a.rel = "noopener";
       a.textContent = MonGet.styleOf(name);
       a.dataset.file = name.split("/").pop();
+      const lack = m && MonGet.lacksIn(m, a.textContent);
+      if (lack) { const no = document.createElement("small"); no.textContent = MonGet.lackWords(lack); a.append(" ", no); }
       li.append(a);
       ul.append(li);
     }
@@ -4720,8 +4729,11 @@ function openDetail(f, how = "step") {
   $("#detail").showModal();
   detailStep(f, how);
 
+  const m = f.get && getReady.then(() => MonGet.info(f.get)).then(d => MonGet.lacks && d.m, () => null);
   pool(f.faces, 3, async face => {
     let r = null;
+    const gaps = await m, lack = gaps && MonGet.lacksIn(gaps, face.style);
+    if (lack) face.result = lack === "mn" ? { status: "none", has: cp => cp < 0x400 } : { status: "ru", missing: [...lack].map(c => c.codePointAt(0)), has: cp => !lack.includes(String.fromCodePoint(cp)) };
     try { r = face.result || (face.fd ? await analyzeFace(face) : null); } catch { r = null; }
     if (cur !== f || !face.li) return;
     const { st, sp } = face.li;

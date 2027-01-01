@@ -4,13 +4,16 @@
 
      <a data-get="lobster" href="source page">Татах</a>                the whole family
      <a data-file="Lobster-Regular.ttf" href="file url">Regular</a>    one file, saved under its real name
+     MonGet.lacks(m), MonGet.lacksIn(m, style)                         which styles lack letters ("m", tools/make_styles.py), in words
      MonGet.many(slugs, progress, { basic, name })                     several families in one ZIP (basic: Regular and Bold)
 
    Without JavaScript, or when a download fails, the links still open the source. */
 (() => {
   const TEXT = {
-    mn: { done: "Татагдлаа ✓", source: "Эх сурвалж ↗", fail: "Татаж чадсангүй. Дахин дарвал эх сурвалж нь нээгдэнэ." },
-    en: { done: "Downloaded ✓", source: "Source ↗", fail: "The download failed. Click again to open the source." },
+    mn: { done: "Татагдлаа ✓", source: "Эх сурвалж ↗", fail: "Татаж чадсангүй. Дахин дарвал эх сурвалж нь нээгдэнэ.",
+      no: w => `${w === "mn" ? "монгол үсэг" : w === "₮" ? "₮ тэмдэг" : (w[1] ? [...w].join(" ") : `«${w}»`) + " үсэг"} алга`, who: w => w === "*" ? "Энэ фонтод" : (w === "i" ? "Налуу" : w) + " хувилбарт" },
+    en: { done: "Downloaded ✓", source: "Source ↗", fail: "The download failed. Click again to open the source.",
+      no: w => `no ${w === "mn" ? "Mongolian letters" : w === "₮" || w[1] ? [...w].join(" ") : `“${w}”`}`, who: w => w === "*" ? "This font has" : w === "i" ? "The italics have" : w.replace(/, ([^,]+)$/, " and $1") + (w.includes(",") ? " have" : " has") },
   };
   const tx = () => TEXT[document.documentElement.lang === "en" ? "en" : "mn"];
   const phone = matchMedia("(pointer: coarse)").matches;
@@ -143,6 +146,11 @@
     a.click();
   }
 
+  // m: [["Bold, Bold Italic", "ӨөҮү"], ["i", "₮"]]: "i" is all italics, "*" the whole font, "mn" most of the alphabet
+  const lacks = (m, { no, who } = tx()) => (m || []).map(([w, l]) => `${who(w)} ${no(l)}.`).join(" ");
+  const plain = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const lacksIn = (m, style) => (m || []).find(([w]) => w === "*" || (w === "i" ? /italic|oblique/i.test(style) : w.split(", ").some(x => plain(x) === plain(style))))?.[1];
+
   const readme = d => `${d.n}
 
 Эх сурвалж / Source: ${d.u}
@@ -150,7 +158,7 @@
 
 Windows дээр суулгах: фонтын файл дээр хулганы баруун товчийг дараад Install сонгоно.
 Install on Windows: right-click the font file and choose Install.
-
+${d.m ? `\n${lacks(d.m, TEXT.mn)}\n${lacks(d.m, TEXT.en)}\n` : ""}
 https://monfont.space
 `;
   const entries = (d, data, folder = "") => [
@@ -249,5 +257,5 @@ https://monfont.space
     return files.filter(f => variable(f) || group(f) === main);
   }
 
-  window.MonGet = { info, many, styleOf, singles, basics, fileName, readme };
+  window.MonGet = { info, many, styleOf, singles, basics, fileName, readme, lacks, lacksIn, lackWords: w => tx().no(w) };
 })();
