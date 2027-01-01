@@ -192,12 +192,19 @@ def check(d):
     return has_letters(fetch(f[1]))
 
 
+# Files that stand in another folder of the repository than the rest of the family
+MORE = {"monocraft": ["dist/Monocraft-ttf/Monocraft.ttf"]}
+
+
 def one(e):
     try:
         d = google(e) if e["url"].startswith("https://fonts.google.com/") else edition(e) if e["kind"] == "mn" else other(e)
         own = next((v for k, v in LICENCES.items() if e["slug"].startswith(k)), None)
         if own and d.get("f"):
             d["l"] = [own[0], own[1].read_text(encoding="utf-8")]; d["f"] = [[n.replace("-b.ttf", "-Bold.ttf"), u] for n, u in d["f"]]
+        if e["slug"] in MORE and d.get("f"):
+            at = re.match(r"https://raw\.githubusercontent\.com/[^/]+/[^/]+/[^/]+/", d["f"][0][1])[0]
+            d["f"] += [[p.split("/")[-1], at + p] for p in MORE[e["slug"]]]
         if d.get("f") and not check(d):
             d, note = {}, "NO Ө Ү in the file found"
         else:
