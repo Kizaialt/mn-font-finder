@@ -2226,7 +2226,7 @@ const I18N = {
     libAllStatus: n => `Монгол үсэг бүрэн ${n} фонт. Бүгд үнэгүй, бараг бүгдийг нь зар сурталчилгаанд ч ашиглаж болно.`,
     libAllShort: n => `${n} фонт, бүгд үнэгүй`,
     foundCount: n => `${n} фонт олдлоо`, foundMore: n => `Шүүлтүүргүй бол ${n}`,
-    whyBase: b => [b, " дээр суурилсан"], whyColl: c => ["«" + c + "»", " цуглуулгад бий"], whyAlt: n => [n, " фонтыг орлоно"], whyItalic: w => [w, " хувилбартай"], italicWord: "Налуу",
+    whyBase: b => [b, " дээр суурилсан"], whyColl: c => ["«" + c + "»", " цуглуулгад бий"], whyAlt: n => [n, " фонтыг орлоно"], whyLike: n => [n, " фонттой төстэй"], whyItalic: w => [w, " хувилбартай"], italicWord: "Налуу",
     nothing: q => `«${q}» гэсэн фонт олдсонгүй`, nothingHint: "Нэрийг нь англиар ч, кириллээр ч бичиж болно. Эсвэл эндээс сонгоод үзээрэй:",
     nothingHere: n => `Сонгосон шүүлтүүрт таарахгүй байна. Шүүлтүүргүй бол ${n} фонт бий.`, clearFilters: "Шүүлтүүрийг арилгах",
     tryWords: ["Гар бичмэл", "Лого", "Урилга", "Пиксел", "Serif"],
@@ -2385,7 +2385,7 @@ const I18N = {
     libAllStatus: n => `${n} fonts with every Mongolian letter. All free, nearly all also for ads.`,
     libAllShort: n => `${n} fonts, all free`,
     foundCount: n => `${n} font${n === 1 ? "" : "s"} found`, foundMore: n => `${n} without filters`,
-    whyBase: b => ["Based on ", b], whyColl: c => ["In the collection ", "“" + c + "”"], whyAlt: n => ["Can replace ", n], whyItalic: w => ["Has an ", w], italicWord: "italic",
+    whyBase: b => ["Based on ", b], whyColl: c => ["In the collection ", "“" + c + "”"], whyAlt: n => ["Can replace ", n], whyLike: n => ["Similar to ", n], whyItalic: w => ["Has an ", w], italicWord: "italic",
     nothing: q => `No fonts found for “${q}”`, nothingHint: "Latin or Cyrillic spelling both work. Or try one of these:",
     nothingHere: n => `Nothing fits the chosen filters. Without them there ${n === 1 ? "is 1 font" : "are " + n + " fonts"}.`, clearFilters: "Clear filters",
     tryWords: ["Handwriting", "Logo", "Invitation", "Pixel", "Serif"],
@@ -3384,8 +3384,8 @@ function dressLibCard(el, e) {
   if (why && why.k === "maker") {
     const rest = makersOf(e).filter(x => x !== why.n).join(", ");
     line.replaceChildren(mark(why.n), rest && ", " + rest);
-  } else if (why && (why.k === "base" || why.k === "coll" || why.k === "alt" || why.k === "italic")) {
-    const key = { base: "whyBase", coll: "whyColl", alt: "whyAlt", italic: "whyItalic" }[why.k];
+  } else if (why && (why.k === "base" || why.k === "coll" || why.k === "alt" || why.k === "like" || why.k === "italic")) {
+    const key = { base: "whyBase", coll: "whyColl", alt: "whyAlt", like: "whyLike", italic: "whyItalic" }[why.k];
     line.replaceChildren(...t(key, why.n).map(x => x.includes(why.n) ? mark(x) : x));
   } else line.textContent = e.kind === "mn" ? t("whyBase", e.basedOn).join("") : e.kind === "windows" ? "Microsoft · " + t("libWin") : e.designers || "";
   line.title = line.textContent;
@@ -3661,6 +3661,65 @@ const isPhrase = words => {
 };
 const FILLER = new Set(["font", "fonts", "фонт", "фонтууд", "фонтын", "үсэг", "шрифт"]);
 
+// Well-known fonts people search for that are not free, with other spellings > free fonts here that look similar, best first.
+// Chosen by eye (2027-01-01). Say "similar", never "the same" or "free <name>": the names belong to their owners.
+const LIKE_ROWS = `
+Gilroy|гилрой|жилрой|gillroy|gilroi|gilroy extrabold|гилрой экстраболд>Xmind|Montserrat|DM Sans MN
+Futura|футура|futura pt|futura std|futura bold|футура пт>Jost MN
+Avenir|avenir next|avenir lt|авенир|авенир некст|авэнир>Nunito Sans
+Gotham|готам|гофам|gotham bold|gotham pro|готам про>Montserrat|Argentum Sans
+Circular|circular std|lineto circular|ll circular|циркуляр|сиркуляр|циркуляр стд>Google Sans|DM Sans MN
+Brandon Grotesque|brandon|брэндон|брандон|брэндон гротеск>Jost MN
+Century Gothic|сенчури готик|century gothic bold|центури готик|сэнчури готик>Involve MN|Eight Mile Sans MN
+ITC Avant Garde Gothic|avant garde|itc avant garde>Involve MN|Eight Mile Sans MN
+Sofia Pro|софия про|софиа про>Xmind
+Cera Pro|cera|сера про|кера про|цера про>Xmind|DM Sans MN
+TT Norms Pro|tt norms|тт нормс|нормс|norms pro>Xmind|Fixel Text
+Product Sans|продакт санс|google product sans|гүүгл санс>Google Sans
+Helvetica Neue|helvetica|helvetica now|гельветика|хельветика|хельветика нойе|гелветика|neue helvetica>Inter Tight|Overused Grotesk|Arimo
+Proxima Nova|проксима нова|проксима|proxima|proxima nova bold>Fixel Text|Montserrat
+Univers|универс|univers lt|унивэрс>Inter Tight
+Suisse Int'l|suisse|suisse international|сюис|свисс интернэшнл>Inter Tight|Overused Grotesk
+Neue Montreal|pp neue montreal|нойе монреаль|нью монреаль|neue montréal>Overused Grotesk
+Graphik|graphik lc|графік|граффик>Inter Tight
+SF Pro|sf pro display|sf pro text|san francisco|сан франциско|сан франсиско|san francisco pro>Inter|Pretendard Std
+Franklin Gothic|franklin|франклин|франклин готик|itc franklin gothic>Libre Franklin
+Myriad Pro|myriad|мириад|мириад про|myriad pro bold>Source Sans 3|PT Sans
+Frutiger|фрутигер|frutiger lt|frutiger next|фрутижер>Open Sans|Istok Web
+Gill Sans|gill sans mt|гилл санс|гил санс|gill>TGL12096.01
+Optima|оптима|optima nova|оптима нова>Libertinus Sans
+FF Meta|meta|мета|мета про|ff meta pro|meta pro>Fira Sans
+Arial Rounded MT Bold|arial rounded|vag rounded|vag|ариал роундед|вэг роундед|дугуй ариал>M PLUS Rounded 1c|Open Runde
+DIN|din pro|din next|ff din|din 1451|дин|дин про|din condensed>DINish|ChillDIN|Gidole MN
+Bebas Neue Pro|bebas|bebas pro|бебас|бебас нойе|бебас неуе|bebas neue bold>Bebas Neue MN|Sofia Sans Extra Condensed MN
+Impact|импакт|импэкт|impact bold|импакт фонт|impakt>Smack Dab
+Druk|druk condensed|druk bold|друк|друк конденсд>Alumni Sans MN|Sofia Sans Extra Condensed MN
+Druk Wide|druk wide bold|друк вайд|друк уайд>Dela Gothic One MN
+Eurostile|евростиль|еростайл|microgramma|eurostile extended|микрограмма>Play|Elastre MN|Science Gothic
+Bank Gothic|банк готик|bank gothic md|бэнк готик>Science Gothic
+Rockwell|роквелл|роквэлл|rockwell bold|рокуэлл>NeverMind Slab
+Clarendon|кларендон|clarendon bold|clarendon bt>Besley MN|Munson
+Garamond|adobe garamond|adobe garamond pro|garamond premier|itc garamond|гарамонд|гармонд>EB Garamond|Cormorant Garamond
+Minion Pro|minion|миньон|минион|миньон про>Khuren MN
+Caslon|adobe caslon|adobe caslon pro|каслон|big caslon|кэслон>Libre Caslon Text MN
+Georgia|жоржиа|георгиа|джорджиа|georgia pro>Charis SIL|Merriweather
+Century Schoolbook|century school|new century schoolbook|сенчури скүүлбүүк|schoolbook|сенчури скулбук>Edwin
+Bodoni|бодони|bauer bodoni|bodoni mt|itc bodoni|poster bodoni>Prata|Noto Serif Display
+Didot|дидо|дидот|linotype didot|didot hd|дидот фонт>Noto Serif Display|Prata
+Trajan|trajan pro|траян|траян про|trajan bold>Khaan MN
+ITC Bauhaus|bauhaus|bauhaus 93|баухаус|баугауз>Barilga MN
+Old English Text MT|old english|олд инглиш|old english text>KJV1611 MN
+Edwardian Script|edwardian script itc|bickham script|bickham script pro|snell roundhand|эдвардиан скрипт|эдвардын скрипт|эдвардиан>Great Vibes MN|Miama Nueva
+Comic Sans|comic sans ms|комик санс|комик санз|комикс санс>Comic Relief MN|Shantell Sans
+Monotype Corsiva|corsiva|корсива|монотайп корсива|zapf chancery|apple chancery>Phi Chancery MN|Chancery Cursive MN
+Menlo|менло|менло моно>DejaVu Sans Mono|Hack
+Monaco|монако>DejaVu Sans Mono|Hack
+Operator Mono|operator|оператор моно|operator mono italic>Victor Mono`.trim().split("\n").map(r => r.split(">").map(x => x.split("|"))).map(([names, to]) => ({ name: names[0], keys: names.map(n => plain(n).replace(/ /g, "")), to }));
+function likeFor(q) {   // the whole name, or the beginning of one while it is being typed
+  const row = q.length > 2 && LIKE_ROWS.find(r => r.keys.includes(q));
+  return row ? { row, at: .8 } : (row2 => row2 && { row: row2, at: 2.6 })(q.length > 3 && LIKE_ROWS.find(r => r.keys.some(k => k.startsWith(q))));
+}
+
 const FIND = { list: [], rows: 0, why: new Map(), last: null, out: null };
 const makersOf = e => e.makers || (e.makers = (e.designers || "").split(/[,;]\s*(?![^(]*\))/).map(x => x.trim()).filter(Boolean));
 function indexFont(e) {
@@ -3780,6 +3839,16 @@ function search(raw) {
   if (Q.q && !hits.length && !Q.cyr) {   // Mongolian typed on the English layout
     const other = question(swapKeys(raw.toLowerCase()));
     if (other.cyr) { const mine = Q; Q = other; Q.keys = ""; pass(); if (!hits.length) Q = mine; }
+  }
+  const like = likeFor(Q.q) || (Q.keys && likeFor(Q.keys));
+  if (like) {
+    const at = new Map(hits.map(h => [h.e, h]));
+    for (const h of hits) if (h.n < 2 && like.row.keys.includes(h.e.found.name.sq)) h.n = Math.min(h.n, .5);   // the font itself (Windows) stays first
+    like.row.to.forEach((name, i) => {
+      const e = LIB_BY_NAME.get(name.toLowerCase()), h = at.get(e), n = like.at + i / 100;
+      if (!h) { if (e) add(e.found, n, { k: "like", n: like.row.name }); }
+      else if (h.n > n) { if (h.n >= 4 || FIND.why.has(e)) FIND.why.set(e, { k: "like", n: like.row.name }); h.n = n; }
+    });
   }
   if (!found && !Q.means.exact && Q.sound.length > 3) {   // nothing by name: forgive a typo or two
     const have = new Set(hits.map(h => h.e)), L = Q.sound.length, max = L < 5 ? .8 : L < 7 ? 1.2 : L < 9 ? 1.8 : 2.4, close = [];
