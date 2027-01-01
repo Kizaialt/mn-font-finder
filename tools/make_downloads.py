@@ -220,7 +220,11 @@ def main(only):
             count[kind] += 1
             if note or kind == "page" or (kind == "files" and "l" not in d):
                 print(kind, e["slug"], note or ("" if kind == "page" else "no licence file"), e["url"])
-            (OUT / f"{e['slug']}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+            path = OUT / f"{e['slug']}.json"
+            old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+            if old.get("m") and (old.get("f"), old.get("z")) == (d.get("f"), d.get("z")):
+                d["m"] = old["m"]          # the same files: what tools/make_styles.py found still holds
+            path.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     print(count)
 
 
