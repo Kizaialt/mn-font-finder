@@ -2584,7 +2584,7 @@ function t(key, ...args) {
   const v = I18N[state.lang][key] ?? I18N.en[key];
   return typeof v === "function" ? v(...args) : v;
 }
-const sampleText = () => state.sample || PRESETS.sentence;
+const sampleText = () => state.sample.trim() ? state.sample : PRESETS.sentence;
 const faceSheet = (() => { const s = document.createElement("style"); document.head.append(s); return s.sheet; })();
 let aliasN = 0;
 function cssStr(s) { return '"' + String(s).replace(/[\u0000-\u001f]/g, "").replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'; }
