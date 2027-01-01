@@ -379,6 +379,9 @@ dialog::backdrop { background: rgb(10 10 12 / .5); }
 .icon-btn { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); display: grid; place-items: center; padding: 0; }
 .icon-btn:hover { border-color: var(--ink-3); }
 .d-spec { font-size: clamp(40px, 7vw, 88px); line-height: 1.12; overflow-wrap: anywhere; padding: 14px 0 22px; border-bottom: 1px solid var(--line); }
+/* A long text scrolls in its own box, so the sliders and the alphabet stay near. Only then: a box that scrolls cuts off swashes. */
+.d-spec.long { max-height: max(200px, 48vh); overflow-y: auto; margin: 0 -14px; padding-inline: 14px;
+  background: linear-gradient(transparent, var(--surface) 80%) bottom / 100% 40px no-repeat local, linear-gradient(transparent, var(--line-2)) bottom / 100% 14px no-repeat; }
 .axes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 28px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .axis { display: grid; grid-template-columns: 7.5em 1fr 3.5em; gap: 10px; align-items: center; font-size: 13px; color: var(--ink-2); }
 .axis input { accent-color: var(--ink); width: 100%; }
@@ -4390,11 +4393,12 @@ function refreshSpecs() {
   restDraw = setTimeout(() => { rest.forEach(drawCard); lookAhead(); }, 50);   // those just off the screen can wait for a pause in typing
   if (MOGUL.rows) for (const r of MOGUL.rows) if (r.el && r.local) fillSpec($(".spec", r.el), { css: cssStr("Mogul " + r[0]) }, text);
   if ($("#detail").open && cur) {
-    fillSpec($("#dSpec"), cur, text);
+    fillDetailSpec(cur, text);
     for (const face of cur.faces) if (face.li && face.result) fillSpec(face.li.sp, { css: face.css, has: face.result.has }, text);
   }
 }
 
+function fillDetailSpec(f, text) { fillSpec($("#dSpec"), f, text); $("#dSpec").classList.toggle("long", text.length > 80); }
 function setSeg(id, attr, value) {
   for (const b of $(id).children) { const on = String(b.dataset[attr] === value); if (b.getAttribute("aria-pressed") !== on) b.setAttribute("aria-pressed", on); }
 }
@@ -4654,7 +4658,8 @@ function openDetail(f, how = "step") {
   const spec = $("#dSpec"), abc = $("#dAbc");
   spec.style.fontVariationSettings = "";
   abc.style.fontVariationSettings = "";
-  fillSpec(spec, f, text);
+  fillDetailSpec(f, text);
+  spec.scrollTop = 0;
 
   const axesBox = $("#dAxes");
   axesBox.replaceChildren();
