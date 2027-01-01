@@ -2792,6 +2792,7 @@ async function addFiles(fileList) {
   if (!ok.length) { toast(t("onlyFonts")); return; }
   track("file-check");
   let added = 0;
+  const bad = [];
   for (const file of ok) {
     try {
       const buf = await file.arrayBuffer();
@@ -2815,9 +2816,10 @@ async function addFiles(fileList) {
       state.families = state.families.filter(f => f.key !== fam.key);
       state.families.push(fam);
       added++;
-    } catch { toast(t("cantRead", file.name)); }
+    } catch { bad.push(file.name); }
   }
-  if (ok.length < files.length) toast(t("skipped"));
+  if (bad.length) toast(t("cantRead", bad.slice(0, 3).join(", ") + (bad.length > 3 ? "…" : "")), 5000);   // the other messages would hide it
+  else if (ok.length < files.length) toast(t("skipped"));
   else if (added) toast(t("addedFiles", added));
   if (added) { setFilter("all"); setLic("all"); setView("mine"); window.scrollTo({ top: 0, behavior: "smooth" }); }
 }
