@@ -454,6 +454,13 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   .nav:has(#fileBtn:not([hidden])) .tabs { order: 3; flex: 1 1 100%; margin-inline: -14px; }
   .nav:has(#fileBtn:not([hidden])) .tab { height: 46px; }
 }
+/* and so do five tabs: «Ирсэн жагсаалт» is there only for a shared list */
+@media (min-width: 1021px) and (max-width: 1340px) {
+  .nav:has([data-tab="shared"]:not([hidden])) { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
+  .nav:has([data-tab="shared"]:not([hidden])) .top-actions { order: 2; }
+  .nav:has([data-tab="shared"]:not([hidden])) .tabs { order: 3; flex: 1 1 100%; margin-inline: -14px; }
+  .nav:has([data-tab="shared"]:not([hidden])) .tab { height: 46px; }
+}
 @media (max-width: 1180px) {
   .stick-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tools { grid-column: 1 / -1; }
