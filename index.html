@@ -4239,6 +4239,7 @@ function namesView(v) {
     $("#shTitle").textContent = t("sharedTitle", all.length);
     $("#shSub").textContent = state.scanned ? t("sharedSub", have, all.length - have) : t("sharedScan");
     $("#shScan").hidden = state.scanned || !("queryLocalFonts" in window);
+    $("#shSub").hidden = !state.scanned && $("#shScan").hidden;   // nothing to scan with: a phone, Safari, Firefox
   }
   return { status, shown: names.map(n => LIB_BY_NAME.get(n.toLowerCase())).filter(Boolean), empty: names.length ? null : empty,
     secs: [{ key: v, h: "spec", one: true, items: names, make: resolveName, dress: el => { const r = cardRef.get(el); if (r && r.kind === "lib") dressLibCard(el, r.e); } }] };
