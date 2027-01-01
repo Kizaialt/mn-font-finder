@@ -4511,26 +4511,27 @@ function openDetail(f) {
   axesBox.hidden = !vis.length || !f.css;
   const vals = {};
   const fmt = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10).toString();
+  const vary = () => { spec.style.fontVariationSettings = abc.style.fontVariationSettings = Object.entries(vals).map(([k, x]) => `"${k}" ${x}`).join(", "); };
   for (const a of vis) {
-    vals[a.tag] = a.def;
+    // The browser sets the optical size to the size of the text: start there, so the letters don't jump when a slider moves
+    vals[a.tag] = a.tag === "opsz" ? Math.min(a.max, Math.max(a.min, Math.round(parseFloat(getComputedStyle(spec).fontSize)) || a.def)) : a.def;
     const lab = document.createElement("label");
     lab.className = "axis";
     const nm = document.createElement("span");
     nm.textContent = axisName(a.tag);
     const r = document.createElement("input");
-    r.type = "range"; r.min = a.min; r.max = a.max; r.step = a.max - a.min >= 20 ? 1 : 0.1; r.value = a.def;
+    r.type = "range"; r.min = a.min; r.max = a.max; r.step = a.max - a.min >= 20 ? 1 : 0.1; r.value = vals[a.tag];
     const out = document.createElement("output");
-    out.textContent = fmt(a.def);
+    out.textContent = fmt(vals[a.tag]);
     r.addEventListener("input", () => {
       vals[a.tag] = +r.value;
       out.textContent = fmt(+r.value);
-      const v = Object.entries(vals).map(([k, x]) => `"${k}" ${x}`).join(", ");
-      spec.style.fontVariationSettings = v;
-      abc.style.fontVariationSettings = v;
+      vary();
     });
     lab.append(nm, r, out);
     axesBox.append(lab);
   }
+  if ("opsz" in vals && f.css) spec.style.fontVariationSettings = abc.style.fontVariationSettings = `"opsz" ${vals.opsz}`;
 
   fillLicense($("#dLic"), f);
   fillMogul(f);
