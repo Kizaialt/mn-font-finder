@@ -56,7 +56,7 @@ function downloads(slug) {
   return d.f || d.z ? d : null;
 }
 // The rules for the single-file list live in assets/get.js; the pages use the same ones
-const { styleOf, singles, basics, lacks, lacksIn, lackWords } = vm.runInNewContext("window.MonGet", (() => {
+const { styles, singles, basics, lacks, lacksIn, lackWords } = vm.runInNewContext("window.MonGet", (() => {
   const c = { window: {}, document: { addEventListener() {}, documentElement: HTML }, matchMedia: () => ({ matches: false }), Uint32Array, Map };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/get.js"), "utf8"), c);
   return c;
@@ -273,7 +273,7 @@ function similarFonts(e) {
 // an address written so that simple address collectors do not find it
 const mail = a => { const m = [...a].map(c => `&#${c.charCodeAt(0)};`).join(""); return `<a href="&#109;ailto:${m}">${m}</a>`; };
 
-const lackOf = (m, file) => { const w = lacksIn(m, styleOf(file)); return w ? ` <small>${esc(lackWords(w))}</small>` : ""; };
+const lackOf = (m, style) => { const w = lacksIn(m, style); return w ? ` <small>${esc(lackWords(w))}</small>` : ""; };
 
 function fontPage(e) {
   const tug = e.tug ? T.tug : "";
@@ -338,7 +338,7 @@ function fontPage(e) {
       : dl.f ? T.zipAll : T.zipSource;
     files = `<section class="box" id="download"><h2>${T.get}</h2>
 <p>${T.pressGet} ${zipNote}</p>
-${dl.f ? `<h3>${esc(S.filesH)}</h3>\n<ul class="files">${singles(dl.f).map(([name, url]) => `<li><a href="${esc(url)}" data-file="${esc(name.split("/").pop())}" rel="noopener">${esc(styleOf(name))}</a>${lackOf(m, name)}</li>`).join("")}</ul>\n<p class="muted">${esc(S.filesNote)}</p>` : ""}
+${dl.f ? `<h3>${esc(S.filesH)}</h3>\n<ul class="files">${singles(dl.f).map(([name, url]) => [name, url, styles(dl.f).get(name)]).map(([name, url, style]) => `<li><a href="${esc(url)}" data-file="${esc(name.split("/").pop())}" rel="noopener">${esc(style)}</a>${lackOf(m, style)}</li>`).join("")}</ul>\n<p class="muted">${esc(S.filesNote)}</p>` : ""}
 <p class="muted">${T.source}: ${ext(e.url, e.url.replace(/^https?:\/\//, ""))}</p>
 </section>\n`;
   }

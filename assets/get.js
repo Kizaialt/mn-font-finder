@@ -179,9 +179,9 @@ https://monfont.space
 
   // Regular and Bold of a family; everything if it has neither (a single style, or only a variable file)
   function basics(files) {
-    const pick = w => files.filter(f => styleOf(f[0]).split(" ").pop() === w && !/-(?!Regular|Bold\b(?!-)|VariableFont)[^/]*$/.test(f[0]))
-      .sort((a, b) => a[0].length - b[0].length)[0];   // not "X-Black-Italic", which styleOf() can only call Regular
-    const two = [pick("Regular"), pick("Bold")].filter(Boolean);
+    const names = styles(files), pick = is => files.filter(f => is.test(names.get(f[0]))).sort((a, b) => a[0].length - b[0].length)[0];
+    const bold = pick(/^(?!.*(Extra|Ultra|Semi|Demi) Bold$).*\bBold$/), regular = pick(/\bRegular$/) || (bold && (pick(/\b(Roman|Normal|Book)$/) || pick(/\bMedium$/)));
+    const two = [regular, bold].filter(Boolean);
     return two.length ? two : singles(files);
   }
 
@@ -237,25 +237,50 @@ https://monfont.space
     run(a, slug ? p => family(slug, p) : async p => { save(new Blob([await read(a.href, p)], { type: "font/ttf" }), file); return true; });
   });
 
-  // "Lobster-BoldItalic.ttf" → "Bold Italic", "Roboto[wght].ttf" → "Variable", "static/Inter_24pt-Bold.ttf" → "24pt Bold"
+  // "Lobster-BoldItalic.ttf" → "Bold Italic", "Roboto[wght].ttf" → "Variable", "static/Inter_24pt-Bold.ttf" → "24pt Bold",
+  // and the less tidy "MunsonBold.ttf", "munson-bold-italic.ttf", "Munson Serif - Bold.ttf"
+  const WEIGHT = "(?:(?:(?:extra|ultra|semi|demi) ?)?(?:light|bold|black)|hairline|thin|book|regular|roman|normal|medium|heavy)";
+  const TAIL = new RegExp(` (${WEIGHT} ?(?:italic|oblique)?|italic|oblique)$`, "i"), PREFIX = /\b(extra|ultra|semi|demi)(?=light|bold|black)/gi, SLANT = new RegExp(`(${WEIGHT})(?=italic|oblique)`, "gi");
+  const apart = s => s.replace(/[-_]+/g, " ").replace(/([a-z\d])([A-Z])/g, "$1 $2").replace(/ +/g, " ").trim();
+  const tidy = s => apart(s).replace(SLANT, "$1 ").replace(PREFIX, "$1 ").replace(/(^| )[a-z]/g, c => c.toUpperCase());
+  // File names that say something else than the style, or nothing
+  const ODD = { "Arpic-Sans": "Regular", "Lentariso-Re": "Regular", "Liber-Struct": "Regular", "MaokenAssortedSans-Lite": "Regular", "PocketGull-Inline": "Regular", "Yftoow-R": "Regular", "pico-8": "Regular",
+    "tic-80": "Bold", "LioraChip10x12_260928": "Bold", "Level": "Medium", "Cooldown-Lab": "Variable" };
   function styleOf(path) {
     const s = path.split("/").pop().replace(/\.(ttf|otf)$/i, "");
-    if (/\[|variable|[-_]vf$/i.test(s)) return /italic/i.test(s) ? "Variable Italic" : "Variable";
-    const m = s.match(/^[^-_]*_?([^-]*)-([A-Za-z0-9]+)$/);
-    return m ? `${m[1]} ${m[2]}`.trim().replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2") : "Regular";
+    if (/\[|variable|[-_]vf(#\d+)?$/i.test(s)) return /italic/i.test(s) ? "Variable Italic" : "Variable";
+    if (ODD[s]) return ODD[s];
+    const m = s.match(/^[^-_]*_?([^-]*)-([A-Za-z0-9]+)$/) || apart(s).match(TAIL);
+    return m ? tidy(m.slice(1).join(" ")) : "Regular";
+  }
+  // The names of a family's files next to each other: Map(path → name), no name twice
+  function styles(files) {
+    const all = files.map(f => f[0]), stem = p => p.split("/").pop().split("-")[0], stems = [...new Set(all.map(stem))], out = new Map();
+    const raw = all.map(p => {
+      if (all.includes("static/" + p)) return "Variable";      // SudoMN-Regular.ttf beside static/SudoMN-Regular.ttf
+      const s = styleOf(p), more = stems.filter(x => x !== stem(p) && stem(p).startsWith(x)).map(x => stem(p).slice(x.length)).find(x => /^[A-Z]/.test(x));
+      return more && /-(Regular|Italic)\./.test(p) ? tidy(more) + (/Italic$/.test(s) ? " Italic" : "") : s;      // GiphursExtraBlack-Italic.ttf beside Giphurs-Italic.ttf
+    });
+    raw.forEach((s, i) => {
+      if (s === "Regular Italic" && !raw.includes("Italic")) s = "Italic";
+      let name = s;
+      for (let k = 2; [...out.values()].includes(name); k++) name = `${s} ${k}`;
+      out.set(all[i], name);
+    });
+    return out;
   }
 
   // The files worth listing one by one: a family with many widths or sizes (Inter_24pt-Bold.ttf) shows only its main one
   function singles(files) {
     if (files.length <= 24) return files;
     const group = ([path]) => (path.split("/").pop().match(/^[^_-]*_([^-]*)-/) || ["", ""])[1];
-    const count = new Map();
+    const count = new Map(), names = styles(files);
     for (const f of files) count.set(group(f), (count.get(group(f)) || 0) + 1);
-    const variable = f => /^Variable/.test(styleOf(f[0]));
+    const variable = f => /^Variable/.test(names.get(f[0]));
     const plain = files.some(f => !variable(f) && group(f) === "");
     const main = plain ? "" : [...count].filter(([g]) => g).sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0]?.[0];
     return files.filter(f => variable(f) || group(f) === main);
   }
 
-  window.MonGet = { info, many, styleOf, singles, basics, fileName, readme, lacks, lacksIn, lackWords: w => tx().no(w) };
+  window.MonGet = { info, many, styleOf, styles, singles, basics, fileName, readme, lacks, lacksIn, lackWords: w => tx().no(w) };
 })();

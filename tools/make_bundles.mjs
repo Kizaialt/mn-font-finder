@@ -8,7 +8,7 @@
 
    The ZIPs are too big for this repository, so they live on one release with fixed addresses. The same fonts always
    give the same ZIP, so an unchanged category is not uploaded again. Which files are Regular and Bold is decided by
-   assets/get.js itself. A font whose files are gone is left out and named; the rest go on. */
+   assets/get.js itself (after a change of basics() there, first take the fonts it changes out of data/sizes.json). A font whose files are gone is left out and named; the rest go on. */
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";

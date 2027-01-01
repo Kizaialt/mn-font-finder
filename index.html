@@ -4603,11 +4603,12 @@ function fillFiles(f) {
     $("#dLacks").hidden = !m;
     if (m) $("#dLacks").textContent = MonGet.lacks(m);
     if (!d.f) return;
+    const names = MonGet.styles && MonGet.styles(d.f);   // not in an older copy of get.js
     for (const [name, url] of MonGet.singles(d.f)) {
       const li = document.createElement("li"), a = document.createElement("a");
       a.href = url;
       a.rel = "noopener";
-      a.textContent = MonGet.styleOf(name);
+      a.textContent = names ? names.get(name) : MonGet.styleOf(name);
       a.dataset.file = name.split("/").pop();
       const lack = m && MonGet.lacksIn(m, a.textContent);
       if (lack) { const no = document.createElement("small"); no.textContent = MonGet.lackWords(lack); a.append(" ", no); }
