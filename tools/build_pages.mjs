@@ -55,7 +55,7 @@ function downloads(slug) {
   return d.f || d.z ? d : null;
 }
 // The rules for the single-file list live in assets/get.js; the pages use the same ones
-const { styleOf, singles } = vm.runInNewContext("window.MonGet", (() => {
+const { styleOf, singles, basics } = vm.runInNewContext("window.MonGet", (() => {
   const c = { window: {}, document: { addEventListener() {}, documentElement: {} }, matchMedia: () => ({ matches: false }), Uint32Array, Map };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/get.js"), "utf8"), c);
   return c;
@@ -249,6 +249,15 @@ const fontCard = (e, sampleText, extra = "", live = false) => {
 const kindOrder = { free: 0, mn: 1, windows: 2 };
 
 // ---------- font pages ----------
+// The other languages a font has every letter of (tools/make_langs.py). A font that was not checked is not in there: nothing is said about it.
+const LANGS = new Map();
+{
+  const d = readJson(path.join(ROOT, "data/langs.json"), "languages") || { fonts: {} };
+  for (const [langs, slugs] of Object.entries(d.fonts)) for (const s of slugs.split(" ")) LANGS.set(s, langs.split(" ").filter(Boolean));
+  const slant = f => /italic|oblique/i.test(f[0].split("/").pop()), files = new Set();
+  for (const e of LIB) if (e.kind !== "windows") { const f = downloads(e.slug)?.f, up = f?.filter(x => !slant(x)); if (f) for (const x of basics(up.length ? up : f)) files.add(x[1]); }
+  if (d.files && d.files !== crypto.createHash("sha1").update([...files].sort().join("\n")).digest("hex").slice(0, 12)) console.log("note: font files changed since data/langs.json was made: run tools/make_langs.py");
+}
 // The six that look most like it, closest first (tools/make_similar.py). A font that is not in the list yet gets others of its category.
 const SIMILAR = readJson(path.join(ROOT, "data/similar.json"), "similar fonts") || {}, unlisted = [];
 function similarFonts(e) {
@@ -339,7 +348,7 @@ ${dl.f ? `<h3>${esc(S.filesH)}</h3>\n<ul class="files">${singles(dl.f).map(([nam
   const body = `<h1>${esc(e.family)}</h1>
 <p class="lead">${esc(desc)}</p>
 <ul class="meta">${chips.join("")}</ul>
-${previewBlock(e, stack, { bold })}
+${LANGS.get(e.slug)?.length ? `<p class="muted also">${T.also(LANGS.get(e.slug).map(k => T.langs[k]))}</p>\n` : ""}${previewBlock(e, stack, { bold })}
 <div class="btns">${get}${open}</div>
 ${files}<section class="box"><h2>${T.licence}</h2>
 ${lic}

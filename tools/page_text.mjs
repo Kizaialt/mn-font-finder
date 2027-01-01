@@ -28,6 +28,7 @@ export const TEXT = {
     pressGet: "Дээрх «Татах» товчийг дарна уу.",
     zipOne: "Фонт лицензийнхээ хамт ZIP файлаар татагдана. Утсан дээр .ttf файл нь шууд татагдана.",
     zipAll: "Бүх зузаан, лицензийн хамт нэг ZIP файлаар татагдана.", zipSource: "Эх сурвалжийн файл шууд татагдана.",
+    langs: { kk: "казах", bua: "буриад", tyv: "тува", xal: "халимаг", ky: "киргиз", tt: "татар" }, also: l => `Мөн ${l.join(", ")} хэлний үсэг бүрэн.`,
     licence: "Лиценз", similar: "Төстэй фонтууд",
     replaces: f => `Mogul багцын эдгээр фонтын оронд ${f} фонтыг ашиглаж болно.`,
     // all fonts
@@ -65,6 +66,7 @@ export const TEXT = {
     pressGet: "Click “Download” above.",
     zipOne: "The font comes in a ZIP file with its license. On a phone, the .ttf file is downloaded directly.",
     zipAll: "All weights come in one ZIP file with the license.", zipSource: "The file is downloaded directly from the source.",
+    langs: { kk: "Kazakh", bua: "Buryat", tyv: "Tuvan", xal: "Kalmyk", ky: "Kyrgyz", tt: "Tatar" }, also: l => `Also has every letter of ${l.length > 1 ? l.slice(0, -1).join(", ") + " and " : ""}${l.at(-1)}.`,
     licence: "License", similar: "Similar fonts",
     replaces: f => `You can use ${f} instead of these fonts from the Mogul pack.`,
     indexTitle: "Mongolian Cyrillic fonts with Ө, Ү: licenses and downloads", indexH: "Fonts with Mongolian Cyrillic letters",

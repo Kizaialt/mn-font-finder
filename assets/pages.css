@@ -59,6 +59,7 @@ p { margin: 0 0 12px; }
 .lead { font-size: 17px; color: var(--ink-2); max-width: 70ch; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
 .meta li { padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); }
+.also { margin: -8px 0 18px; }
 .meta li.ok { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
 .muted { color: var(--ink-3); font-size: 14px; overflow-wrap: anywhere; }
 
