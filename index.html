@@ -440,11 +440,18 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 #packOut li a { display: block; padding: 7px 0; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
 #packOut li a:hover { text-decoration-color: currentColor; }
 
-@media (max-width: 920px) {
+@media (max-width: 1020px) {
   .nav { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
   .top-actions { order: 2; }
   .tabs { order: 3; flex: 1 1 100%; margin-inline: -14px; }
   .tab { height: 46px; }
+}
+/* «Миний фонтууд» has one button more up there, so its tabs take their own line sooner */
+@media (min-width: 1021px) and (max-width: 1180px) {
+  .nav:has(#fileBtn:not([hidden])) { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
+  .nav:has(#fileBtn:not([hidden])) .top-actions { order: 2; }
+  .nav:has(#fileBtn:not([hidden])) .tabs { order: 3; flex: 1 1 100%; margin-inline: -14px; }
+  .nav:has(#fileBtn:not([hidden])) .tab { height: 46px; }
 }
 @media (max-width: 1180px) {
   .stick-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
