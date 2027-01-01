@@ -1,44 +1,44 @@
 {
   "slug": "android",
   "title": {"mn": "Android утсанд фонт ашиглах", "en": "Use fonts on Android"},
-  "description": {"mn": "Android утсанд фонт суулгаж болох эсэх, Samsung Galaxy-д фонт татах, өөрийн фонтыг апп дотор ашиглах тухай."},
+  "description": {"mn": "Android утсанд фонт суулгаж болох эсэх, Samsung Galaxy-д фонт татах, өөрийн фонтыг апп дотор ашиглах тухай.", "en": "Whether you can install a font on an Android phone, how to download fonts on Samsung Galaxy, and how to use your own font inside an app."},
   "updated": "2026-12-06",
-  "intro": {"mn": "Google-ийн Android тусламжид өөрийн фонт файлыг бүх апп-д нэг дор суулгах заавар байхгүй. Зарим утас үйлдвэрлэгчийн дэлгүүрээс фонт татаж болдог, зарим апп фонт файлыг өөрөө оруулдаг."},
+  "intro": {"mn": "Google-ийн Android тусламжид өөрийн фонт файлыг бүх апп-д нэг дор суулгах заавар байхгүй. Зарим утас үйлдвэрлэгчийн дэлгүүрээс фонт татаж болдог, зарим апп фонт файлыг өөрөө оруулдаг.", "en": "Google's Android help has no instructions for installing your own font file for all apps at once. Some phones can download fonts from the maker's store, and some apps let you import a font file."},
   "sections": [
     {
-      "heading": {"mn": "Ердийн Android тохиргоо"},
+      "heading": {"mn": "Ердийн Android тохиргоо", "en": "Standard Android settings"},
       "steps": [
-        {"mn": "\"Settings\" апп-аа нээнэ."},
-        {"mn": "\"Font size\" гэж хайгаад сонгоно."},
-        {"mn": "Гулсуурыг хөдөлгөж үсгийн хэмжээг тохируулна."}
+        {"mn": "\"Settings\" апп-аа нээнэ.", "en": "Open the \"Settings\" app."},
+        {"mn": "\"Font size\" гэж хайгаад сонгоно.", "en": "Search for \"Font size\" and select it."},
+        {"mn": "Гулсуурыг хөдөлгөж үсгийн хэмжээг тохируулна.", "en": "Move the slider to set the text size."}
       ],
-      "note": {"mn": "Google-ийн тусламжид зөвхөн үсгийн хэмжээ, тод үсэг зэрэг тохиргоо бий. Фонтын хэлбэр солих, фонт файл суулгах заавар байхгүй. Зарим апп энэ тохиргоог ч дагадаггүй."}
+      "note": {"mn": "Google-ийн тусламжид зөвхөн үсгийн хэмжээ, тод үсэг зэрэг тохиргоо бий. Фонтын хэлбэр солих, фонт файл суулгах заавар байхгүй. Зарим апп энэ тохиргоог ч дагадаггүй.", "en": "Google's help covers only settings such as text size and bold text. It has no instructions for changing the typeface or installing a font file. Some apps ignore these settings too."}
     },
     {
-      "heading": {"mn": "Samsung Galaxy утсанд фонт татах"},
+      "heading": {"mn": "Samsung Galaxy утсанд фонт татах", "en": "Download a font on Samsung Galaxy"},
       "steps": [
-        {"mn": "\"Settings\" апп-аас \"Font size and style\" гэж хайгаад сонгоно."},
-        {"mn": "\"Font size and style\"-ыг дахин дарна."},
-        {"mn": "\"Font style\"-ыг дарна."},
-        {"mn": "\"Download fonts\"-ыг дарна. Galaxy Store нээгдэнэ."},
-        {"mn": "Хүссэн фонтынхоо хажууд байгаа \"Install\" дүрсийг дарна."}
+        {"mn": "\"Settings\" апп-аас \"Font size and style\" гэж хайгаад сонгоно.", "en": "In the \"Settings\" app, search for \"Font size and style\" and select it."},
+        {"mn": "\"Font size and style\"-ыг дахин дарна.", "en": "Tap \"Font size and style\" again."},
+        {"mn": "\"Font style\"-ыг дарна.", "en": "Tap \"Font style\"."},
+        {"mn": "\"Download fonts\"-ыг дарна. Galaxy Store нээгдэнэ.", "en": "Tap \"Download fonts\". The Galaxy Store opens."},
+        {"mn": "Хүссэн фонтынхоо хажууд байгаа \"Install\" дүрсийг дарна.", "en": "Tap the \"Install\" icon next to the font you want."}
       ],
-      "note": {"mn": "Samsung-ийн заавар зөвхөн Galaxy Store-оос фонт татах, загварын (theme) хамт ирэх фонтын тухай бичдэг. Өөрийн .ttf файл суулгах заавар байхгүй. Тохиргооны нэр утасны загвар, програмын хувилбараас хамаарч өөр байж болно. Татсан фонтод Ө, Ү үсэг байгаа эсэхийг заавал шалгаарай."}
+      "note": {"mn": "Samsung-ийн заавар зөвхөн Galaxy Store-оос фонт татах, загварын (theme) хамт ирэх фонтын тухай бичдэг. Өөрийн .ttf файл суулгах заавар байхгүй. Тохиргооны нэр утасны загвар, програмын хувилбараас хамаарч өөр байж болно. Татсан фонтод Ө, Ү үсэг байгаа эсэхийг заавал шалгаарай.", "en": "Samsung's instructions cover only fonts downloaded from the Galaxy Store and fonts that come with a theme. There are none for installing your own .ttf file. The names of the settings may differ with your phone model and software version. Always check that a downloaded font has the letters Ө and Ү."}
     },
     {
-      "heading": {"mn": "Апп дотор өөрийн фонт ашиглах"},
+      "heading": {"mn": "Апп дотор өөрийн фонт ашиглах", "en": "Use your own font inside an app"},
       "steps": [
-        {"mn": "CapCut ашигладаг бол манай «CapCut-д фонт нэмэх» зааврыг үзнэ."},
-        {"mn": "Canva ашигладаг бол манай «Canva-д фонт байршуулах» зааврыг үзнэ."}
+        {"mn": "CapCut ашигладаг бол манай «CapCut-д фонт нэмэх» зааврыг үзнэ.", "en": "If you use CapCut, see our guide “Add a font in CapCut”."},
+        {"mn": "Canva ашигладаг бол манай «Canva-д фонт байршуулах» зааврыг үзнэ.", "en": "If you use Canva, see our guide “Upload a font to Canva”."}
       ],
-      "note": {"mn": "MonFont-оос татсан фонтыг утасны бүх апп-д биш, харин фонт оруулах боломжтой апп дотор ашиглана."}
+      "note": {"mn": "MonFont-оос татсан фонтыг утасны бүх апп-д биш, харин фонт оруулах боломжтой апп дотор ашиглана.", "en": "A font downloaded from MonFont works inside apps that can import fonts, not in every app on the phone."}
     },
     {
-      "heading": {"mn": "Монгол үсгээ шалгах"},
+      "heading": {"mn": "Монгол үсгээ шалгах", "en": "Check the Mongolian letters"},
       "steps": [
-        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ."},
-        {"mn": "Үсгүүдийг хооронд нь харьцуулна."},
-        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, апп түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг."}}
+        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ.", "en": "Select the font and type “Өө Үү ₮”."},
+        {"mn": "Үсгүүдийг хооронд нь харьцуулна.", "en": "Compare the letters with each other."},
+        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "en": "If one of them has a different shape from the rest, choose another font with Ө and Ү on monfont.space.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, апп түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг.", "en": "A letter that looks different is missing from that font, and the app is showing it in another font instead."}}
       ]
     }
   ],

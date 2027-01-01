@@ -2,7 +2,7 @@
 //   node tools/export_lib.mjs
 // Finds each `const NAME = …;` declaration the library needs, evaluates only those literals in node:vm,
 // and builds one record per font exactly like the app's LIB (index.html, "const LIB = [").
-// Also exports the app's own Mongolian wording that the static pages reuse (strings), so the pages
+// Also exports the app's own wording that the static pages reuse (strings; the English in strings.en), so the pages
 // never drift from the app's words. Exits non-zero unless the counts are free 499, mn 476, windows 15.
 import fs from "node:fs";
 import path from "node:path";
@@ -101,23 +101,26 @@ for (const f of fonts) {
   else seen.set(f.slug, f);
 }
 
-// The app's Mongolian wording the pages reuse. Functions are called here so the JSON holds plain text.
-const mn = C.I18N.mn;
+// The app's wording the pages reuse. Functions are called here so the JSON holds plain text.
 const lics = [...new Set(fonts.map(f => f.lic).filter(Boolean))].sort();
+const words = w => ({
+  vFree: Object.fromEntries(lics.map(l => [l, w.vFree(l)])),
+  licFree: Object.fromEntries(lics.map(l => [l, w.licFree(l)])),
+  vWin: w.vWin, licWin: w.licWin, licFreeT: w.licFreeT, libLicNote: w.libLicNote, licInfo: w.licInfo,
+  personal: C.PERSONAL, licPersonal: w.licPersonal, licPersonalT: w.licPersonalT, noteAsk: w.noteAsk,
+  mnAdditions: w.mnAdditions, filesH: w.filesH, filesNote: w.filesNote, libFree: w.libFree, libWin: w.libWin,
+  mogulLead: w.mogulLead, mogulLeadNone: w.mogulLeadNone, mogulLicNote: w.mogulLicNote, mogulGuess: w.mogulGuess,
+  mogulNoPreview: w.mogulNoPreview, libMogulNote: w.libMogulNote, licMogul: w.licMogul, licMogulT: w.licMogulT,
+  mfOrig: w.mfOrig, mfDesigner: w.mfDesigner, mfMaker: w.mfMaker, mfLic: w.mfLic, mfSource: w.mfSource,
+  mfOy: w.mfOy, mfAlt: w.mfAlt, mfReplaces: w.mfReplaces, mLic: w.mLic, mOy: w.mOy,
+  fDesigner: w.fDesigner, fLicense: w.fLicense, fLicenseUrl: w.fLicenseUrl, fSource: w.fSource, tugT: w.tugT,
+  footer: w.footer,
+  libFreeStatus: w.libFreeStatus(counts.free, null), libMnStatus: w.libMnStatus(counts.mn), libWinStatus: w.libWinStatus(counts.windows),
+});
 const strings = {
-  cat: Object.fromEntries(Object.entries(C.CAT_KEY).map(([k, key]) => [k, { mn: mn[key], en: C.I18N.en[key] }])),
-  vFree: Object.fromEntries(lics.map(l => [l, mn.vFree(l)])),
-  licFree: Object.fromEntries(lics.map(l => [l, mn.licFree(l)])),
-  vWin: mn.vWin, licWin: mn.licWin, licFreeT: mn.licFreeT, libLicNote: mn.libLicNote, licInfo: mn.licInfo,
-  personal: C.PERSONAL, licPersonal: mn.licPersonal, licPersonalT: mn.licPersonalT, noteAsk: mn.noteAsk,
-  mnAdditions: mn.mnAdditions, filesH: mn.filesH, filesNote: mn.filesNote, libFree: mn.libFree, libWin: mn.libWin,
-  mogulLead: mn.mogulLead, mogulLeadNone: mn.mogulLeadNone, mogulLicNote: mn.mogulLicNote, mogulGuess: mn.mogulGuess,
-  mogulNoPreview: mn.mogulNoPreview, libMogulNote: mn.libMogulNote, licMogul: mn.licMogul, licMogulT: mn.licMogulT,
-  mfOrig: mn.mfOrig, mfDesigner: mn.mfDesigner, mfMaker: mn.mfMaker, mfLic: mn.mfLic, mfSource: mn.mfSource,
-  mfOy: mn.mfOy, mfAlt: mn.mfAlt, mfReplaces: mn.mfReplaces, mLic: mn.mLic, mOy: mn.mOy,
-  fDesigner: mn.fDesigner, fLicense: mn.fLicense, fLicenseUrl: mn.fLicenseUrl, fSource: mn.fSource, tugT: mn.tugT,
-  footer: mn.footer,
-  libFreeStatus: mn.libFreeStatus(counts.free, null), libMnStatus: mn.libMnStatus(counts.mn), libWinStatus: mn.libWinStatus(counts.windows),
+  cat: Object.fromEntries(Object.entries(C.CAT_KEY).map(([k, key]) => [k, { mn: C.I18N.mn[key], en: C.I18N.en[key] }])),
+  ...words(C.I18N.mn),
+  en: words(C.I18N.en),
 };
 
 const out = {

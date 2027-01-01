@@ -1,45 +1,45 @@
 {
   "slug": "office-adobe",
   "title": {"mn": "Word, PowerPoint, Adobe-д фонт ашиглах", "en": "Use fonts in Word, PowerPoint and Adobe apps"},
-  "description": {"mn": "Суулгасан фонтоо Word, PowerPoint, Photoshop, Illustrator, Premiere Pro-д олох, фонтоо файлд шингээж бусдад илгээх арга."},
+  "description": {"mn": "Суулгасан фонтоо Word, PowerPoint, Photoshop, Illustrator, Premiere Pro-д олох, фонтоо файлд шингээж бусдад илгээх арга.", "en": "How to find an installed font in Word, PowerPoint, Photoshop, Illustrator and Premiere Pro, and how to embed a font in a file you send to others."},
   "updated": "2026-12-06",
-  "intro": {"mn": "Word, PowerPoint, Adobe-ийн програмууд компьютерт суулгасан фонтыг ашигладаг. Эхлээд фонтоо компьютертээ суулгаад, дараа нь програмаа дахин нээнэ."},
+  "intro": {"mn": "Word, PowerPoint, Adobe-ийн програмууд компьютерт суулгасан фонтыг ашигладаг. Эхлээд фонтоо компьютертээ суулгаад, дараа нь програмаа дахин нээнэ.", "en": "Word, PowerPoint and Adobe programs use the fonts installed on your computer. Install the font first, then restart the program."},
   "sections": [
     {
-      "heading": {"mn": "Word, PowerPoint-д фонтоо олох"},
+      "heading": {"mn": "Word, PowerPoint-д фонтоо олох", "en": "Find your font in Word and PowerPoint"},
       "steps": [
-        {"mn": "Фонтоо компьютертээ суулгана.", "note": {"mn": "Алхмуудыг манай «Windows, Mac-д фонт суулгах» заавраас үзнэ үү."}},
-        {"mn": "Word эсвэл PowerPoint нээлттэй байсан бол хаагаад дахин нээнэ.", "note": {"mn": "Office програм шинэ фонтыг өөрөө харуулдаггүй тул дахин нээх хэрэгтэй."}},
-        {"mn": "Фонтын жагсаалтаас шинэ фонтоо сонгоно."}
+        {"mn": "Фонтоо компьютертээ суулгана.", "en": "Install the font on your computer.", "note": {"mn": "Алхмуудыг манай «Windows, Mac-д фонт суулгах» заавраас үзнэ үү.", "en": "For the steps, see our guide “Install fonts on Windows and Mac”."}},
+        {"mn": "Word эсвэл PowerPoint нээлттэй байсан бол хаагаад дахин нээнэ.", "en": "If Word or PowerPoint was open, close it and open it again.", "note": {"mn": "Office програм шинэ фонтыг өөрөө харуулдаггүй тул дахин нээх хэрэгтэй.", "en": "Office programs don't show a new font by themselves, so you need to restart them."}},
+        {"mn": "Фонтын жагсаалтаас шинэ фонтоо сонгоно.", "en": "Choose the new font from the font list."}
       ]
     },
     {
-      "heading": {"mn": "Бусдад илгээхийн өмнө фонтоо файлд шингээх"},
+      "heading": {"mn": "Бусдад илгээхийн өмнө фонтоо файлд шингээх", "en": "Embed the font before you send a file"},
       "steps": [
-        {"mn": "\"File\" цэсийг дараад \"Options\"-ыг сонгоно."},
-        {"mn": "Зүүн талын жагсаалтаас \"Save\"-ийг сонгоно."},
-        {"mn": "\"Embed fonts in the file\"-ийг чагтална.", "note": {"mn": "PowerPoint-д \"Embed all characters (best for editing by other people)\"-ийг сонгоорой. \"Embed only the characters used in the presentation\" нь файлыг жижигрүүлдэг ч хүлээн авагч засахад фонт нь алдагдаж болно."}},
-        {"mn": "\"OK\"-ийг дарна."},
-        {"mn": "Файлаа хадгалаад илгээнэ."}
+        {"mn": "\"File\" цэсийг дараад \"Options\"-ыг сонгоно.", "en": "Click \"File\", then \"Options\"."},
+        {"mn": "Зүүн талын жагсаалтаас \"Save\"-ийг сонгоно.", "en": "Select \"Save\" in the list on the left."},
+        {"mn": "\"Embed fonts in the file\"-ийг чагтална.", "en": "Tick \"Embed fonts in the file\".", "note": {"mn": "PowerPoint-д \"Embed all characters (best for editing by other people)\"-ийг сонгоорой. \"Embed only the characters used in the presentation\" нь файлыг жижигрүүлдэг ч хүлээн авагч засахад фонт нь алдагдаж болно.", "en": "In PowerPoint, choose \"Embed all characters (best for editing by other people)\". \"Embed only the characters used in the presentation\" makes the file smaller, but the font may be lost when the other person edits it."}},
+        {"mn": "\"OK\"-ийг дарна.", "en": "Click \"OK\"."},
+        {"mn": "Файлаа хадгалаад илгээнэ.", "en": "Save the file and send it."}
       ],
-      "note": {"mn": "Фонтыг файлд шингээгээгүй бол хүлээн авагчийн компьютерт тэр фонт байхгүй үед текст өөр фонтоор харагдана. Зарим фонтын бүтээгч файлд шингээхийг хориглосон байдаг. Ийм фонт файлд шингэхгүй."}
+      "note": {"mn": "Фонтыг файлд шингээгээгүй бол хүлээн авагчийн компьютерт тэр фонт байхгүй үед текст өөр фонтоор харагдана. Зарим фонтын бүтээгч файлд шингээхийг хориглосон байдаг. Ийм фонт файлд шингэхгүй.", "en": "If the font isn't embedded and the other person doesn't have it, the text will appear in a different font. Some font makers don't allow embedding. Those fonts won't be embedded in the file."}
     },
     {
-      "heading": {"mn": "Photoshop, Illustrator, Premiere Pro"},
+      "heading": {"mn": "Photoshop, Illustrator, Premiere Pro", "en": "Photoshop, Illustrator, Premiere Pro"},
       "steps": [
-        {"mn": "Фонтоо компьютертээ суулгана."},
-        {"mn": "Програмынхаа фонтын цэсийг нээнэ."},
-        {"mn": "Фонтоо нэрээр нь хайж сонгоно.", "note": {"mn": "Програм бүр фонтын нэрийг арай өөрөөр харуулж болно. Жишээ нь нэрийн өмнөх үйлдвэрлэгчийн нэр хасагдсан байж болно."}},
-        {"mn": "Фонт харагдахгүй бол програмаа хаагаад дахин нээнэ."}
+        {"mn": "Фонтоо компьютертээ суулгана.", "en": "Install the font on your computer."},
+        {"mn": "Програмынхаа фонтын цэсийг нээнэ.", "en": "Open the font menu in your program."},
+        {"mn": "Фонтоо нэрээр нь хайж сонгоно.", "en": "Search for the font by name and select it.", "note": {"mn": "Програм бүр фонтын нэрийг арай өөрөөр харуулж болно. Жишээ нь нэрийн өмнөх үйлдвэрлэгчийн нэр хасагдсан байж болно.", "en": "Programs may show a font's name slightly differently. For example, the maker's name at the start may be left out."}},
+        {"mn": "Фонт харагдахгүй бол програмаа хаагаад дахин нээнэ.", "en": "If the font doesn't appear, close the program and open it again."}
       ],
-      "note": {"mn": "Premiere Pro-д шинэ фонт ашиглахын өмнө тэр нь компьютерт суусан эсвэл Adobe Fonts-оор идэвхжсэн байх ёстой."}
+      "note": {"mn": "Premiere Pro-д шинэ фонт ашиглахын өмнө тэр нь компьютерт суусан эсвэл Adobe Fonts-оор идэвхжсэн байх ёстой.", "en": "Before you can use a new font in Premiere Pro, it must be installed on your computer or activated through Adobe Fonts."}
     },
     {
-      "heading": {"mn": "Монгол үсгээ шалгах"},
+      "heading": {"mn": "Монгол үсгээ шалгах", "en": "Check the Mongolian letters"},
       "steps": [
-        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ."},
-        {"mn": "Үсгүүдийг хооронд нь харьцуулна."},
-        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, програм түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг."}}
+        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ.", "en": "Select the font and type “Өө Үү ₮”."},
+        {"mn": "Үсгүүдийг хооронд нь харьцуулна.", "en": "Compare the letters with each other."},
+        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "en": "If one of them has a different shape from the rest, choose another font with Ө and Ү on monfont.space.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, програм түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг.", "en": "A letter that looks different is missing from that font, and the program is showing it in another font instead."}}
       ]
     }
   ],

@@ -1,45 +1,45 @@
 {
   "slug": "iphone",
   "title": {"mn": "iPhone, iPad-д фонт суулгах", "en": "Install fonts on iPhone and iPad"},
-  "description": {"mn": "iPhone, iPad-д фонт хэрхэн суулгах, суулгасан фонтоо хаанаас харах, өөрийн фонт файлыг апп дотор нэмэх арга."},
+  "description": {"mn": "iPhone, iPad-д фонт хэрхэн суулгах, суулгасан фонтоо хаанаас харах, өөрийн фонт файлыг апп дотор нэмэх арга.", "en": "How to install fonts on iPhone and iPad, where to see installed fonts, and how to add your own font file inside an app."},
   "updated": "2026-12-06",
-  "intro": {"mn": "Apple-ийн зааврын дагуу iPhone, iPad-д фонтыг App Store-ын апп-аар суулгадаг. Зарим апп .ttf, .otf файлыг өөрөө оруулж ашиглах боломжтой."},
+  "intro": {"mn": "Apple-ийн зааврын дагуу iPhone, iPad-д фонтыг App Store-ын апп-аар суулгадаг. Зарим апп .ttf, .otf файлыг өөрөө оруулж ашиглах боломжтой.", "en": "According to Apple's instructions, fonts are installed on iPhone and iPad through apps from the App Store. Some apps can import .ttf and .otf files themselves."},
   "sections": [
     {
-      "heading": {"mn": "App Store-оос фонт суулгах"},
+      "heading": {"mn": "App Store-оос фонт суулгах", "en": "Install a font from the App Store"},
       "steps": [
-        {"mn": "App Store апп-аа нээнэ."},
-        {"mn": "Фонт суулгадаг апп хайж олоод татна."},
-        {"mn": "Тэр апп-аа нээгээд фонтоо суулгана."}
+        {"mn": "App Store апп-аа нээнэ.", "en": "Open the App Store."},
+        {"mn": "Фонт суулгадаг апп хайж олоод татна.", "en": "Find and download an app that installs fonts."},
+        {"mn": "Тэр апп-аа нээгээд фонтоо суулгана.", "en": "Open that app and install the font."}
       ],
-      "note": {"mn": "Apple-ийн заавар зөвхөн App Store-ын апп-аар фонт суулгах аргыг тайлбарладаг. Files апп-аас .ttf файлыг шууд системд суулгах заавар Apple-д байхгүй."}
+      "note": {"mn": "Apple-ийн заавар зөвхөн App Store-ын апп-аар фонт суулгах аргыг тайлбарладаг. Files апп-аас .ttf файлыг шууд системд суулгах заавар Apple-д байхгүй.", "en": "Apple's instructions only explain installing fonts through App Store apps. Apple has none for installing a .ttf file system-wide straight from the Files app."}
     },
     {
-      "heading": {"mn": "Суулгасан фонтоо харах"},
+      "heading": {"mn": "Суулгасан фонтоо харах", "en": "See your installed fonts"},
       "steps": [
-        {"mn": "\"Settings\" апп-аа нээнэ."},
-        {"mn": "\"General\" › \"Fonts\"-ыг дарна."}
+        {"mn": "\"Settings\" апп-аа нээнэ.", "en": "Open the \"Settings\" app."},
+        {"mn": "\"General\" › \"Fonts\"-ыг дарна.", "en": "Tap \"General\" › \"Fonts\"."}
       ]
     },
     {
-      "heading": {"mn": "Апп дотор өөрийн фонт нэмэх (жишээ нь Premiere)"},
+      "heading": {"mn": "Апп дотор өөрийн фонт нэмэх (жишээ нь Premiere)", "en": "Add your own font inside an app (for example, Premiere)"},
       "steps": [
-        {"mn": "MonFont-оос татсан фонт файлаа (.ttf, .otf) Files апп-д хадгална."},
-        {"mn": "iPhone дээрх Premiere апп-д төслөө нээнэ."},
-        {"mn": "Цагийн шугам (timeline) дээрх текстээ сонгоно."},
-        {"mn": "\"Style\"-ыг дараад фонтын жагсаалтаа нээнэ."},
-        {"mn": "Зүүн дээд буланд байгаа \"More options\" дүрсийг дарна."},
-        {"mn": "\"Add your own font\"-ыг сонгоно."},
-        {"mn": "Дэлгэц дээрх зааврын дагуу фонт файлаа сонгож оруулна."}
+        {"mn": "MonFont-оос татсан фонт файлаа (.ttf, .otf) Files апп-д хадгална.", "en": "Save the font file you downloaded from MonFont (.ttf, .otf) in the Files app."},
+        {"mn": "iPhone дээрх Premiere апп-д төслөө нээнэ.", "en": "Open your project in the Premiere app on your iPhone."},
+        {"mn": "Цагийн шугам (timeline) дээрх текстээ сонгоно.", "en": "Select the text on the timeline."},
+        {"mn": "\"Style\"-ыг дараад фонтын жагсаалтаа нээнэ.", "en": "Tap \"Style\" and open the font list."},
+        {"mn": "Зүүн дээд буланд байгаа \"More options\" дүрсийг дарна.", "en": "Tap the \"More options\" icon in the top left corner."},
+        {"mn": "\"Add your own font\"-ыг сонгоно.", "en": "Select \"Add your own font\"."},
+        {"mn": "Дэлгэц дээрх зааврын дагуу фонт файлаа сонгож оруулна.", "en": "Follow the instructions on the screen to select and import your font file."}
       ],
-      "note": {"mn": "Апп бүр өөр өөрөөр фонт нэмдэг. CapCut, Canva-гийн тухай тусдаа заавраас үзнэ үү."}
+      "note": {"mn": "Апп бүр өөр өөрөөр фонт нэмдэг. CapCut, Canva-гийн тухай тусдаа заавраас үзнэ үү.", "en": "Each app adds fonts in its own way. For CapCut and Canva, see their own guides."}
     },
     {
-      "heading": {"mn": "Монгол үсгээ шалгах"},
+      "heading": {"mn": "Монгол үсгээ шалгах", "en": "Check the Mongolian letters"},
       "steps": [
-        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ."},
-        {"mn": "Үсгүүдийг хооронд нь харьцуулна."},
-        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, апп түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг."}}
+        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ.", "en": "Select the font and type “Өө Үү ₮”."},
+        {"mn": "Үсгүүдийг хооронд нь харьцуулна.", "en": "Compare the letters with each other."},
+        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "en": "If one of them has a different shape from the rest, choose another font with Ө and Ү on monfont.space.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, апп түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг.", "en": "A letter that looks different is missing from that font, and the app is showing it in another font instead."}}
       ]
     }
   ],

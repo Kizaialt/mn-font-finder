@@ -1,65 +1,65 @@
 {
   "slug": "canva",
   "title": {"mn": "Canva-д фонт байршуулах", "en": "Upload a font to Canva"},
-  "description": {"mn": "Canva-гийн аль багцад фонт байршуулж болох, хэрхэн байршуулах, Canva Free-д Ө, Ү үсэгтэй фонт олох арга."},
+  "description": {"mn": "Canva-гийн аль багцад фонт байршуулж болох, хэрхэн байршуулах, Canva Free-д Ө, Ү үсэгтэй фонт олох арга.", "en": "Which Canva plans let you upload fonts, how to upload one, and how to find a font with Ө and Ү in Canva Free."},
   "updated": "2026-12-06",
-  "intro": {"mn": "Canva-д өөрийн фонтыг Brand Kit-д байршуулж ашигладаг. Энэ боломж зөвхөн төлбөртэй багцад байдаг. Canva Free ашигладаг бол хамгийн доод хэсгийг уншаарай."},
+  "intro": {"mn": "Canva-д өөрийн фонтыг Brand Kit-д байршуулж ашигладаг. Энэ боломж зөвхөн төлбөртэй багцад байдаг. Canva Free ашигладаг бол хамгийн доод хэсгийг уншаарай.", "en": "In Canva, you upload your own fonts to a Brand Kit. This is only available on paid plans. If you use Canva Free, go to the section for Canva Free below."},
   "sections": [
     {
-      "heading": {"mn": "Байршуулахаас өмнө"},
+      "heading": {"mn": "Байршуулахаас өмнө", "en": "Before you upload"},
       "steps": [
-        {"mn": "Багцаа шалгана. Canva Pro, Canva Teams, Canva Business, Canva Education, Canva for Nonprofits-д фонт байршуулж болно.", "note": {"mn": "Багийн бүртгэлд зөвхөн эзэмшигч (owner), админ, brand designer эрхтэй хүн байршуулна."}},
-        {"mn": "Фонт файлаа OTF, TTF эсвэл WOFF хэлбэртэй эсэхийг шалгана.", "note": {"mn": "Canva .zip, .woff2 файл хүлээж авдаггүй, хувьсах (variable) фонтыг дэмждэггүй. Файл 15 MB-аас бага байх ёстой. MonFont-оос .zip татсан бол эхлээд задлаарай."}},
-        {"mn": "Фонтын лицензийг шалгана.", "note": {"mn": "Canva зөвхөн ашиглах эрхтэй фонтоо байршуулахыг шаарддаг. Лиценз нь файлд шингээж (embedding) ашиглахыг зөвшөөрөөгүй фонт байршихгүй байж болно. MonFont дээр фонт бүрийн лицензийн мэдээлэл бий."}}
+        {"mn": "Багцаа шалгана. Canva Pro, Canva Teams, Canva Business, Canva Education, Canva for Nonprofits-д фонт байршуулж болно.", "en": "Check your plan. You can upload fonts with Canva Pro, Canva Teams, Canva Business, Canva Education and Canva for Nonprofits.", "note": {"mn": "Багийн бүртгэлд зөвхөн эзэмшигч (owner), админ, brand designer эрхтэй хүн байршуулна.", "en": "On a team account, only owners, admins and brand designers can upload fonts."}},
+        {"mn": "Фонт файлаа OTF, TTF эсвэл WOFF хэлбэртэй эсэхийг шалгана.", "en": "Check that your font file is OTF, TTF or WOFF.", "note": {"mn": "Canva .zip, .woff2 файл хүлээж авдаггүй, хувьсах (variable) фонтыг дэмждэггүй. Файл 15 MB-аас бага байх ёстой. MonFont-оос .zip татсан бол эхлээд задлаарай.", "en": "Canva doesn't accept .zip or .woff2 files and doesn't support variable fonts. The file must be smaller than 15 MB. If you downloaded a .zip from MonFont, unzip it first."}},
+        {"mn": "Фонтын лицензийг шалгана.", "en": "Check the font's license.", "note": {"mn": "Canva зөвхөн ашиглах эрхтэй фонтоо байршуулахыг шаарддаг. Лиценз нь файлд шингээж (embedding) ашиглахыг зөвшөөрөөгүй фонт байршихгүй байж болно. MonFont дээр фонт бүрийн лицензийн мэдээлэл бий.", "en": "Canva requires that you only upload fonts you have the right to use. A font whose license doesn't allow embedding may fail to upload. MonFont shows license information for every font."}}
       ]
     },
     {
-      "heading": {"mn": "Компьютер дээр байршуулах"},
+      "heading": {"mn": "Компьютер дээр байршуулах", "en": "Upload on a computer"},
       "steps": [
-        {"mn": "Нүүр хуудасны хажуугийн самбараас \"Brand\"-ийг сонгоно."},
-        {"mn": "Хэд хэдэн Brand Kit-тэй бол жагсаалтаас нэгийг нь сонгоно."},
-        {"mn": "\"Fonts\" хэсэгт очоод \"Add to category\"-г сонгоно."},
-        {"mn": "\"Upload a font\"-ыг сонгоно."},
-        {"mn": "Фонт файлаа чирж оруулна. Эсвэл \"Choose files\"-ыг дараад файлаа сонгоно."},
-        {"mn": "\"Open\"-ыг дарна."},
-        {"mn": "Баталгаажуулаад байршиж дуусахыг хүлээнэ."}
+        {"mn": "Нүүр хуудасны хажуугийн самбараас \"Brand\"-ийг сонгоно.", "en": "On the home page, select \"Brand\" in the side panel."},
+        {"mn": "Хэд хэдэн Brand Kit-тэй бол жагсаалтаас нэгийг нь сонгоно.", "en": "If you have more than one Brand Kit, choose one from the list."},
+        {"mn": "\"Fonts\" хэсэгт очоод \"Add to category\"-г сонгоно.", "en": "Go to \"Fonts\" and select \"Add to category\"."},
+        {"mn": "\"Upload a font\"-ыг сонгоно.", "en": "Select \"Upload a font\"."},
+        {"mn": "Фонт файлаа чирж оруулна. Эсвэл \"Choose files\"-ыг дараад файлаа сонгоно.", "en": "Drag in your font file, or click \"Choose files\" and select it."},
+        {"mn": "\"Open\"-ыг дарна.", "en": "Click \"Open\"."},
+        {"mn": "Баталгаажуулаад байршиж дуусахыг хүлээнэ.", "en": "Confirm, then wait for the upload to finish."}
       ]
     },
     {
-      "heading": {"mn": "Утсан дээр байршуулах"},
+      "heading": {"mn": "Утсан дээр байршуулах", "en": "Upload on a phone"},
       "steps": [
-        {"mn": "Нүүр дэлгэцээс \"More\"-ыг сонгоно."},
-        {"mn": "\"Brand\"-ийг сонгоно."},
-        {"mn": "Хэд хэдэн Brand Kit-тэй бол жагсаалтаас нэгийг нь сонгоно."},
-        {"mn": "\"Fonts\" хэсэгт очоод нэмэх дүрсийг дарна."},
-        {"mn": "\"Upload a font\"-ыг дараад \"Choose files\"-ыг сонгоно."},
-        {"mn": "Фонт файлаа сонгоод \"Open\"-ыг дарна."},
-        {"mn": "Баталгаажуулаад байршиж дуусахыг хүлээнэ."}
+        {"mn": "Нүүр дэлгэцээс \"More\"-ыг сонгоно.", "en": "On the home screen, select \"More\"."},
+        {"mn": "\"Brand\"-ийг сонгоно.", "en": "Select \"Brand\"."},
+        {"mn": "Хэд хэдэн Brand Kit-тэй бол жагсаалтаас нэгийг нь сонгоно.", "en": "If you have more than one Brand Kit, choose one from the list."},
+        {"mn": "\"Fonts\" хэсэгт очоод нэмэх дүрсийг дарна.", "en": "Go to \"Fonts\" and tap the add icon."},
+        {"mn": "\"Upload a font\"-ыг дараад \"Choose files\"-ыг сонгоно.", "en": "Tap \"Upload a font\", then select \"Choose files\"."},
+        {"mn": "Фонт файлаа сонгоод \"Open\"-ыг дарна.", "en": "Select your font file and tap \"Open\"."},
+        {"mn": "Баталгаажуулаад байршиж дуусахыг хүлээнэ.", "en": "Confirm, then wait for the upload to finish."}
       ]
     },
     {
-      "heading": {"mn": "Байршуулсан фонтоо ашиглах"},
+      "heading": {"mn": "Байршуулсан фонтоо ашиглах", "en": "Use the font you uploaded"},
       "steps": [
-        {"mn": "Загвар дээрээ текстийн хайрцгаа сонгоно."},
-        {"mn": "Хэрэгслийн мөр дээрх фонтын нэрийг дарна."},
-        {"mn": "\"Uploaded fonts\" хэсгээс фонтоо сонгоно.", "note": {"mn": "Энэ хэсгийг харахын тулд доош гүйлгэх хэрэгтэй байж магадгүй. Фонт олдохгүй бол өөр Brand Kit-д байршсан байж болно."}}
+        {"mn": "Загвар дээрээ текстийн хайрцгаа сонгоно.", "en": "Select a text box in your design."},
+        {"mn": "Хэрэгслийн мөр дээрх фонтын нэрийг дарна.", "en": "Select the font name in the toolbar."},
+        {"mn": "\"Uploaded fonts\" хэсгээс фонтоо сонгоно.", "en": "Choose your font under \"Uploaded fonts\".", "note": {"mn": "Энэ хэсгийг харахын тулд доош гүйлгэх хэрэгтэй байж магадгүй. Фонт олдохгүй бол өөр Brand Kit-д байршсан байж болно.", "en": "You may need to scroll down to see this section. If the font isn't there, it may have been uploaded to a different Brand Kit."}}
       ]
     },
     {
-      "heading": {"mn": "Canva Free хэрэглэгчид"},
+      "heading": {"mn": "Canva Free хэрэглэгчид", "en": "If you use Canva Free"},
       "steps": [
-        {"mn": "Текстийн хайрцгаа сонгоно."},
-        {"mn": "Хэрэгслийн мөр дээрх фонтын нэрийг дарж фонтын жагсаалтыг нээнэ."},
-        {"mn": "Canva-д байгаа фонтоос нэгийг сонгоод «Өө Үү» гэж бичиж шалгана.", "note": {"mn": "MonFont дээр бүх монгол үсэгтэй фонтуудын жагсаалт бий. Тэндээс фонтын нэрийг хараад Canva-гийн жагсаалтаас хайж үзээрэй."}}
+        {"mn": "Текстийн хайрцгаа сонгоно.", "en": "Select a text box."},
+        {"mn": "Хэрэгслийн мөр дээрх фонтын нэрийг дарж фонтын жагсаалтыг нээнэ.", "en": "Select the font name in the toolbar to open the font list."},
+        {"mn": "Canva-д байгаа фонтоос нэгийг сонгоод «Өө Үү» гэж бичиж шалгана.", "en": "Choose one of Canva's fonts and type “Өө Үү” to test it.", "note": {"mn": "MonFont дээр бүх монгол үсэгтэй фонтуудын жагсаалт бий. Тэндээс фонтын нэрийг хараад Canva-гийн жагсаалтаас хайж үзээрэй.", "en": "MonFont lists fonts that have every Mongolian letter. Look up a font's name there and search for it in Canva's list."}}
       ],
-      "note": {"mn": "Canva Free-д өөрийн фонт байршуулах боломжгүй. Харин Canva-д аль хэдийн байгаа фонтуудаас Ө, Ү үсэгтэйг нь сонгож болно."}
+      "note": {"mn": "Canva Free-д өөрийн фонт байршуулах боломжгүй. Харин Canva-д аль хэдийн байгаа фонтуудаас Ө, Ү үсэгтэйг нь сонгож болно.", "en": "You can't upload your own font in Canva Free, but you can choose a font with Ө and Ү from those already in Canva."}
     },
     {
-      "heading": {"mn": "Монгол үсгээ шалгах"},
+      "heading": {"mn": "Монгол үсгээ шалгах", "en": "Check the Mongolian letters"},
       "steps": [
-        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ."},
-        {"mn": "Үсгүүдийг хооронд нь харьцуулна."},
-        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, апп түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг."}}
+        {"mn": "Фонтоо сонгоод «Өө Үү ₮» гэж бичнэ.", "en": "Select the font and type “Өө Үү ₮”."},
+        {"mn": "Үсгүүдийг хооронд нь харьцуулна.", "en": "Compare the letters with each other."},
+        {"mn": "Аль нэг үсэг бусдаасаа өөр хэлбэртэй бол monfont.space-ээс Ө, Ү үсэгтэй өөр фонт сонгоно.", "en": "If one of them has a different shape from the rest, choose another font with Ө and Ү on monfont.space.", "note": {"mn": "Өөр хэлбэртэй харагдаж буй үсэг тэр фонтод байхгүй, апп түүнийг өөр фонтоор орлуулж харуулж байна гэсэн үг.", "en": "A letter that looks different is missing from that font, and the app is showing it in another font instead."}}
       ]
     }
   ],

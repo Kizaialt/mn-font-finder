@@ -11,7 +11,7 @@ const APP = "monfont-app-2", FILES = "monfont-files-2", PAGES = "monfont-pages-2
 const WITH = ["/assets/get.js", "/mogul.json", "/data/collections.json"];
 const VERSIONED = /^\/(previews\/(p\/\w+\.bin$|.+\.woff2\?v=)|assets\/.+\?v=)/;
 const REFRESHED = /^\/(previews\/.+\.woff2|data\/[^/]+\.json)$/;
-const STATIC = /^\/(font|collection|guide|mogul)\//;
+const STATIC = /^\/(en\/)?(font|collection|guide|mogul)\//;
 const MAX_PAGES = 80;
 
 self.addEventListener("install", () => self.skipWaiting());
