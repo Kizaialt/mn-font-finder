@@ -158,6 +158,11 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 .lh-text b { color: var(--ink-2); font-weight: 600; }
 .sort select { appearance: none; height: 34px; padding: 0 30px 0 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--ink); font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; }
 .sort select:hover { border-color: var(--ink-3); }
+.sort select.on { border-color: var(--ink); font-weight: 600; }
+.also-in { order: 7; }
+/* Where the count already fills its line, the languages stand behind the types of font, so that they take no row of their own */
+@media (min-width: 850px) and (max-width: 1405px) { html[lang="mn"] .also-in { order: 1; align-self: center; } }
+@media (min-width: 805px) and (max-width: 1260px) { html[lang="en"] .also-in { order: 1; align-self: center; } }
 .sample { flex: 1 1 360px; min-width: 0; height: 46px; padding: 0 16px; font-size: 19px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); }
 .presets { display: flex; gap: 6px; flex-wrap: wrap; }
 .presets button { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; font-size: 13px; font-weight: 500; }
@@ -203,6 +208,7 @@ h1 { font-size: 20px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; fon
 .foot .foot-nav .link { color: var(--ink-2); font-weight: 600; margin: 0; }
 .foot .foot-nav .link:hover { color: var(--ink); }
 .d-page { margin: 8px 0 0; font-size: 13px; }
+.d-also { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); }
 
 /* Intro + notes */
 .intro { padding-top: 24px; padding-bottom: 48px; }
@@ -485,7 +491,8 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
   .more .tools { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 0 16px 10px; }
   .more .range { flex: 1 1 100%; }
   .more .range input { flex: 1; }
-  .more .filters #filterRow { display: flex; flex-direction: column; align-items: flex-start; order: 0; width: 100%; }
+  .more .filters #filterRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; order: 0; width: 100%; }
+  .also-in { order: 1; }
   .controls { gap: 8px; padding-top: 0; }
   .controls::before { display: none; }
   .filters { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; }
@@ -599,6 +606,9 @@ var VIEW = { w: innerWidth, h: innerHeight }; if (matchMedia("(pointer: coarse)"
       <button type="button" data-k="windows"><span data-i18n="libWin">Windows-тэй ирдэг</span><b></b></button>
       <button type="button" data-k="paid"><span data-i18n="libPaid">Төлбөртэй</span></button>
     </div>
+    <label class="sort also-in" data-views="lib"><select id="fLang" data-i18n-aria="langAria" data-i18n-title="langAria">
+      <option value="" data-i18n="langAny">Хэл</option><option value="kk"></option><option value="bua"></option><option value="tyv"></option><option value="xal"></option><option value="ky"></option><option value="tt"></option>
+    </select></label>
     <div class="chks">
       <label class="chk" data-views="mine lib"><input id="fTug" type="checkbox"> <span data-i18n="hasTug">₮ тэмдэгтэй</span></label>
       <label class="chk" data-views="mine lib"><input id="fVar" type="checkbox"> <span data-i18n="variable">Variable</span></label>
@@ -679,6 +689,7 @@ var VIEW = { w: innerWidth, h: innerHeight }; if (matchMedia("(pointer: coarse)"
       <div>
         <h2 id="dTitle"></h2>
         <div id="dBadges" class="badges"></div>
+        <p id="dAlso" class="d-also" hidden></p>
         <p id="dPageP" class="d-page" hidden><a id="dPage" class="link"></a></p>
       </div>
       <div class="d-actions">
@@ -2242,6 +2253,8 @@ const I18N = {
     libAllShort: n => `${n} фонт, бүгд үнэгүй`,
     foundCount: n => `${n} фонт олдлоо`, foundMore: n => `Шүүлтүүргүй бол ${n}`,
     whyBase: b => [b, " дээр суурилсан"], whyColl: c => ["«" + c + "»", " цуглуулгад бий"], whyAlt: n => [n, " фонтыг орлоно"], whyLike: n => [n, " фонттой төстэй"], whyItalic: w => [w, " хувилбартай"], italicWord: "Налуу",
+    langs: { kk: "казах", bua: "буриад", tyv: "тува", xal: "халимаг", ky: "киргиз", tt: "татар" }, also: l => `Мөн ${l.join(", ")} хэлний үсэг бүрэн.`, whyLang: n => [n, " үсэг бүрэн"],
+    langAny: "Хэл", langAria: "Монголоос гадна өөр хэлний үсэгтэй фонт",
     nothing: q => `«${q}» гэсэн фонт олдсонгүй`, nothingHint: "Нэрийг нь англиар ч, кириллээр ч бичиж болно. Эсвэл эндээс сонгоод үзээрэй:",
     nothingHere: n => `Сонгосон шүүлтүүрт таарахгүй байна. Шүүлтүүргүй бол ${n} фонт бий.`, clearFilters: "Шүүлтүүрийг арилгах",
     tryWords: ["Гар бичмэл", "Лого", "Урилга", "Пиксел", "Serif"],
@@ -2401,6 +2414,8 @@ const I18N = {
     libAllShort: n => `${n} fonts, all free`,
     foundCount: n => `${n} font${n === 1 ? "" : "s"} found`, foundMore: n => `${n} without filters`,
     whyBase: b => ["Based on ", b], whyColl: c => ["In the collection ", "“" + c + "”"], whyAlt: n => ["Can replace ", n], whyLike: n => ["Similar to ", n], whyItalic: w => ["Has an ", w], italicWord: "italic",
+    langs: { kk: "Kazakh", bua: "Buryat", tyv: "Tuvan", xal: "Kalmyk", ky: "Kyrgyz", tt: "Tatar" }, also: l => `Also has every letter of ${l.length > 1 ? l.slice(0, -1).join(", ") + " and " : ""}${l.at(-1)}.`, whyLang: n => ["Has every letter of ", n],
+    langAny: "Language", langAria: "Fonts with the letters of another language besides Mongolian",
     nothing: q => `No fonts found for “${q}”`, nothingHint: "Latin or Cyrillic spelling both work. Or try one of these:",
     nothingHere: n => `Nothing fits the chosen filters. Without them there ${n === 1 ? "is 1 font" : "are " + n + " fonts"}.`, clearFilters: "Clear filters",
     tryWords: ["Handwriting", "Logo", "Invitation", "Pixel", "Serif"],
@@ -2575,6 +2590,7 @@ const state = {
   tugrik: false,
   variable: false,
   hideInstalled: false,
+  also: "",     // fonts that also have every letter of this language (ALSO)
   sample: store.get("sample", PRESETS.sentence),
   size: store.get("size", PHONE ? 40 : 48),
   shortlist: new Set(store.get("shortlist", [])),
@@ -3401,8 +3417,8 @@ function dressLibCard(el, e) {
   if (why && why.k === "maker") {
     const rest = makersOf(e).filter(x => x !== why.n).join(", ");
     line.replaceChildren(mark(why.n), rest && ", " + rest);
-  } else if (why && (why.k === "base" || why.k === "coll" || why.k === "alt" || why.k === "like" || why.k === "italic")) {
-    const key = { base: "whyBase", coll: "whyColl", alt: "whyAlt", like: "whyLike", italic: "whyItalic" }[why.k];
+  } else if (why && (why.k === "base" || why.k === "coll" || why.k === "alt" || why.k === "like" || why.k === "italic" || why.k === "lang")) {
+    const key = { base: "whyBase", coll: "whyColl", alt: "whyAlt", like: "whyLike", italic: "whyItalic", lang: "whyLang" }[why.k];
     line.replaceChildren(...t(key, why.n).map(x => x.includes(why.n) ? mark(x) : x));
   } else line.textContent = e.kind === "mn" ? t("whyBase", e.basedOn).join("") : e.kind === "windows" ? "Microsoft · " + t("libWin") : e.designers || "";
   line.title = line.textContent;
@@ -3494,13 +3510,32 @@ function loadSizes() {
   sizesAsked = true;
   fetch("data/sizes.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => {
     SIZES = d; showCollGet(); showPick(); showOutside();
-    if (state.q && question(state.q).means.to.concat(...(question(state.q).parts || []).map(p => p.means.to)).includes("italic")) { FIND.last = null; render(); }   // «налуу» was typed before this file was here
+    if (askedFor(["italic"])) { FIND.last = null; render(); }   // «налуу» was typed before this file was here
   }).catch(() => { sizesAsked = false; });
 }
+const askedFor = list => { const Q = state.q && question(state.q); return !!Q && Q.means.to.concat(...(Q.parts || []).map(p => p.means.to)).some(x => list.includes(x)); };
 // Has an italic with the Mongolian letters (checked by tools/make_bundles.mjs), or can be slanted with a slider
 function hasItalic(e) {
   if (!SIZES) loadSizes();
   return !!(SIZES && SIZES[slugOf(e.family)]?.[3]) || e.axes.some(a => a.tag === "slnt" || a.tag === "ital");
+}
+// data/langs.json: {"kk bua …": "slug slug …"}, the other languages a font has every letter of (tools/make_langs.py).
+// A font that is not in there was not checked, so nothing is said about it.
+let ALSO = null, alsoAsked = null;
+function loadAlso() {
+  return ALSO ? null : alsoAsked || (alsoAsked = fetch("data/langs.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    ALSO = new Map(Object.entries(d.fonts).flatMap(([langs, slugs]) => slugs.split(" ").map(s => [s, langs.split(" ").filter(Boolean)])));
+    showAlso();
+    if (state.also || askedFor(Object.keys(t("langs")))) { FIND.last = null; render(); }   // chosen or typed before this file was here
+  }).catch(() => { alsoAsked = null; if (state.also) { setAlso(""); render(); } }));
+}
+const alsoOf = e => (ALSO && e.kind !== "windows" && ALSO.get(slugOf(e.family))) || [];
+function hasAlso(e, lang) { if (!ALSO) loadAlso(); return alsoOf(e).includes(lang); }
+function setAlso(lang) { state.also = $("#fLang").value = lang; $("#fLang").classList.toggle("on", !!lang); }
+function showAlso() {   // in the details view
+  const e = cur && cur.source === "lib" && LIB_BY_NAME.get(cur.name.toLowerCase()), l = e ? alsoOf(e) : [];
+  $("#dAlso").hidden = !l.length;
+  $("#dAlso").textContent = l.length ? t("also", l.map(k => t("langs")[k])) : "";
 }
 const mb = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n < 10 * 1048576 ? (n / 1048576).toFixed(1) : Math.round(n / 1048576)) + " MB";
 function sizeOf(slugs, k) {
@@ -3667,6 +3702,7 @@ const WORDS = [
   [/old standard|zen antique|zen old|old timey/i, "vintage|хуучны|хуучин|эртний"],
   ["tug", "₮|tugrik|төгрөг|төгрөгийн тэмдэг"],
   ["italic", "italic|italics|oblique|slanted|налуу"],
+  ["kk", "казах|kazakh|қазақ|қазақша"], ["bua", "буриад|buryat|buriat|буряад"], ["tyv", "тува|tuvan|тыва"], ["xal", "халимаг|kalmyk|хальмг"], ["ky", "киргиз|kyrgyz|kirghiz|кыргыз"], ["tt", "татар|tatar"],
   ["mn", "mn хувилбар|монгол хувилбар|mongolian edition|mongolian editions|mn edition|mn editions"],
   ["windows", "windows|windows тэй ирдэг|microsoft|майкрософт|виндовс"],
   ["any", "free|mongolian|cyrillic|үнэгүй|монгол|монгол фонт|кирилл|крилл|кирил"],
@@ -3805,6 +3841,7 @@ function rate(x, Q) {
     if (M.to.includes(x.e.cat)) take(w, "cat");
     if (x.e.tug && M.to.includes("tug")) take(w + .3, null);
     if (M.to.includes("italic") && hasItalic(x.e)) take(w + .3, "italic", t("italicWord"));
+    for (const k in t("langs")) if (M.to.includes(k) && hasAlso(x.e, k)) take(w + .3, "lang", t("langs")[k]);
     if (M.to.includes(x.e.kind) || (x.e.kind !== "windows" && M.to.includes("any"))) take(w + .3, null);
     for (const re of M.shapes) if (re.test(x.e.family) || (x.e.basedOn && re.test(x.e.basedOn))) take(w + .1, null);
   }
@@ -4182,7 +4219,7 @@ function showParts() {
   showParts.key = key;
   for (const el of $$("[data-views]")) el.hidden = !el.dataset.views.split(" ").includes(v);
   const paid = v === "lib" && state.kind === "paid";
-  if (paid) for (const el of $$("#catSeg, .chks .chk, .sort")) el.hidden = true;
+  if (paid) for (const el of $$("#catSeg, .chks .chk, .sort")) el.hidden = true;   // .sort: the languages too
   if (!state.scanned) $("#hideInstLabel").hidden = true;
   if (COLL.failed) $("#collSeg").hidden = true;
   const hasLocal = state.scanned || state.scanning || state.families.length > 0;
@@ -4210,7 +4247,7 @@ function libView() {
   for (const e of from) {
     all++;
     if (coll) { list.push(e); continue; }
-    if ((S.tugrik && !e.tug) || (S.variable && !e.axes.length) || (S.hideInstalled && S.scanned && e.kind !== "windows" && S.installed.has(e.family.toLowerCase()))) continue;
+    if ((S.also && ALSO && !alsoOf(e).includes(S.also)) || (S.tugrik && !e.tug) || (S.variable && !e.axes.length) || (S.hideInstalled && S.scanned && e.kind !== "windows" && S.installed.has(e.family.toLowerCase()))) continue;
     const inKind = kind === "all" ? q || e.kind !== "windows" : e.kind === kind, inCat = S.cat === "all" || e.cat === S.cat;
     if (inCat) { n.kind[e.kind]++; if (q || e.kind !== "windows") n.kind.all++; }
     if (inKind) { n.cat[e.cat]++; n.cat.all++; if (inCat) list.push(e); }
@@ -4222,8 +4259,8 @@ function libView() {
   setSeg("#kindSeg", "k", coll ? "" : kind);   // a collection mixes types and categories: nothing pressed
   setSeg("#catSeg", "c", coll ? "" : S.cat);
   if (COLL.list) { fillCollChips(); setSeg("#collSeg", "s", coll ? coll.slug : "all"); }
-  const active = !coll && (kind !== "all" || S.cat !== "all" || S.tugrik || S.variable || S.hideInstalled);
-  const on = coll ? 0 : (kind !== "all") + S.tugrik + S.variable + S.hideInstalled;
+  const active = !coll && (kind !== "all" || S.cat !== "all" || S.tugrik || S.variable || S.hideInstalled || !!S.also);
+  const on = coll ? 0 : (kind !== "all") + S.tugrik + S.variable + S.hideInstalled + !!S.also;
   $("#moreN").hidden = !on; setText($("#moreN"), on);
   $("#licNote").hidden = !!coll || !!q;
   if (!q && !coll) libNote(kind);
@@ -4585,6 +4622,8 @@ function openDetail(f) {
   $("#dPageP").hidden = !page;
   if (page) { $("#dPage").href = page.href; $("#dPage").textContent = t(page.key); }
   fillBadges($("#dBadges"), f, true);
+  showAlso();
+  if (f.source === "lib") loadAlso();
   setStar($("#dStar"), f.name);
 
   const spec = $("#dSpec"), abc = $("#dAbc");
@@ -4676,6 +4715,7 @@ function applyLang() {
   for (const a of $$(".foot-nav a:not([href^='/mogul/'])")) a.setAttribute("href", a.getAttribute("href").replace(/^(\/en)?/, state.lang === "en" ? "/en" : ""));
   for (const el of $$("[data-i18n-html]")) if (el.id !== "guide") el.innerHTML = t(el.dataset.i18nHtml, ALL_COUNT);
   if (guideDlg.open) fillGuide();
+  for (const o of $$("#fLang option")) if (o.value) o.textContent = "+ " + t("langs")[o.value];
   for (const el of $$("[data-i18n-title]")) el.title = t(el.dataset.i18nTitle);
   for (const el of $$("[data-i18n-aria]")) el.setAttribute("aria-label", t(el.dataset.i18nAria));
   for (const b of $$("#langSw button")) b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
@@ -4840,9 +4880,11 @@ $("#empty").addEventListener("click", e => {
   setKind("all"); state.qKind = "all"; setCat("all");
   state.tugrik = state.variable = state.hideInstalled = false;
   for (const id of ["#fTug", "#fVar", "#fHide"]) $(id).checked = false;
+  setAlso("");
   render();
 });
 $("#fTug").addEventListener("change", e => { state.tugrik = e.target.checked; render(); });
+$("#fLang").addEventListener("change", e => { setAlso(e.target.value); if (state.also) loadAlso(); toListTop(); render(); });
 $("#fVar").addEventListener("change", e => { state.variable = e.target.checked; render(); });
 $("#fHide").addEventListener("change", e => { state.hideInstalled = e.target.checked; render(); });
 // Shortlisted fonts that can be downloaded: everything in the library except Windows fonts
@@ -5036,7 +5078,7 @@ const PARAMS = new URLSearchParams(location.search), wantFont = PARAMS.get("font
 readRoute();
 if (wantFont && state.view !== "shared") state.view = "lib";
 // Coming back from a font's page, or reloading: the same filters and the same place in the list
-const HERE = "mnff:here", FLAGS = ["kind", "qKind", "cat", "sort", "tugrik", "variable", "hideInstalled"];
+const HERE = "mnff:here", FLAGS = ["kind", "qKind", "cat", "sort", "tugrik", "variable", "hideInstalled", "also"];
 let backTo = null;
 try {
   const how = performance.getEntriesByType("navigation")[0], was = JSON.parse(sessionStorage.getItem(HERE));
@@ -5051,6 +5093,7 @@ if (backTo) {
   for (const k of FLAGS) if (backTo[k] !== undefined) state[k] = backTo[k];
   setKind(state.kind); setCat(state.cat);
   $("#fTug").checked = state.tugrik; $("#fVar").checked = state.variable; $("#fHide").checked = state.hideInstalled;
+  setAlso(state.also); if (state.also) loadAlso();
 }
 $("#sort").value = state.sort;
 if (PARAMS.has("t")) {
@@ -5070,6 +5113,7 @@ if (wantFont && state.view !== "shared") openFontParam(wantFont);
 // The rest waits until the first cards are on screen
 indexLater();
 spare(loadMogul);
+spare(() => { if (!lean()) loadAlso(); });
 spare(async () => {
   if (!("queryLocalFonts" in window)) { if (!PHONE) showNote(scanBlocker()); return; }
   try {
