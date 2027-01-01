@@ -304,6 +304,7 @@ button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 #grid[data-view="lib"] .lic-dot { display: none; }
 .card-h .lic-dot { margin-left: 2px; }
 .badge { display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; background: var(--muted-bg); color: var(--ink-2); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.card .badge:first-child { flex: none; }   /* the verdict stays whole; the file name beside it can be cut */
 .badge.ok { background: var(--ok-bg); color: var(--ok); }
 .badge.warn { background: var(--warn-bg); color: var(--warn); }
 .badge.bad { background: var(--bad-bg); color: var(--bad); }
@@ -410,7 +411,7 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 .bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 40; }
 .bar span { display: block; height: 100%; width: 100%; background: var(--ok); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
 .drop { position: fixed; inset: 12px; z-index: 50; border: 2px dashed var(--ink); border-radius: 20px; background: color-mix(in srgb, var(--bg) 88%, transparent); display: grid; place-items: center; font-size: 22px; font-weight: 600; pointer-events: none; text-align: center; padding: 24px; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60; max-width: calc(100vw - 32px); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60; width: max-content; max-width: calc(100vw - 32px); overflow-wrap: anywhere; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* What is starred so far, with its size and the download: stays in view, like a shopping basket */
@@ -440,11 +441,25 @@ h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: v
 #packOut li a { display: block; padding: 7px 0; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
 #packOut li a:hover { text-decoration-color: currentColor; }
 
-@media (max-width: 920px) {
+@media (max-width: 1020px) {
   .nav { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
   .top-actions { order: 2; }
   .tabs { order: 3; flex: 1 1 100%; margin-inline: -14px; }
   .tab { height: 46px; }
+}
+/* «Миний фонтууд» has one button more up there, so its tabs take their own line sooner */
+@media (min-width: 1021px) and (max-width: 1180px) {
+  .nav:has(#fileBtn:not([hidden])) { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
+  .nav:has(#fileBtn:not([hidden])) .top-actions { order: 2; }
+  .nav:has(#fileBtn:not([hidden])) .tabs { order: 3; flex: 1 1 100%; margin-inline: -14px; }
+  .nav:has(#fileBtn:not([hidden])) .tab { height: 46px; }
+}
+/* and so do five tabs: «Ирсэн жагсаалт» is there only for a shared list */
+@media (min-width: 1021px) and (max-width: 1340px) {
+  .nav:has([data-tab="shared"]:not([hidden])) { flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; }
+  .nav:has([data-tab="shared"]:not([hidden])) .top-actions { order: 2; }
+  .nav:has([data-tab="shared"]:not([hidden])) .tabs { order: 3; flex: 1 1 100%; margin-inline: -14px; }
+  .nav:has([data-tab="shared"]:not([hidden])) .tab { height: 46px; }
 }
 @media (max-width: 1180px) {
   .stick-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -2576,7 +2591,7 @@ function t(key, ...args) {
   const v = I18N[state.lang][key] ?? I18N.en[key];
   return typeof v === "function" ? v(...args) : v;
 }
-const sampleText = () => state.sample || PRESETS.sentence;
+const sampleText = () => state.sample.trim() ? state.sample : PRESETS.sentence;
 const faceSheet = (() => { const s = document.createElement("style"); document.head.append(s); return s.sheet; })();
 let aliasN = 0;
 function cssStr(s) { return '"' + String(s).replace(/[\u0000-\u001f]/g, "").replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'; }
@@ -2792,6 +2807,7 @@ async function addFiles(fileList) {
   if (!ok.length) { toast(t("onlyFonts")); return; }
   track("file-check");
   let added = 0;
+  const bad = [];
   for (const file of ok) {
     try {
       const buf = await file.arrayBuffer();
@@ -2815,9 +2831,10 @@ async function addFiles(fileList) {
       state.families = state.families.filter(f => f.key !== fam.key);
       state.families.push(fam);
       added++;
-    } catch { toast(t("cantRead", file.name)); }
+    } catch { bad.push(file.name); }
   }
-  if (ok.length < files.length) toast(t("skipped"));
+  if (bad.length) toast(t("cantRead", bad.slice(0, 3).join(", ") + (bad.length > 3 ? "…" : "")), 5000);   // the other messages would hide it
+  else if (ok.length < files.length) toast(t("skipped"));
   else if (added) toast(t("addedFiles", added));
   if (added) { setFilter("all"); setLic("all"); setView("mine"); window.scrollTo({ top: 0, behavior: "smooth" }); }
 }
@@ -4298,6 +4315,7 @@ function namesView(v) {
     $("#shTitle").textContent = t("sharedTitle", all.length);
     $("#shSub").textContent = state.scanned ? t("sharedSub", have, all.length - have) : t("sharedScan");
     $("#shScan").hidden = state.scanned || !("queryLocalFonts" in window);
+    $("#shSub").hidden = !state.scanned && $("#shScan").hidden;   // nothing to scan with: a phone, Safari, Firefox
   }
   return { status, shown: names.map(n => LIB_BY_NAME.get(n.toLowerCase())).filter(Boolean), empty: names.length ? null : empty,
     secs: [{ key: v, h: "spec", one: true, items: names, make: resolveName, dress: el => { const r = cardRef.get(el); if (r && r.kind === "lib") dressLibCard(el, r.e); } }] };
@@ -4580,26 +4598,27 @@ function openDetail(f) {
   axesBox.hidden = !vis.length || !f.css;
   const vals = {};
   const fmt = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10).toString();
+  const vary = () => { spec.style.fontVariationSettings = abc.style.fontVariationSettings = Object.entries(vals).map(([k, x]) => `"${k}" ${x}`).join(", "); };
   for (const a of vis) {
-    vals[a.tag] = a.def;
+    // The browser sets the optical size to the size of the text: start there, so the letters don't jump when a slider moves
+    vals[a.tag] = a.tag === "opsz" ? Math.min(a.max, Math.max(a.min, Math.round(parseFloat(getComputedStyle(spec).fontSize)) || a.def)) : a.def;
     const lab = document.createElement("label");
     lab.className = "axis";
     const nm = document.createElement("span");
     nm.textContent = axisName(a.tag);
     const r = document.createElement("input");
-    r.type = "range"; r.min = a.min; r.max = a.max; r.step = a.max - a.min >= 20 ? 1 : 0.1; r.value = a.def;
+    r.type = "range"; r.min = a.min; r.max = a.max; r.step = a.max - a.min >= 20 ? 1 : 0.1; r.value = vals[a.tag];
     const out = document.createElement("output");
-    out.textContent = fmt(a.def);
+    out.textContent = fmt(vals[a.tag]);
     r.addEventListener("input", () => {
       vals[a.tag] = +r.value;
       out.textContent = fmt(+r.value);
-      const v = Object.entries(vals).map(([k, x]) => `"${k}" ${x}`).join(", ");
-      spec.style.fontVariationSettings = v;
-      abc.style.fontVariationSettings = v;
+      vary();
     });
     lab.append(nm, r, out);
     axesBox.append(lab);
   }
+  if ("opsz" in vals && f.css) spec.style.fontVariationSettings = abc.style.fontVariationSettings = `"opsz" ${vals.opsz}`;
 
   fillLicense($("#dLic"), f);
   fillMogul(f);
